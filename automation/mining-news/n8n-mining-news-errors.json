@@ -2,7 +2,7 @@
   "name": "MBR mining news: error alert",
   "nodes": [
     {
-      "id": "65b3bda7-1e25-48ae-8e17-1d5f0ee1b5c0",
+      "id": "c7a6f96f-82ce-461b-8ddc-3b90aecd3933",
       "name": "When the news workflow fails",
       "type": "n8n-nodes-base.errorTrigger",
       "typeVersion": 1,
@@ -13,26 +13,29 @@
       "parameters": {}
     },
     {
-      "id": "16a26cf1-ff2d-476c-9cd1-31fd269ab308",
+      "id": "594fedb2-1b2e-42c9-9846-bbc43567866f",
       "name": "Email the error",
-      "type": "n8n-nodes-base.emailSend",
+      "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.1,
       "position": [
         260,
         0
       ],
       "parameters": {
-        "fromEmail": "",
-        "toEmail": "",
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "",
         "subject": "=Market Beacon mining news FAILED: {{ $json.execution.lastNodeExecuted }}",
-        "emailFormat": "html",
-        "html": "=<p>The mining news workflow stopped with an error.</p><p><b>Node:</b> {{ $json.execution.lastNodeExecuted }}<br><b>Error:</b> {{ $json.execution.error.message }}</p><p><a href=\"{{ $json.execution.url }}\">Open the failed run in n8n</a></p>",
-        "options": {}
+        "emailType": "html",
+        "message": "=<p>The mining news workflow stopped with an error.</p><p><b>Node:</b> {{ $json.execution.lastNodeExecuted }}<br><b>Error:</b> {{ $json.execution.error.message }}</p><p><a href=\"{{ $json.execution.url }}\">Open the failed run in n8n</a></p>",
+        "options": {
+          "appendAttribution": false
+        }
       },
       "credentials": {
-        "smtp": {
+        "gmailOAuth2": {
           "id": "",
-          "name": "Email (SMTP)"
+          "name": "Gmail account"
         }
       }
     }

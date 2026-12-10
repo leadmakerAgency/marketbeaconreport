@@ -145,7 +145,7 @@ Built by a script in this repo (`automation/mining-news/build-workflow.mjs`), li
 | GitHub | githubApi "leadmakerAgency github" | yes |
 | OpenAI (images) | openAiApi "Mark OpenAI Key" | yes |
 | Google Sheets | "Lead Agency Spreadsheet" | yes |
-| Email (summary) | SMTP (e.g. Brevo SMTP) or Gmail | to confirm |
+| Email (summary and error alerts) | Gmail (OAuth2) | **Decided:** Gmail node |
 
 Every Claude call is a plain **HTTP Request** node to `https://api.anthropic.com/v1/messages` with these headers:
 - `anthropic-version: 2026-10-21`
@@ -312,7 +312,7 @@ The prompts live in their own files, so tuning the writing style is an edit plus
 ### Phase 0: Setup (you, ~15 minutes)
 1. Anthropic Console: create an API key for "Market Beacon n8n" and **set a monthly spend limit**.
 2. Tell me: where your n8n runs (n8n Cloud or self-hosted) and its version (Settings → About). Node versions in the JSON must match it.
-3. Choose the email method for summaries (Brevo SMTP or Gmail) and the address.
+3. Connect the Gmail account that sends the summaries and choose the address they go to.
 4. Confirm or change decisions D1–D8.
 5. Add the Vercel env var `PREVIEW_KEY` (a long random string; I'll generate one for you) in Vercel → Project → Settings → Environment Variables.
 

@@ -47,16 +47,16 @@ date_seen	canonical_url	source_title	status	reason	our_title	post_path	link	prev
 (Tab-separated, so you can paste it into A1 and it fills 16 columns.)
 
 ### 4. Import into n8n
-1. Workflows → Import from file → `n8n-mining-news-errors.json`. Open **Email the error**, pick your email
-   credential and fill From / To. Save.
+1. Workflows → Import from file → `n8n-mining-news-errors.json`. Open **Email the error**, under Credential choose
+   **Create new → Gmail OAuth2** and sign in with the Gmail account that should send the alerts. Fill **To**. Save.
 2. Workflows → Import from file → `n8n-mining-news.json`.
-3. Credentials. GitHub, OpenAI and Google Sheets reuse the ones the keyword autoblog already uses. Create two new ones:
+3. Credentials. GitHub, OpenAI and Google Sheets reuse the ones the keyword autoblog already uses. Create these:
    - **Anthropic API key**: type *Header Auth*, Name `x-api-key`, Value = the API key from step 2.
      Select it in the 5 nodes named *Claude: ...*.
-   - **Email (SMTP)** (or swap the *Email summary* node for Gmail if you prefer). Select it in *Email summary*.
+   - **Gmail**: the one you created in step 1. Select it in *Email summary*.
 4. Open each of the 5 Google Sheets nodes (*Read log*, *Log: not selected*, *Log: unverified*, *Log: write failed*,
    *Log: written*) and pick the Market Beacon spreadsheet; the tab is already set to *Mining news log*.
-5. Open **Config** and fill `PREVIEW_KEY` (same value as Vercel), `NOTIFY_EMAIL` and `FROM_EMAIL`.
+5. Open **Config** and fill `PREVIEW_KEY` (same value as Vercel) and `NOTIFY_EMAIL` (where the daily summary goes).
 6. Workflow settings → Error workflow → **MBR mining news: error alert**. Save.
 
 ### 5. First test (safe)
@@ -84,7 +84,7 @@ Read the preview. If it is good, set `MAX_ARTICLES` back to 3 and **activate** t
 | `DRAFT` | true | Save as drafts instead of publishing. |
 | `LOOKBACK_HOURS` | 30 | Only feed items newer than this. |
 | `MAX_SEARCHES` / `MAX_FETCHES` | 4 / 3 | Research budget per story (search US$0.01 each). |
-| `PREVIEW_KEY`, `NOTIFY_EMAIL`, `FROM_EMAIL` | empty | See setup. |
+| `PREVIEW_KEY`, `NOTIFY_EMAIL` | empty | See setup. Emails are sent from the Gmail account connected in n8n. |
 
 ## Cost (all Haiku 5.5)
 

@@ -27,7 +27,7 @@ const GITHUB_CRED = { githubApi: { id: "oPh1BILDv4rasQFO", name: "leadmakerAgenc
 const OPENAI_CRED = { openAiApi: { id: "TuUAbXRBeFVhVWxO", name: "Mark OpenAI Key" } };
 const SHEETS_CRED = { googleSheetsOAuth2Api: { id: "8CGBmJJQ5Xzf0DxE", name: "Lead Agency Spreadsheet" } };
 const ANTHROPIC_CRED = { httpHeaderAuth: { id: "", name: "Anthropic API key" } };
-const SMTP_CRED = { smtp: { id: "", name: "Email (SMTP)" } };
+const GMAIL_CRED = { gmailOAuth2: { id: "", name: "Gmail account" } };
 const SHEET_DOC = { __rl: true, value: "", mode: "list" }; // pick the Market Beacon sheet after import
 const LOG_TAB = { __rl: true, value: "Mining news log", mode: "name" };
 
@@ -100,8 +100,7 @@ return [{ json: {
   MAX_FETCHES: 3,         // web pages read per story
   FETCH_MAX_TOKENS: 6000, // cap on each page read
   PREVIEW_KEY: "",        // same value as PREVIEW_KEY in Vercel; makes the email preview links work
-  NOTIFY_EMAIL: "",       // where the run summary goes
-  FROM_EMAIL: "",         // sender address your email credential is allowed to send from
+  NOTIFY_EMAIL: "",       // where the run summary goes (sent from the Gmail account connected in "Email summary")
 }}];
 `, { withLib: false });
 
@@ -315,9 +314,9 @@ return [{ json: {
 } }];
 `);
 add({
-  name: "Email summary", type: "n8n-nodes-base.emailSend", typeVersion: 2.1, position: [X(28), 0],
-  parameters: { fromEmail: "={{ $('Config').first().json.FROM_EMAIL }}", toEmail: "={{ $('Config').first().json.NOTIFY_EMAIL }}", subject: "={{ $json.subject }}", emailFormat: "html", html: "={{ $json.html }}", options: {} },
-  credentials: SMTP_CRED, onError: "continueRegularOutput",
+  name: "Email summary", type: "n8n-nodes-base.gmail", typeVersion: 2.1, position: [X(28), 0],
+  parameters: { resource: "message", operation: "send", sendTo: "={{ $('Config').first().json.NOTIFY_EMAIL }}", subject: "={{ $json.subject }}", emailType: "html", message: "={{ $json.html }}", options: { appendAttribution: false } },
+  credentials: GMAIL_CRED, onError: "continueRegularOutput", retryOnFail: true, maxTries: 3, waitBetweenTries: 5000,
 });
 
 // ---------------- Wiring ----------------
@@ -340,7 +339,7 @@ chain("Claude: fact-check", "Apply fact-check", "OpenAI: image", "Image to file"
 // Sticky note with the setup checklist
 add({
   name: "Read me", type: "n8n-nodes-base.stickyNote", typeVersion: 1, position: [X(0) - 40, -700],
-  parameters: { width: 760, height: 520, content: "## Market Beacon mining news\nDaily: MINING.COM feed → Claude picks stories → researches primary sources → writes an original briefing → fact-check → image → commit to GitHub (Vercel publishes).\n\n**Setup** (details in automation/mining-news/README.md):\n1. Credentials: *Anthropic API key* (Header Auth, name `x-api-key`), GitHub, OpenAI, Google Sheets, Email (SMTP).\n2. Pick the Market Beacon spreadsheet in the 4 Google Sheets nodes (tab **Mining news log**).\n3. Fill PREVIEW_KEY, NOTIFY_EMAIL and FROM_EMAIL in **Config**.\n4. Settings → Error workflow → *MBR mining news: error alert*.\n5. Test with **Run manually**, then activate.\n\nAll other settings (models, number of stories, drafts on/off) are in **Config**. Don't edit the code nodes here: change automation/mining-news and rebuild." },
+  parameters: { width: 760, height: 520, content: "## Market Beacon mining news\nDaily: MINING.COM feed → Claude picks stories → researches primary sources → writes an original briefing → fact-check → image → commit to GitHub (Vercel publishes).\n\n**Setup** (details in automation/mining-news/README.md):\n1. Credentials: *Anthropic API key* (Header Auth, name `x-api-key`), GitHub, OpenAI, Google Sheets, Gmail.\n2. Pick the Market Beacon spreadsheet in the 5 Google Sheets nodes (tab **Mining news log**).\n3. Fill PREVIEW_KEY and NOTIFY_EMAIL in **Config**.\n4. Settings → Error workflow → *MBR mining news: error alert*.\n5. Test with **Run manually**, then activate.\n\nAll other settings (models, number of stories, drafts on/off) are in **Config**. Don't edit the code nodes here: change automation/mining-news and rebuild." },
 });
 
 const workflow = {
@@ -355,13 +354,13 @@ fs.writeFileSync(here("n8n-mining-news.json"), JSON.stringify(workflow, null, 2)
 const errNodes = [
   { id: id(), name: "When the news workflow fails", type: "n8n-nodes-base.errorTrigger", typeVersion: 1, position: [0, 0], parameters: {} },
   {
-    id: id(), name: "Email the error", type: "n8n-nodes-base.emailSend", typeVersion: 2.1, position: [260, 0],
+    id: id(), name: "Email the error", type: "n8n-nodes-base.gmail", typeVersion: 2.1, position: [260, 0],
     parameters: {
-      fromEmail: "", toEmail: "", subject: "=Market Beacon mining news FAILED: {{ $json.execution.lastNodeExecuted }}", emailFormat: "html",
-      html: "=<p>The mining news workflow stopped with an error.</p><p><b>Node:</b> {{ $json.execution.lastNodeExecuted }}<br><b>Error:</b> {{ $json.execution.error.message }}</p><p><a href=\"{{ $json.execution.url }}\">Open the failed run in n8n</a></p>",
-      options: {},
+      resource: "message", operation: "send", sendTo: "", subject: "=Market Beacon mining news FAILED: {{ $json.execution.lastNodeExecuted }}", emailType: "html",
+      message: "=<p>The mining news workflow stopped with an error.</p><p><b>Node:</b> {{ $json.execution.lastNodeExecuted }}<br><b>Error:</b> {{ $json.execution.error.message }}</p><p><a href=\"{{ $json.execution.url }}\">Open the failed run in n8n</a></p>",
+      options: { appendAttribution: false },
     },
-    credentials: SMTP_CRED,
+    credentials: GMAIL_CRED,
   },
 ];
 const errWorkflow = { name: "MBR mining news: error alert", nodes: errNodes, connections: { "When the news workflow fails": { main: [[{ node: "Email the error", type: "main", index: 0 }]] } }, pinData: {}, settings: { executionOrder: "v1" }, meta: {} };
