@@ -6,8 +6,8 @@
 //   node test-run.mjs [--max 3] [--model claude-haiku-5-5]
 import fs from "node:fs";
 import Anthropic from "@anthropic-ai/sdk";
-import { out, runCode, set } from "./sim.mjs";
-import { sumUsage } from "./lib.mjs";
+import { out, runCode, set, toDataForSeo } from "./sim.mjs";
+import { sumUsage, parseRss } from "./lib.mjs";
 
 const arg = (name, dflt) => { const i = process.argv.indexOf(`--${name}`); return i > 0 ? process.argv[i + 1] : dflt; };
 const MAX = Number(arg("max", 3));
@@ -35,7 +35,20 @@ await runCode("Config", [{ json: {}, pid: 0 }]);
 const cfg = out["Config"][0].json;
 cfg.MAX_ARTICLES = MAX;
 if (MODEL) for (const k of ["MODEL_SELECT", "MODEL_RESEARCH", "MODEL_WRITE", "MODEL_CHECK"]) cfg[k] = MODEL;
-set("Fetch MINING.COM feed", [{ json: { data: await (await fetch(cfg.FEED_URL, { headers: { "User-Agent": UA } })).text() }, pid: 0 }]);
+// Story list: the real DataForSEO search when DATAFORSEO_LOGIN / DATAFORSEO_PASSWORD are set, otherwise
+// the MINING.COM feed reshaped like a DataForSEO answer (works from a home connection, not from servers).
+let search;
+if (process.env.DATAFORSEO_LOGIN && process.env.DATAFORSEO_PASSWORD) {
+  const auth = Buffer.from(`${process.env.DATAFORSEO_LOGIN}:${process.env.DATAFORSEO_PASSWORD}`).toString("base64");
+  const p = (await import("./sim.mjs")).nodeParams("DataForSEO: Google News");
+  search = await (await fetch("https://api.dataforseo.com/v3/serp/google/news/live/advanced", {
+    method: "POST", headers: { Authorization: `Basic ${auth}`, "Content-Type": "application/json" },
+    body: JSON.stringify([{ keyword: p.keyword, location_name: p.location_name, language_name: p.language_name, depth: p.depth, search_param: p.search_param }]),
+  })).json();
+} else {
+  search = toDataForSeo(parseRss(await (await fetch("https://www.mining.com/feed/", { headers: { "User-Agent": UA } })).text()));
+}
+set("DataForSEO: Google News", [{ json: search, pid: 0 }]);
 set("Our recent posts", [{ json: await (await fetch(`${cfg.SITE}/api/posts/recent`)).json(), pid: 0 }]);
 set("Read log", [{ json: {}, pid: 0 }]);
 const found = await runCode("Find new stories", out["Read log"]);

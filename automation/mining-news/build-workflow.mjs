@@ -26,12 +26,12 @@ const REPO = { __rl: true, value: "marketbeaconreport", mode: "list", cachedResu
 const GITHUB_CRED = { githubApi: { id: "oPh1BILDv4rasQFO", name: "leadmakerAgency github" } };
 const OPENAI_CRED = { openAiApi: { id: "TuUAbXRBeFVhVWxO", name: "Mark OpenAI Key" } };
 const SHEETS_CRED = { googleSheetsOAuth2Api: { id: "8CGBmJJQ5Xzf0DxE", name: "Lead Agency Spreadsheet" } };
+const DATAFORSEO_CRED = { dataForSeoApi: { id: "", name: "DataForSEO account" } };
 const ANTHROPIC_CRED = { httpHeaderAuth: { id: "", name: "Anthropic API key" } };
 const GMAIL_CRED = { gmailOAuth2: { id: "", name: "Gmail account" } };
 const SHEET_DOC = { __rl: true, value: "", mode: "list" }; // pick the Market Beacon sheet after import
 const LOG_TAB = { __rl: true, value: "Mining news log", mode: "name" };
 
-const UA = "Mozilla/5.0 (compatible; MarketBeaconBot/1.0; +https://www.marketbeaconreport.com)";
 const id = () => crypto.randomUUID();
 const nodes = [];
 const connections = {};
@@ -86,7 +86,6 @@ code("Config", [X(1), 0], `
 // ===== All settings for the mining news robot. Change them here. =====
 return [{ json: {
   SITE: "https://www.marketbeaconreport.com",
-  FEED_URL: "https://www.mining.com/feed/",
   // Models (claude-haiku-5-5 is the cheapest; claude-sonnet-5-5 / claude-opus-5-5 write better)
   MODEL_SELECT: "claude-haiku-5-5",
   MODEL_RESEARCH: "claude-haiku-5-5",
@@ -105,13 +104,20 @@ return [{ json: {
 `, { withLib: false });
 
 add({
-  name: "Fetch MINING.COM feed", type: "n8n-nodes-base.httpRequest", typeVersion: 4.2, position: [X(2), 0],
+  // Native DataForSEO node (package n8n-nodes-dataforseo): Google News search for MINING.COM stories.
+  // It asks Google, not MINING.COM, so MINING.COM's firewall is never involved.
+  name: "DataForSEO: Google News", type: "n8n-nodes-dataforseo.dataForSeoSerpApi", typeVersion: 1, position: [X(2), 0],
   parameters: {
-    url: "={{ $json.FEED_URL || 'https://www.mining.com/feed/' }}", // input is Config
-    sendHeaders: true, headerParameters: { parameters: [{ name: "User-Agent", value: UA }, { name: "Accept", value: "application/rss+xml, application/xml, text/xml" }] },
-    options: { response: { response: { responseFormat: "text", outputPropertyName: "data" } }, timeout: 30000 },
+    resource: "google",
+    operation: "get-live-google-news-serp-advanced",
+    keyword: "site:mining.com",
+    location_name: "United States",
+    language_name: "English",
+    depth: 100,
+    search_param: "&tbs=sbd:1", // newest first
   },
-  retryOnFail: true, maxTries: 3, waitBetweenTries: 5000,
+  credentials: DATAFORSEO_CRED,
+  retryOnFail: true, maxTries: 3, waitBetweenTries: 10000,
 });
 add({
   name: "Our recent posts", type: "n8n-nodes-base.httpRequest", typeVersion: 4.2, position: [X(3), 0],
@@ -125,15 +131,16 @@ add({
 });
 code("Find new stories", [X(5), 0], `
 const cfg = { ...$('Config').first().json, prompts: PROMPTS, schemas: SCHEMAS };
-const xml = String($('Fetch MINING.COM feed').first().json.data || '');
+const search = $('DataForSEO: Google News').first().json;
 const recent = $('Our recent posts').first().json || {};
 let logged = [];
 try { logged = $('Read log').all().map((i) => i.json.canonical_url).filter(Boolean); } catch (e) {}
 const memory = $getWorkflowStaticData('global');
-const items = parseRss(xml);
-if (!items.length) throw new Error('The MINING.COM feed returned no items (blocked or changed?). First 200 characters: ' + xml.slice(0, 200));
+const items = parseDataForSeoNews(search, { domain: 'mining.com' });
+if (!items.length) throw new Error('DataForSEO returned no MINING.COM stories. Check the DataForSEO node output and your DataForSEO balance.');
 const candidates = pickCandidates(items, {
   lookbackHours: cfg.LOOKBACK_HOURS,
+  minWords: 0, // Google News gives headline + snippet only
   seenUrls: [...logged, ...(recent.via_urls || []), ...(memory.seen || [])],
   recentTitles: (recent.posts || []).map((p) => p.title),
 });
@@ -323,7 +330,7 @@ add({
 // ---------------- Wiring ----------------
 chain("Every day 19:00 UTC", "Config");
 chain("Run manually", "Config");
-chain("Config", "Fetch MINING.COM feed", "Our recent posts", "Read log", "Find new stories", "Claude: pick stories");
+chain("Config", "DataForSEO: Google News", "Our recent posts", "Read log", "Find new stories", "Claude: pick stories");
 link("Claude: pick stories", "Not-selected rows"); // runs first (it sits higher on the canvas)
 link("Claude: pick stories", "Stories to write");
 chain("Not-selected rows", "Log: not selected");
@@ -340,7 +347,7 @@ chain("Claude: fact-check", "Apply fact-check", "OpenAI: image", "Image to file"
 // Sticky note with the setup checklist
 add({
   name: "Read me", type: "n8n-nodes-base.stickyNote", typeVersion: 1, position: [X(0) - 40, -700],
-  parameters: { width: 760, height: 520, content: "## Market Beacon mining news\nDaily: MINING.COM feed → Claude picks stories → researches primary sources → writes an original briefing → fact-check → image → commit to GitHub (Vercel publishes).\n\n**Setup** (details in automation/mining-news/README.md):\n1. Credentials: *Anthropic API key* (Header Auth, name `x-api-key`), GitHub, OpenAI, Google Sheets, Gmail.\n2. Pick the Market Beacon spreadsheet in the 5 Google Sheets nodes (tab **Mining news log**).\n3. Fill PREVIEW_KEY and NOTIFY_EMAIL in **Config**.\n4. Settings → Error workflow → *MBR mining news: error alert*.\n5. Test with **Run manually**, then activate.\n\nAll other settings (models, number of stories, drafts on/off) are in **Config**. Don't edit the code nodes here: change automation/mining-news and rebuild." },
+  parameters: { width: 760, height: 520, content: "## Market Beacon mining news\nDaily: DataForSEO finds new MINING.COM stories on Google News → Claude picks stories → researches primary sources → writes an original briefing → fact-check → image → commit to GitHub (Vercel publishes).\n\n**Setup** (details in automation/mining-news/README.md):\n1. Credentials: *Anthropic API key* (Header Auth, name `x-api-key`), DataForSEO, GitHub, OpenAI, Google Sheets, Gmail.\n2. Pick the Market Beacon spreadsheet in the 5 Google Sheets nodes (tab **Mining news log**).\n3. Fill PREVIEW_KEY and NOTIFY_EMAIL in **Config**.\n4. Settings → Error workflow → *MBR mining news: error alert*.\n5. Test with **Run manually**, then activate.\n\nAll other settings (models, number of stories, drafts on/off) are in **Config**. Don't edit the code nodes here: change automation/mining-news and rebuild." },
 });
 
 const workflow = {

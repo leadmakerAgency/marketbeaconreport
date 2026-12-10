@@ -4,7 +4,8 @@
 import fs from "node:fs";
 import assert from "node:assert/strict";
 
-import { out, staticData, runCode, set, httpEach } from "./sim.mjs";
+import { out, staticData, runCode, set, httpEach, toDataForSeo } from "./sim.mjs";
+import { parseRss } from "./lib.mjs";
 
 // ---- fake services ----
 const usage = (i, o, s = 0) => ({ input_tokens: i, output_tokens: o, server_tool_use: { web_search_requests: s } });
@@ -18,7 +19,7 @@ const recent = await (await fetch("https://www.marketbeaconreport.com/api/posts/
 await runCode("Config", [{ json: {}, pid: 0 }]);
 out["Config"][0].json.PREVIEW_KEY = "test-key";
 out["Config"][0].json.LOOKBACK_HOURS = 24 * 7;
-set("Fetch MINING.COM feed", [{ json: { data: feed }, pid: 0 }]);
+set("DataForSEO: Google News", [{ json: toDataForSeo(parseRss(feed)), pid: 0 }]);
 set("Our recent posts", [{ json: recent, pid: 0 }]);
 set("Read log", [{ json: { canonical_url: "https://www.mining.com/already-logged/" }, pid: 0 }]);
 const found = await runCode("Find new stories", out["Read log"]);

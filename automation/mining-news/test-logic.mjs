@@ -67,4 +67,17 @@ fs.writeFileSync(new URL("./.test-post.md", import.meta.url), md);
 // Cost
 assert.equal(L.usageCost("claude-haiku-5-5", { input_tokens: 1e6, output_tokens: 1e6 }), 3); // long-prompt rate: 0.5 + 2.5
 assert.equal(Math.round(L.usageCost("claude-haiku-5-5", { input_tokens: 50000, output_tokens: 10000, server_tool_use: { web_search_requests: 2 } }) * 1e6) / 1e6, 0.03);
+// DataForSEO parsing (Google News live advanced shape, with nested top stories and other domains)
+const dfs = { status_code: 20000, tasks: [{ status_code: 20000, result: [{ items: [
+  { type: "news_search", title: "BHP secures labour deal at Chile&#8217;s Spence copper mine", url: "https://www.mining.com/bhp-spence/", snippet: "BHP said on Wednesday...", timestamp: "2026-12-10 16:23:31 +00:00" },
+  { type: "top_stories", items: [{ type: "top_stories_element", title: "Gold hits record", url: "https://www.mining.com/gold-record/", time_published: "3 hours ago" }, { title: "Elsewhere", url: "https://www.reuters.com/x" }] },
+] }] }] };
+const dn = L.parseDataForSeoNews(dfs, { now: Date.parse("2026-12-10T20:00:00Z") });
+assert.deepEqual(dn.map((d) => d.url), ["https://www.mining.com/bhp-spence/", "https://www.mining.com/gold-record/"]);
+assert.equal(dn[0].published, "2026-12-10T16:23:31.000Z");
+assert.equal(dn[0].title, "BHP secures labour deal at Chile\u2019s Spence copper mine");
+assert.equal(dn[1].published, "2026-12-10T17:00:00.000Z");
+assert.equal(L.parseDataForSeoNews({ json: dfs }).length, 2, "nested json accepted");
+assert.throws(() => L.parseDataForSeoNews({ status_code: 40200, status_message: "Payment Required." }), /40200/);
+assert.equal(L.pickCandidates(dn, { now: Date.parse("2026-12-10T20:00:00Z"), minWords: 0 }).length, 2);
 console.log("all logic checks passed");

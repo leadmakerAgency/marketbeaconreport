@@ -12,6 +12,7 @@ Runs on: **n8n** (the website changes live in this repo and deploy through Verce
 > - The feed is read with an **HTTP Request node** sending a browser-style User-Agent (MINING.COM returns 403 to n8n's RSS Read node) and parsed in a Code node.
 > - The Anthropic key is an n8n **Header Auth** credential (`x-api-key`). Config is a Code node, not a Set node.
 > - The flow has **no loops or re-merging branches**: stories run as parallel items; a paused research call is resumed by one always-run node; unverified or failed stories go to a Sheet log branch; fact-check failures, originality failures and format problems force `draft: true` with a `# review:` note instead of a rewrite.
+> - **Update 10 Dec 2026:** MINING.COM's firewall (CloudFront) answers the n8n server with "403 Request blocked". The workflow no longer contacts MINING.COM at all: the native **DataForSEO node** searches Google News for `site:mining.com` (live, advanced, newest first) and the workflow works from headline, link, time and snippet. Everything after story discovery is unchanged. Cost: about US$0.002 per daily search.
 > - Setup steps: [README.md](README.md).
 
 ## 1. What we are building, in one paragraph

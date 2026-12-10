@@ -101,6 +101,61 @@ export function parseRss(xml) {
   });
 }
 
+// ---------- DataForSEO (Google News results) ----------
+function dfsTime(item, now) {
+  const ts = String(item.timestamp || "").trim();
+  const m = /^(\d{4}-\d\d-\d\d)[ T](\d\d:\d\d:\d\d)\s*([+-]\d\d:?\d\d|Z)?$/.exec(ts);
+  if (m) {
+    const tz = !m[3] || m[3] === "Z" ? "Z" : m[3].replace(/^([+-]\d\d)(\d\d)$/, "$1:$2");
+    const d = Date.parse(`${m[1]}T${m[2]}${tz}`);
+    if (!Number.isNaN(d)) return new Date(d).toISOString();
+  }
+  const rel = /(\d+)\s*(minute|min|hour|day|week)s?\s+ago/i.exec(String(item.time_published || ""));
+  if (rel) {
+    const unit = { minute: 60e3, min: 60e3, hour: 3600e3, day: 86400e3, week: 604800e3 }[rel[2].toLowerCase()];
+    return new Date(now - Number(rel[1]) * unit).toISOString();
+  }
+  return null;
+}
+
+/**
+ * Turns the output of the DataForSEO node (Google News, live, advanced) into feed items.
+ * Only headline, link, time and snippet are available; the article text is not.
+ */
+export function parseDataForSeoNews(output, { domain = "mining.com", now = Date.now() } = {}) {
+  const resp = output && output.tasks ? output : output && output.json && output.json.tasks ? output.json : output;
+  if (!resp || !Array.isArray(resp.tasks)) throw new Error("DataForSEO: unexpected response: " + JSON.stringify(output).slice(0, 300));
+  if (resp.status_code && resp.status_code !== 20000) throw new Error(`DataForSEO error ${resp.status_code}: ${resp.status_message}`);
+  const task = resp.tasks[0] || {};
+  if (task.status_code && task.status_code !== 20000) throw new Error(`DataForSEO task error ${task.status_code}: ${task.status_message}`);
+  const found = [];
+  const walk = (list) => {
+    for (const it of list || []) {
+      if (!it || typeof it !== "object") continue;
+      if (it.url && it.title) found.push(it);
+      if (Array.isArray(it.items)) walk(it.items);
+    }
+  };
+  for (const r of task.result || []) walk(r.items);
+  const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
+  const seen = new Set();
+  const out = [];
+  for (const it of found) {
+    if (domain && !(host(it.url) === domain || host(it.url).endsWith("." + domain))) continue;
+    if (seen.has(it.url)) continue;
+    seen.add(it.url);
+    out.push({
+      title: decodeEntities(it.title).replace(/\s+/g, " ").trim(),
+      url: it.url,
+      published: dfsTime(it, now),
+      categories: [],
+      author: "",
+      text: decodeEntities(it.snippet || it.description || "").replace(/\s+/g, " ").trim(),
+    });
+  }
+  return out;
+}
+
 /**
  * Feed items that are new and worth showing the editor: recent, long enough, not in a skipped
  * category, not seen before (log, site, workflow memory), no reposts or near-duplicate titles.
@@ -132,7 +187,7 @@ const jsonFormat = (schema) => ({ type: "json_schema", schema });
 export function selectRequest(cfg, candidates, recent) {
   const recentLines = (recent?.posts || []).slice(0, 40).map((p) => `- ${p.title} (${String(p.date).slice(0, 10)})`).join("\n") || "- none";
   const cand = candidates
-    .map((c, i) => `[${i + 1}] URL: ${c.url}\nTitle: ${c.title}\nCategories: ${c.categories.join(", ") || "none"}\nPublished: ${c.published}\nOpening:\n${c.excerpt}`)
+    .map((c, i) => `[${i + 1}] URL: ${c.url}\nTitle: ${c.title}\nCategories: ${c.categories.join(", ") || "none"}\nPublished: ${c.published}\nSummary:\n${c.excerpt || "(headline only)"}`)
     .join("\n\n");
   return {
     model: cfg.MODEL_SELECT,
