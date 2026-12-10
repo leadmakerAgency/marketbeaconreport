@@ -15,6 +15,7 @@ const nextConfig: NextConfig = {
     "/**/*": ["./src/assets/fonts/**/*", "./content/posts/**/*"],
     // Post pages read each photo's size from the file.
     "/briefings/**/*": ["./public/images/posts/**/*"],
+    "/preview/**/*": ["./public/images/posts/**/*"],
   },
   async redirects() {
     return [

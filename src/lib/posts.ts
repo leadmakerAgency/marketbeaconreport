@@ -23,6 +23,14 @@ export type Post = {
   /** Search phrases the post is written for. Used in metadata and structured data only. */
   keywords: string[];
   disclosure?: string;
+  /** "news" for dated news briefings, "explainer" (default) for evergreen pieces. */
+  kind: "news" | "explainer";
+  /** Who first reported the story, credited and linked on the page. */
+  via?: { label: string; url: string };
+  /** Researched and drafted with AI tools; the page says so. */
+  aiAssisted: boolean;
+  /** Exchange tickers the post is about, e.g. ASX:BHP. Used in structured data. */
+  tickers: string[];
   image?: PostImage;
   blocks: string[];
   sources: { label: string; url: string }[];
@@ -57,6 +65,7 @@ function toBlocks(body: string): string[] {
 const str = (v: unknown) => (typeof v === "string" ? v.trim() : v == null ? "" : String(v).trim());
 const slugify = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9\s-]/g, "").trim().replace(/[\s-]+/g, "-");
 const TAGS = Object.keys(POST_LABEL) as Post["tag"][];
+const toList = (v: unknown) => (Array.isArray(v) ? v : str(v).split(",")).map(str).filter(Boolean);
 const toIso = (v: unknown) => {
   if (!v) return undefined;
   const d = v instanceof Date ? v : new Date(str(v));
@@ -94,8 +103,12 @@ function readPost(file: string): Post | null {
       date: date.toISOString(),
       updated: toIso(data.updated),
       draft: data.draft === true,
-      keywords: (Array.isArray(data.keywords) ? data.keywords : str(data.keywords).split(",")).map(str).filter(Boolean),
+      keywords: toList(data.keywords),
       disclosure: str(data.disclosure) || undefined,
+      kind: data.kind === "news" ? "news" : "explainer",
+      via: str(data.via?.url) ? { label: str(data.via?.label) || str(data.via?.url), url: str(data.via?.url) } : undefined,
+      aiAssisted: data.ai_assisted === true,
+      tickers: toList(data.tickers).map((t) => t.toUpperCase()),
       image: readImage(data.photo, file),
       blocks: toBlocks(content),
       sources,
@@ -134,3 +147,12 @@ export function allPosts(): Post[] {
 }
 
 export const postBySlug = (slug: string) => allPosts().find((p) => p.slug === slug);
+
+/** Any post by slug, drafts and future posts included. Only for the key-protected /preview page. */
+export const anyPostBySlug = (slug: string) => loadAll().find((p) => p.slug === slug);
+
+/** Every slug and every "via" (first reported by) URL, drafts included, so the news robot never repeats a story or a slug. */
+export function postIndex() {
+  const all = loadAll();
+  return { slugs: all.map((p) => p.slug), viaUrls: all.flatMap((p) => (p.via ? [p.via.url] : [])) };
+}

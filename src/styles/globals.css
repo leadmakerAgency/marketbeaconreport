@@ -275,6 +275,8 @@ h1, h2, h3 { text-wrap: balance; }
 .article .sources { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 8px; }
 .article .sources h2 { font-size: 20px !important; margin: 12px 0 8px !important; }
 .article .sources li { font-size: 14px; }
+.article .post-note { font-size: 14px; line-height: 1.6; color: var(--muted, #5b6573); margin: 12px 0 0; }
+.news-label { display: inline-block; background: var(--blue); color: #fff; padding: 3px 7px; border-radius: 3px; letter-spacing: .12em; }
 .post-figure { margin: 0 0 28px; }
 .post-figure img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-radius: 4px; }
 .post-figure figcaption { font-size: 13px; line-height: 1.5; color: var(--muted); margin-top: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }

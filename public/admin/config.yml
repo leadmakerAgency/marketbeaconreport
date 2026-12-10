@@ -75,6 +75,35 @@ collections:
         widget: text
         required: false
         hint: "Optional. Shown in a box above the article, for example when the post is sponsored or we hold a position."
+      - label: Kind
+        name: kind
+        widget: select
+        required: false
+        default: explainer
+        options:
+          - { label: Explainer or analysis, value: explainer }
+          - { label: News, value: news }
+        hint: "News posts show a News label. The mining news robot sets this."
+      - label: First reported by
+        name: via
+        widget: object
+        required: false
+        collapsed: true
+        hint: "Optional. Credits the outlet that broke the story, with a link, under the sources."
+        fields:
+          - { label: Outlet name, name: label, widget: string, required: false }
+          - { label: Link to their story, name: url, widget: string, required: false }
+      - label: AI-assisted
+        name: ai_assisted
+        widget: boolean
+        default: false
+        required: false
+        hint: "On when the post was researched or drafted with AI. Shows a short note at the end of the article."
+      - label: Tickers
+        name: tickers
+        widget: list
+        required: false
+        hint: "Optional. Exchange tickers the post is about, e.g. ASX:BHP or TSX:IVN. Used in search structured data."
       - label: Photo
         name: photo
         widget: object
