@@ -107,7 +107,7 @@ return [{ json: {
 add({
   name: "Fetch MINING.COM feed", type: "n8n-nodes-base.httpRequest", typeVersion: 4.2, position: [X(2), 0],
   parameters: {
-    url: "={{ $('Config').first().json.FEED_URL }}",
+    url: "={{ $json.FEED_URL || 'https://www.mining.com/feed/' }}", // input is Config
     sendHeaders: true, headerParameters: { parameters: [{ name: "User-Agent", value: UA }, { name: "Accept", value: "application/rss+xml, application/xml, text/xml" }] },
     options: { response: { response: { responseFormat: "text", outputPropertyName: "data" } }, timeout: 30000 },
   },
@@ -115,7 +115,7 @@ add({
 });
 add({
   name: "Our recent posts", type: "n8n-nodes-base.httpRequest", typeVersion: 4.2, position: [X(3), 0],
-  parameters: { url: "={{ $('Config').first().json.SITE }}/api/posts/recent", options: { timeout: 30000 } },
+  parameters: { url: "https://www.marketbeaconreport.com/api/posts/recent", options: { timeout: 30000 } },
   retryOnFail: true, maxTries: 3, waitBetweenTries: 5000,
 });
 add({
@@ -309,13 +309,14 @@ const skipped = [...rows('Unverified rows'), ...rows('Write-failed rows')];
 const total = [...done, ...skipped].reduce((s, r) => s + Number(r.cost_usd || 0), 0) + sumUsage(rows('Claude: pick stories')).cost;
 const drafts = done.filter((r) => r.status === 'draft').length;
 return [{ json: {
+  to: $('Config').first().json.NOTIFY_EMAIL,
   subject: 'Market Beacon mining news: ' + done.length + ' written' + (drafts ? ' (' + drafts + ' drafts to review)' : '') + ', ' + skipped.length + ' skipped',
   html: summaryHtml(done, skipped, total),
 } }];
 `);
 add({
   name: "Email summary", type: "n8n-nodes-base.gmail", typeVersion: 2.1, position: [X(28), 0],
-  parameters: { resource: "message", operation: "send", sendTo: "={{ $('Config').first().json.NOTIFY_EMAIL }}", subject: "={{ $json.subject }}", emailType: "html", message: "={{ $json.html }}", options: { appendAttribution: false } },
+  parameters: { resource: "message", operation: "send", sendTo: "={{ $json.to }}", subject: "={{ $json.subject }}", emailType: "html", message: "={{ $json.html }}", options: { appendAttribution: false } },
   credentials: GMAIL_CRED, onError: "continueRegularOutput", retryOnFail: true, maxTries: 3, waitBetweenTries: 5000,
 });
 
