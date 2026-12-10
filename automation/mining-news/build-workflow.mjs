@@ -280,20 +280,29 @@ add({
   },
   credentials: OPENAI_CRED, retryOnFail: true, maxTries: 3, waitBetweenTries: 5000,
 });
-add({
-  name: "Image to file", type: "n8n-nodes-base.convertToFile", typeVersion: 1.1, position: [X(20), 0],
-  parameters: { operation: "toBinary", sourceProperty: "data[0].b64_json", options: { fileName: "image.jpg", mimeType: "image/jpeg" } },
-});
-code("Attach image path", [X(21), 0], `
-return { json: same('Apply fact-check'), binary: $input.item.binary };
+// The image goes to GitHub as the base64 text OpenAI returns, through the GitHub REST API. No n8n binary files:
+// on n8n with filesystem binary storage, a file passed through a Code node reaches the GitHub node as a
+// "filesystem-v2" reference, and GitHub rejects it ("content is not valid Base64").
+code("Attach image path", [X(20), 0], `
+const b64 = $json.data && $json.data[0] && $json.data[0].b64_json;
+if (!b64) throw new Error('OpenAI returned no image: ' + JSON.stringify($json).slice(0, 300));
+return { json: { ...same('Apply fact-check'), imageB64: b64 } };
 `, { each: true, withLib: false });
 add({
-  name: "GitHub: upload image", type: "n8n-nodes-base.github", typeVersion: 1.1, position: [X(22), 0],
-  parameters: { resource: "file", owner: OWNER, repository: REPO, filePath: "={{ $json.imagePath }}", binaryData: true, commitMessage: "=Image for: {{ $json.article.title }}" },
+  name: "GitHub: upload image", type: "n8n-nodes-base.httpRequest", typeVersion: 4.2, position: [X(22), 0],
+  parameters: {
+    method: "PUT",
+    url: "=https://api.github.com/repos/leadmakerAgency/marketbeaconreport/contents/{{ $json.imagePath }}",
+    authentication: "predefinedCredentialType", nodeCredentialType: "githubApi",
+    sendHeaders: true, headerParameters: { parameters: [{ name: "Accept", value: "application/vnd.github+json" }, { name: "X-GitHub-Api-Version", value: "2022-11-28" }] },
+    sendBody: true, specifyBody: "json",
+    jsonBody: "={{ JSON.stringify({ message: 'Image for: ' + $json.article.title, content: $json.imageB64 }) }}",
+    options: { timeout: 120000 },
+  },
   credentials: GITHUB_CRED, retryOnFail: true, maxTries: 3, waitBetweenTries: 5000,
 });
 code("Build post file", [X(23), 0], `
-const p = same('Attach image path');
+const { imageB64, ...p } = same('Attach image path'); // drop the image data, it is already on GitHub
 const markdown = buildPost({ article: p.article, story: p.story, slug: p.slug, date: p.date, draft: p.draft, imagePath: p.imagePath, reviewNote: p.reviewNote });
 return { json: { ...p, markdown } };
 `, { each: true });
@@ -347,7 +356,7 @@ chain("Build article request", "Claude: write", "Check article", "Article writte
 link("Article written?", "Claude: fact-check", 0);
 link("Article written?", "Write-failed rows", 1);
 chain("Write-failed rows", "Log: write failed");
-chain("Claude: fact-check", "Apply fact-check", "OpenAI: image", "Image to file", "Attach image path", "GitHub: upload image", "Build post file", "GitHub: create post", "Log row", "Log: written", "Run summary", "Email summary");
+chain("Claude: fact-check", "Apply fact-check", "OpenAI: image", "Attach image path", "GitHub: upload image", "Build post file", "GitHub: create post", "Log row", "Log: written", "Run summary", "Email summary");
 
 // Sticky note with the setup checklist
 add({

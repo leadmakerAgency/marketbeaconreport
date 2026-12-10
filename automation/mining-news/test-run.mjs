@@ -87,8 +87,8 @@ if (verified.length) {
   set("Article written?", ok);
   await claudeEach("Claude: fact-check", ok);
   const applied = await runCode("Apply fact-check", out["Claude: fact-check"]);
-  set("Image to file", applied.map((it) => ({ json: {}, binary: {}, pid: it.pid })));
-  set("GitHub: upload image", await runCode("Attach image path", out["Image to file"]));
+  set("OpenAI: image", applied.map((it) => ({ json: { data: [{ b64_json: "AAAA" }] }, pid: it.pid })));
+  set("GitHub: upload image", await runCode("Attach image path", out["OpenAI: image"]));
   for (const p of await runCode("Build post file", out["GitHub: upload image"])) {
     const j = p.json;
     const file = j.postPath.split("/").pop();

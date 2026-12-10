@@ -69,12 +69,13 @@ console.log(`draft=${ap.draft} slug=${ap.slug} note="${ap.reviewNote}"`);
 assert.ok(ap.postPath.startsWith("content/posts/") && ap.imagePath.startsWith("public/images/posts/"));
 assert.ok(ap.links.preview.includes("key=test-key"));
 httpEach("OpenAI: image", applied, () => ({ data: [{ b64_json: "AAAA" }] }));
-set("Image to file", applied.map((it) => ({ json: {}, binary: { data: { mimeType: "image/jpeg" } }, pid: it.pid })));
-const att = await runCode("Attach image path", out["Image to file"]);
-assert.ok(att[0].binary?.data, "binary kept");
+const att = await runCode("Attach image path", out["OpenAI: image"]);
+assert.equal(att[0].json.imageB64, "AAAA", "image data carried to the GitHub upload");
+
 set("GitHub: upload image", att);
 const built = await runCode("Build post file", out["GitHub: upload image"]);
 const md = built[0].json.markdown;
+assert.ok(!("imageB64" in built[0].json), "image data not carried past the upload");
 fs.writeFileSync(new URL("./.test-workflow-post.md", import.meta.url), md);
 set("GitHub: create post", built);
 const logs = await runCode("Log row", out["GitHub: create post"]);
