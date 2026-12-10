@@ -2,7 +2,7 @@
 title: "Canada's critical minerals alliance adds 35 deals worth C$15.7 billion"
 slug: canadas-critical-minerals-alliance-adds-35-deals-worth-c157-billion
 date: 2026-12-10T20:16:29Z
-draft: true
+draft: false
 desk: mining
 kind: news
 preview: "The Government of Canada announced 35 new critical minerals partnerships and investments with 13 countries on 9 December 2026, covering 16 Canadian projects worth C$15.7 billion."
