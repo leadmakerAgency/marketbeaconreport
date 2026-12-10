@@ -92,3 +92,17 @@ assert.equal(fm.data.via.label, "MINING.COM");
 assert.equal(fm.data.draft, false, "publishes live: fact-check fixed, wording original, only format notes");
 assert.ok(fm.content.includes("> **The number:**") && !fm.content.includes("—"));
 console.log("workflow simulation passed");
+
+// Every log node maps every sheet column to the field of the same name, and the row builders send exactly those fields.
+{
+  const { nodeParams: np } = await import("./sim.mjs");
+  const cols = ["date_seen", "canonical_url", "source_title", "status", "reason", "our_title", "post_path", "link", "preview_url", "admin_url", "primary_source", "searches", "input_tokens", "output_tokens", "cost_usd", "run_id"];
+  for (const n of ["Log: not selected", "Log: unverified", "Log: write failed", "Log: written"]) {
+    const c = np(n).columns;
+    assert.equal(c.mappingMode, "defineBelow", n);
+    assert.deepEqual(Object.keys(c.value), cols, n);
+    for (const k of cols) assert.equal(c.value[k], `={{ $json.${k} }}`, `${n} ${k}`);
+  }
+  assert.deepEqual(Object.keys(logs[0].json), cols, "written row has exactly the sheet columns");
+  console.log("log column mapping checked");
+}

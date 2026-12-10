@@ -2,7 +2,7 @@
   "name": "MBR mining news",
   "nodes": [
     {
-      "id": "30c8ff82-8416-4d7d-835e-eb7f3ff2a489",
+      "id": "28e83c13-7c4a-485f-b25c-4adc6e2d345b",
       "name": "Every day 19:00 UTC",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
@@ -21,7 +21,7 @@
       }
     },
     {
-      "id": "b9a83e4c-d8f5-4ff7-a4dd-965ba26142c0",
+      "id": "f3cf48cb-bb18-4276-9667-22fe4ae62eed",
       "name": "Run manually",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
@@ -32,7 +32,7 @@
       "parameters": {}
     },
     {
-      "id": "2b10ab7e-80f1-4ff5-be0f-957d3e36f714",
+      "id": "589f0bf1-b412-401b-8893-7e47203e3bcd",
       "name": "Config",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -45,7 +45,7 @@
       }
     },
     {
-      "id": "c499c14e-3e1e-459b-ac1d-831771366af5",
+      "id": "cd33057c-00e9-46ef-9a45-d0cc7fc93bb8",
       "name": "DataForSEO: Google News",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -76,7 +76,7 @@
       "waitBetweenTries": 10000
     },
     {
-      "id": "904da390-967a-4e1e-bd21-f47dad11af71",
+      "id": "5ef3e28c-2590-492c-9bd9-a419814c49a2",
       "name": "Our recent posts",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -95,7 +95,7 @@
       "waitBetweenTries": 5000
     },
     {
-      "id": "b1be32c5-8fc8-4fec-bc73-2cc85182ca66",
+      "id": "43a74646-72e6-4780-a12b-502f96e86bd4",
       "name": "Read log",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
@@ -129,7 +129,7 @@
       "waitBetweenTries": 5000
     },
     {
-      "id": "00826f66-962d-41f4-af97-672fc92e0d51",
+      "id": "dffbcea8-f2d6-4ab6-a383-d9f8f83daf84",
       "name": "Find new stories",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -142,7 +142,7 @@
       }
     },
     {
-      "id": "f8518d2e-5b06-4725-87ae-73a0c32ec69e",
+      "id": "df790461-f0a5-4b59-b9e7-933de8a8a1eb",
       "name": "Claude: pick stories",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -186,7 +186,7 @@
       "waitBetweenTries": 5000
     },
     {
-      "id": "b028f3e8-a74e-4028-870e-eddeba8e697a",
+      "id": "64eda506-9232-472a-8ff5-8cfdc76c6889",
       "name": "Stories to write",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -199,7 +199,7 @@
       }
     },
     {
-      "id": "1da33252-7989-4c21-a42b-fe80bd9cdcec",
+      "id": "e7d2cdc1-dda4-4f8a-ba61-4e5785bdfe3e",
       "name": "Not-selected rows",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -212,7 +212,7 @@
       }
     },
     {
-      "id": "5ce4b1a1-05f4-4bc6-9449-1faa5b03ec9a",
+      "id": "83fe256e-1ac7-42ba-a0e4-996af3086581",
       "name": "Log: not selected",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
@@ -233,10 +233,172 @@
           "mode": "name"
         },
         "columns": {
-          "mappingMode": "autoMapInputData",
-          "value": {},
+          "mappingMode": "defineBelow",
+          "value": {
+            "date_seen": "={{ $json.date_seen }}",
+            "canonical_url": "={{ $json.canonical_url }}",
+            "source_title": "={{ $json.source_title }}",
+            "status": "={{ $json.status }}",
+            "reason": "={{ $json.reason }}",
+            "our_title": "={{ $json.our_title }}",
+            "post_path": "={{ $json.post_path }}",
+            "link": "={{ $json.link }}",
+            "preview_url": "={{ $json.preview_url }}",
+            "admin_url": "={{ $json.admin_url }}",
+            "primary_source": "={{ $json.primary_source }}",
+            "searches": "={{ $json.searches }}",
+            "input_tokens": "={{ $json.input_tokens }}",
+            "output_tokens": "={{ $json.output_tokens }}",
+            "cost_usd": "={{ $json.cost_usd }}",
+            "run_id": "={{ $json.run_id }}"
+          },
           "matchingColumns": [],
-          "schema": []
+          "schema": [
+            {
+              "id": "date_seen",
+              "displayName": "date_seen",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "canonical_url",
+              "displayName": "canonical_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source_title",
+              "displayName": "source_title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "reason",
+              "displayName": "reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "our_title",
+              "displayName": "our_title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "post_path",
+              "displayName": "post_path",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "link",
+              "displayName": "link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "preview_url",
+              "displayName": "preview_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "admin_url",
+              "displayName": "admin_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "primary_source",
+              "displayName": "primary_source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "searches",
+              "displayName": "searches",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "input_tokens",
+              "displayName": "input_tokens",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "output_tokens",
+              "displayName": "output_tokens",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "cost_usd",
+              "displayName": "cost_usd",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "run_id",
+              "displayName": "run_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
         },
         "options": {}
       },
@@ -252,7 +414,7 @@
       "waitBetweenTries": 5000
     },
     {
-      "id": "c2eaf9bc-b941-4a42-9b4f-8570b55f59ef",
+      "id": "bed6d6b9-395f-4ff7-9f76-9c466073c33b",
       "name": "Claude: research",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -297,7 +459,7 @@
       "onError": "continueRegularOutput"
     },
     {
-      "id": "89710f63-d031-4b3b-b60e-779f4f2af1f5",
+      "id": "f798fad1-96ae-4c73-be4f-a2e8c8bdf216",
       "name": "Research: continue if paused",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -311,7 +473,7 @@
       }
     },
     {
-      "id": "80227d4c-2f2d-42a0-8072-1da26087231c",
+      "id": "7a0b00ed-60c5-447b-90eb-f3581eb72479",
       "name": "Claude: research (resume)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -356,7 +518,7 @@
       "onError": "continueRegularOutput"
     },
     {
-      "id": "3e2ebf35-4f4f-4017-a61d-c459150a6daa",
+      "id": "5d702585-9511-4ebe-905e-edc41ad70a8d",
       "name": "Research brief",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -370,7 +532,7 @@
       }
     },
     {
-      "id": "2baa6c10-36ad-4371-b56d-ff51576d5bfd",
+      "id": "11ae8da7-aff7-4500-85e6-6acda8d66e28",
       "name": "Verified?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
@@ -387,7 +549,7 @@
           },
           "conditions": [
             {
-              "id": "80b9d81e-8c94-452a-b971-6718b42abc42",
+              "id": "355e9b4d-7032-493d-ad37-d1fb93518ac8",
               "leftValue": "={{ $json.research.verdict }}",
               "rightValue": "VERIFIED",
               "operator": {
@@ -402,7 +564,7 @@
       }
     },
     {
-      "id": "091d7535-318e-44d5-b8ab-b68a7e0870cd",
+      "id": "837433ea-3d99-4e01-9573-1390875e5d5d",
       "name": "Unverified rows",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -416,7 +578,7 @@
       }
     },
     {
-      "id": "3dc4542b-f08a-43d9-9d74-4d20c4cf2440",
+      "id": "5e0b7b8e-aef5-4485-bfa3-40b0f849fc47",
       "name": "Log: unverified",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
@@ -437,10 +599,172 @@
           "mode": "name"
         },
         "columns": {
-          "mappingMode": "autoMapInputData",
-          "value": {},
+          "mappingMode": "defineBelow",
+          "value": {
+            "date_seen": "={{ $json.date_seen }}",
+            "canonical_url": "={{ $json.canonical_url }}",
+            "source_title": "={{ $json.source_title }}",
+            "status": "={{ $json.status }}",
+            "reason": "={{ $json.reason }}",
+            "our_title": "={{ $json.our_title }}",
+            "post_path": "={{ $json.post_path }}",
+            "link": "={{ $json.link }}",
+            "preview_url": "={{ $json.preview_url }}",
+            "admin_url": "={{ $json.admin_url }}",
+            "primary_source": "={{ $json.primary_source }}",
+            "searches": "={{ $json.searches }}",
+            "input_tokens": "={{ $json.input_tokens }}",
+            "output_tokens": "={{ $json.output_tokens }}",
+            "cost_usd": "={{ $json.cost_usd }}",
+            "run_id": "={{ $json.run_id }}"
+          },
           "matchingColumns": [],
-          "schema": []
+          "schema": [
+            {
+              "id": "date_seen",
+              "displayName": "date_seen",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "canonical_url",
+              "displayName": "canonical_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source_title",
+              "displayName": "source_title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "reason",
+              "displayName": "reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "our_title",
+              "displayName": "our_title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "post_path",
+              "displayName": "post_path",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "link",
+              "displayName": "link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "preview_url",
+              "displayName": "preview_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "admin_url",
+              "displayName": "admin_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "primary_source",
+              "displayName": "primary_source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "searches",
+              "displayName": "searches",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "input_tokens",
+              "displayName": "input_tokens",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "output_tokens",
+              "displayName": "output_tokens",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "cost_usd",
+              "displayName": "cost_usd",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "run_id",
+              "displayName": "run_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
         },
         "options": {}
       },
@@ -456,7 +780,7 @@
       "waitBetweenTries": 5000
     },
     {
-      "id": "9ce5d5b6-51a0-42e1-8d9d-65f99e97ec10",
+      "id": "2c48c1f2-4cd4-4999-afa3-fa8eaa4e6cf2",
       "name": "Build article request",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -470,7 +794,7 @@
       }
     },
     {
-      "id": "8c5757fb-65a0-4243-8a09-15a57d37a529",
+      "id": "645d380c-7daf-4170-9493-6a092fdce689",
       "name": "Claude: write",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -515,7 +839,7 @@
       "onError": "continueRegularOutput"
     },
     {
-      "id": "a747b58d-8c62-4942-bc30-a5b540df1ab1",
+      "id": "4dbfe34f-8a2a-43c7-9d36-0cd8d58190ce",
       "name": "Check article",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -529,7 +853,7 @@
       }
     },
     {
-      "id": "78a79125-aa96-4c0b-b5ad-5a1298fab1dc",
+      "id": "ee1e1ef5-b9c0-4dc7-9d6e-3725ca8f1de1",
       "name": "Article written?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
@@ -546,7 +870,7 @@
           },
           "conditions": [
             {
-              "id": "3a9d8c7a-9e53-42e0-892c-fbde89eb3f81",
+              "id": "36ccde11-da28-4430-ab7d-79d12b211de7",
               "leftValue": "={{ $json.failed }}",
               "rightValue": "",
               "operator": {
@@ -561,7 +885,7 @@
       }
     },
     {
-      "id": "32d13c55-0b3a-4afc-889d-941a7c8c30d2",
+      "id": "14ac40a4-0405-4e73-8805-2114a3027c30",
       "name": "Write-failed rows",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -575,7 +899,7 @@
       }
     },
     {
-      "id": "f23c3a8b-ea44-4ba8-b733-76bde139f1ad",
+      "id": "dc3c89e3-cecf-417a-8a6c-0d2d7bc83bf0",
       "name": "Log: write failed",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
@@ -596,10 +920,172 @@
           "mode": "name"
         },
         "columns": {
-          "mappingMode": "autoMapInputData",
-          "value": {},
+          "mappingMode": "defineBelow",
+          "value": {
+            "date_seen": "={{ $json.date_seen }}",
+            "canonical_url": "={{ $json.canonical_url }}",
+            "source_title": "={{ $json.source_title }}",
+            "status": "={{ $json.status }}",
+            "reason": "={{ $json.reason }}",
+            "our_title": "={{ $json.our_title }}",
+            "post_path": "={{ $json.post_path }}",
+            "link": "={{ $json.link }}",
+            "preview_url": "={{ $json.preview_url }}",
+            "admin_url": "={{ $json.admin_url }}",
+            "primary_source": "={{ $json.primary_source }}",
+            "searches": "={{ $json.searches }}",
+            "input_tokens": "={{ $json.input_tokens }}",
+            "output_tokens": "={{ $json.output_tokens }}",
+            "cost_usd": "={{ $json.cost_usd }}",
+            "run_id": "={{ $json.run_id }}"
+          },
           "matchingColumns": [],
-          "schema": []
+          "schema": [
+            {
+              "id": "date_seen",
+              "displayName": "date_seen",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "canonical_url",
+              "displayName": "canonical_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source_title",
+              "displayName": "source_title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "reason",
+              "displayName": "reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "our_title",
+              "displayName": "our_title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "post_path",
+              "displayName": "post_path",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "link",
+              "displayName": "link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "preview_url",
+              "displayName": "preview_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "admin_url",
+              "displayName": "admin_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "primary_source",
+              "displayName": "primary_source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "searches",
+              "displayName": "searches",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "input_tokens",
+              "displayName": "input_tokens",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "output_tokens",
+              "displayName": "output_tokens",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "cost_usd",
+              "displayName": "cost_usd",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "run_id",
+              "displayName": "run_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
         },
         "options": {}
       },
@@ -615,7 +1101,7 @@
       "waitBetweenTries": 5000
     },
     {
-      "id": "1f72043b-7ad7-4b39-9f4e-317b1c7cc52a",
+      "id": "a66f3124-753f-499d-a510-46e64ad9a51e",
       "name": "Claude: fact-check",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -660,7 +1146,7 @@
       "onError": "continueRegularOutput"
     },
     {
-      "id": "6bc0f887-e195-43d0-bfbc-6ed30d929514",
+      "id": "7f5eff4c-a15e-4a0d-9046-9e0e5e7f1c3b",
       "name": "Apply fact-check",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -674,7 +1160,7 @@
       }
     },
     {
-      "id": "b0698e59-11d7-46be-8c63-00fd331be93f",
+      "id": "2c3fca1b-15f4-4827-b90f-10dce2d0c493",
       "name": "OpenAI: image",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -705,7 +1191,7 @@
       "waitBetweenTries": 5000
     },
     {
-      "id": "9c77acd1-bb24-4daa-816b-aed22d4f6758",
+      "id": "780a553c-b31d-4939-9bb4-f0656a63a5ae",
       "name": "Attach image path",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -719,7 +1205,7 @@
       }
     },
     {
-      "id": "dbfe194e-d552-4918-be84-a8d0a88460fd",
+      "id": "2a4203ec-6365-4e32-980e-259a35d90e67",
       "name": "GitHub: upload image",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -763,7 +1249,7 @@
       "waitBetweenTries": 5000
     },
     {
-      "id": "f57807c8-88a7-4c5c-bdeb-6fa22ab25ed2",
+      "id": "d4f8be94-1d91-4e75-bc9a-b58113d22f5b",
       "name": "Build post file",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -777,7 +1263,7 @@
       }
     },
     {
-      "id": "2bd2a37e-a936-4002-92e5-477947f37f5d",
+      "id": "777e6acc-9436-495c-846e-3e4b55fca20b",
       "name": "GitHub: create post",
       "type": "n8n-nodes-base.github",
       "typeVersion": 1.1,
@@ -816,7 +1302,7 @@
       "waitBetweenTries": 5000
     },
     {
-      "id": "d72a4a74-59d0-4239-bcbc-8197330844da",
+      "id": "d6ffd57a-5e18-4131-9178-653b5298265b",
       "name": "Log row",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -830,7 +1316,7 @@
       }
     },
     {
-      "id": "e6b0c9e7-19a1-4e8d-aeda-46e6028153f9",
+      "id": "89764f78-f31c-47b8-a11e-126cd95fa82e",
       "name": "Log: written",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
@@ -851,10 +1337,172 @@
           "mode": "name"
         },
         "columns": {
-          "mappingMode": "autoMapInputData",
-          "value": {},
+          "mappingMode": "defineBelow",
+          "value": {
+            "date_seen": "={{ $json.date_seen }}",
+            "canonical_url": "={{ $json.canonical_url }}",
+            "source_title": "={{ $json.source_title }}",
+            "status": "={{ $json.status }}",
+            "reason": "={{ $json.reason }}",
+            "our_title": "={{ $json.our_title }}",
+            "post_path": "={{ $json.post_path }}",
+            "link": "={{ $json.link }}",
+            "preview_url": "={{ $json.preview_url }}",
+            "admin_url": "={{ $json.admin_url }}",
+            "primary_source": "={{ $json.primary_source }}",
+            "searches": "={{ $json.searches }}",
+            "input_tokens": "={{ $json.input_tokens }}",
+            "output_tokens": "={{ $json.output_tokens }}",
+            "cost_usd": "={{ $json.cost_usd }}",
+            "run_id": "={{ $json.run_id }}"
+          },
           "matchingColumns": [],
-          "schema": []
+          "schema": [
+            {
+              "id": "date_seen",
+              "displayName": "date_seen",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "canonical_url",
+              "displayName": "canonical_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source_title",
+              "displayName": "source_title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "reason",
+              "displayName": "reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "our_title",
+              "displayName": "our_title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "post_path",
+              "displayName": "post_path",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "link",
+              "displayName": "link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "preview_url",
+              "displayName": "preview_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "admin_url",
+              "displayName": "admin_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "primary_source",
+              "displayName": "primary_source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "searches",
+              "displayName": "searches",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "input_tokens",
+              "displayName": "input_tokens",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "output_tokens",
+              "displayName": "output_tokens",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "cost_usd",
+              "displayName": "cost_usd",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "run_id",
+              "displayName": "run_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
         },
         "options": {}
       },
@@ -870,7 +1518,7 @@
       "waitBetweenTries": 5000
     },
     {
-      "id": "6c876bf6-587f-47e9-92db-593f7415b8cb",
+      "id": "94c02d4b-b188-40a1-bbb6-5ac78e4d1fb7",
       "name": "Run summary",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -883,7 +1531,7 @@
       }
     },
     {
-      "id": "3ea9b340-038b-494f-af44-c68219f82122",
+      "id": "31ebd5f6-fda9-40cc-a91d-752caabbdfcb",
       "name": "Email summary",
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.1,
@@ -914,7 +1562,7 @@
       "waitBetweenTries": 5000
     },
     {
-      "id": "3c119fd8-8301-47c6-9002-7d6568696aec",
+      "id": "495120f4-927b-49f3-a16b-dc202d1bc630",
       "name": "Read me",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,

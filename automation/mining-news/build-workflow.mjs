@@ -64,10 +64,19 @@ const claude = (name, pos, { failSoft = true } = {}) =>
     ...(failSoft ? { onError: "continueRegularOutput" } : {}),
   });
 
+// Every log column is mapped explicitly to the field of the same name. (Auto-map is lost as soon as the sheet is
+// re-picked in n8n, which switches the node to manual mapping with all values empty.)
+const LOG_COLUMNS = ["date_seen", "canonical_url", "source_title", "status", "reason", "our_title", "post_path", "link", "preview_url", "admin_url", "primary_source", "searches", "input_tokens", "output_tokens", "cost_usd", "run_id"];
+const logColumns = () => ({
+  mappingMode: "defineBelow",
+  value: Object.fromEntries(LOG_COLUMNS.map((c) => [c, `={{ $json.${c} }}`])),
+  matchingColumns: [],
+  schema: LOG_COLUMNS.map((c) => ({ id: c, displayName: c, required: false, defaultMatch: false, display: true, type: "string", canBeUsedToMatch: true })),
+});
 const sheetAppend = (name, pos) =>
   add({
     name, type: "n8n-nodes-base.googleSheets", typeVersion: 4.7, position: pos,
-    parameters: { operation: "append", documentId: SHEET_DOC, sheetName: LOG_TAB, columns: { mappingMode: "autoMapInputData", value: {}, matchingColumns: [], schema: [] }, options: {} },
+    parameters: { operation: "append", documentId: SHEET_DOC, sheetName: LOG_TAB, columns: logColumns(), options: {} },
     credentials: SHEETS_CRED, onError: "continueRegularOutput", retryOnFail: true, maxTries: 3, waitBetweenTries: 5000,
   });
 
