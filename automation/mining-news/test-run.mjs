@@ -40,10 +40,10 @@ if (MODEL) for (const k of ["MODEL_SELECT", "MODEL_RESEARCH", "MODEL_WRITE", "MO
 let search;
 if (process.env.DATAFORSEO_LOGIN && process.env.DATAFORSEO_PASSWORD) {
   const auth = Buffer.from(`${process.env.DATAFORSEO_LOGIN}:${process.env.DATAFORSEO_PASSWORD}`).toString("base64");
-  const p = (await import("./sim.mjs")).nodeParams("DataForSEO: Google News");
+  const body = (await import("./sim.mjs")).nodeParams("DataForSEO: Google News").jsonBody;
   search = await (await fetch("https://api.dataforseo.com/v3/serp/google/news/live/advanced", {
     method: "POST", headers: { Authorization: `Basic ${auth}`, "Content-Type": "application/json" },
-    body: JSON.stringify([{ keyword: p.keyword, location_name: p.location_name, language_name: p.language_name, depth: p.depth, search_param: p.search_param }]),
+    body,
   })).json();
 } else {
   search = toDataForSeo(parseRss(await (await fetch("https://www.mining.com/feed/", { headers: { "User-Agent": UA } })).text()));

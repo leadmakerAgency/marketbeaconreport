@@ -17,17 +17,17 @@ function ref(name) {
 export async function runCode(name, input) {
   const n = node(name);
   const each = n.parameters.mode === "runOnceForEachItem";
-  const fn = new AsyncFunction("$", "$input", "$json", "$execution", "$getWorkflowStaticData", n.parameters.jsCode);
+  const fn = new AsyncFunction("$", "$input", "$json", "$execution", "$getWorkflowStaticData", "$itemIndex", n.parameters.jsCode);
   const results = [];
   if (each) {
-    for (const it of input) {
+    for (const [idx, it] of input.entries()) {
       const $ = (nm) => { const r = ref(nm); return { ...r, item: r._items.find((x) => x.pid === it.pid) ?? r._items[0] }; };
-      const res = await fn($, { item: it, first: () => it, all: () => [it] }, it.json, execution, () => staticData.global);
+      const res = await fn($, { item: it, first: () => it, all: () => [it] }, it.json, execution, () => staticData.global, idx);
       if (res) results.push({ json: res.json, binary: res.binary, pid: it.pid });
     }
   } else {
     const $ = (nm) => ref(nm);
-    const res = (await fn($, { first: () => input[0], all: () => input }, undefined, execution, () => staticData.global)) || [];
+    const res = (await fn($, { first: () => input[0], all: () => input }, undefined, execution, () => staticData.global, 0)) || [];
     res.forEach((r, i) => results.push({ json: r.json, binary: r.binary, pid: input.length === 1 && res.length > 1 ? i : (input[i]?.pid ?? i) }));
   }
   out[name] = results;

@@ -41,8 +41,6 @@ Settings → Limits set a **monthly spend limit** (US$20 is plenty; expected spe
 ### 3. DataForSEO
 1. Create an account at dataforseo.com and add credit (US$50 minimum; this workflow uses about US$0.10 a month).
 2. Dashboard → **API Access**: copy the **API login** and **API password** (not your sign-in password).
-3. In n8n, the **DataForSEO** node must be available (search "DataForSEO" in the node panel; if n8n offers to
-   install it, accept, or install `n8n-nodes-dataforseo` under Settings → Community nodes).
 
 ### 4. Google Sheet log
 In the existing Market Beacon spreadsheet add a tab named exactly **Mining news log** with this header row (row 1):
@@ -60,8 +58,8 @@ date_seen	canonical_url	source_title	status	reason	our_title	post_path	link	prev
 3. Credentials. GitHub, OpenAI and Google Sheets reuse the ones the keyword autoblog already uses. Create these:
    - **Anthropic API key**: type *Header Auth*, Name `x-api-key`, Value = the API key from step 2.
      Select it in the 5 nodes named *Claude: ...*.
-   - **DataForSEO account**: type *DataForSEO API*, with the API login and password from step 3.
-     Select it in *DataForSEO: Google News*.
+   - **DataForSEO (API login)**: type *Basic Auth*, User = API login, Password = API password from step 3.
+     Select it in *DataForSEO: Google News* (a plain HTTP Request node; no community package needed).
    - **Gmail**: the one you created in step 1. Select it in *Email summary*.
 4. Open each of the 5 Google Sheets nodes (*Read log*, *Log: not selected*, *Log: unverified*, *Log: write failed*,
    *Log: written*) and pick the Market Beacon spreadsheet; the tab is already set to *Mining news log*.

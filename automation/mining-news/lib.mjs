@@ -137,7 +137,8 @@ export function parseDataForSeoNews(output, { domain = "mining.com", now = Date.
     }
   };
   for (const r of task.result || []) walk(r.items);
-  const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
+  // Plain string parsing: the n8n Code-node sandbox does not always provide URL.
+  const host = (u) => ((/^https?:\/\/([^/?#:]+)/i.exec(String(u || "")) || [])[1] || "").toLowerCase().replace(/^www\./, "");
   const seen = new Set();
   const out = [];
   for (const it of found) {
@@ -181,7 +182,8 @@ export function pickCandidates(items, { now = Date.now(), lookbackHours = 30, mi
 
 // ---------- Claude requests ----------
 const today = (now) => new Date(now ?? Date.now()).toISOString().slice(0, 10);
-const longDate = (iso) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const longDate = (iso) => { const d = new Date(iso); return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
 const jsonFormat = (schema) => ({ type: "json_schema", schema });
 
 export function selectRequest(cfg, candidates, recent) {

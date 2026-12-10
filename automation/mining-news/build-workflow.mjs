@@ -26,7 +26,7 @@ const REPO = { __rl: true, value: "marketbeaconreport", mode: "list", cachedResu
 const GITHUB_CRED = { githubApi: { id: "oPh1BILDv4rasQFO", name: "leadmakerAgency github" } };
 const OPENAI_CRED = { openAiApi: { id: "TuUAbXRBeFVhVWxO", name: "Mark OpenAI Key" } };
 const SHEETS_CRED = { googleSheetsOAuth2Api: { id: "8CGBmJJQ5Xzf0DxE", name: "Lead Agency Spreadsheet" } };
-const DATAFORSEO_CRED = { dataForSeoApi: { id: "", name: "DataForSEO account" } };
+const DATAFORSEO_CRED = { httpBasicAuth: { id: "", name: "DataForSEO (API login)" } };
 const ANTHROPIC_CRED = { httpHeaderAuth: { id: "", name: "Anthropic API key" } };
 const GMAIL_CRED = { gmailOAuth2: { id: "", name: "Gmail account" } };
 const SHEET_DOC = { __rl: true, value: "", mode: "list" }; // pick the Market Beacon sheet after import
@@ -43,8 +43,11 @@ const link = (from, to, output = 0) => {
 };
 const chain = (...names) => names.slice(1).forEach((n, i) => link(names[i], n));
 
+// Item from an earlier node that belongs to the current item. Falls back to the same position when n8n has no
+// pairing info (GitHub and some other nodes don't keep it); every node on this path outputs one item per input.
+const SAME = "const same = (n) => { try { return $(n).item.json; } catch (e) { return $(n).all()[$itemIndex].json; } };\n";
 const code = (name, pos, js, { each = false, withLib = true } = {}) =>
-  add({ name, type: "n8n-nodes-base.code", typeVersion: 2, position: pos, parameters: { ...(each ? { mode: "runOnceForEachItem" } : {}), jsCode: (withLib ? BUNDLE + "\n" : "") + js.trim() } });
+  add({ name, type: "n8n-nodes-base.code", typeVersion: 2, position: pos, parameters: { ...(each ? { mode: "runOnceForEachItem" } : {}), jsCode: (withLib ? BUNDLE + "\n" : "") + (js.includes("same(") ? SAME : "") + js.trim() } });
 
 const claude = (name, pos, { failSoft = true } = {}) =>
   add({
@@ -104,17 +107,17 @@ return [{ json: {
 `, { withLib: false });
 
 add({
-  // Native DataForSEO node (package n8n-nodes-dataforseo): Google News search for MINING.COM stories.
-  // It asks Google, not MINING.COM, so MINING.COM's firewall is never involved.
-  name: "DataForSEO: Google News", type: "n8n-nodes-dataforseo.dataForSeoSerpApi", typeVersion: 1, position: [X(2), 0],
+  // DataForSEO Google News search (plain HTTP Request node: works without the DataForSEO community package).
+  // It asks Google, not MINING.COM, so MINING.COM's firewall is never involved. Google News in DataForSEO does not
+  // accept "site:", so the query is the domain itself and "Find new stories" keeps only mining.com links.
+  name: "DataForSEO: Google News", type: "n8n-nodes-base.httpRequest", typeVersion: 4.2, position: [X(2), 0],
   parameters: {
-    resource: "google",
-    operation: "get-live-google-news-serp-advanced",
-    keyword: "site:mining.com",
-    location_name: "United States",
-    language_name: "English",
-    depth: 100,
-    search_param: "&tbs=sbd:1", // newest first
+    method: "POST",
+    url: "https://api.dataforseo.com/v3/serp/google/news/live/advanced",
+    authentication: "genericCredentialType", genericAuthType: "httpBasicAuth",
+    sendBody: true, specifyBody: "json",
+    jsonBody: JSON.stringify([{ keyword: "mining.com", location_name: "United States", language_name: "English", depth: 100, search_param: "&tbs=qdr:d" }], null, 2),
+    options: { timeout: 60000 },
   },
   credentials: DATAFORSEO_CRED,
   retryOnFail: true, maxTries: 3, waitBetweenTries: 10000,
@@ -173,13 +176,13 @@ sheetAppend("Log: not selected", [X(8), -420]);
 // ---------------- Section C: research, write, check, publish (one item per story) ----------------
 claude("Claude: research", [X(8), 0]);
 code("Research: continue if paused", [X(9), 0], `
-const prev = $('Stories to write').item.json;
+const prev = same('Stories to write');
 const cont = continueRequest(prev.request, $json);
 return { json: { story: prev.story, research1: $json, resumed: cont.resumed, request: cont.request } };
 `, { each: true });
 claude("Claude: research (resume)", [X(10), 0]);
 code("Research brief", [X(11), 0], `
-const prev = $('Research: continue if paused').item.json;
+const prev = same('Research: continue if paused');
 const responses = prev.resumed ? [prev.research1, $json] : [prev.research1];
 const research = collectResearch(responses);
 const usage = sumUsage([prev.research1, $json]);
@@ -204,7 +207,7 @@ return { json: { ...$json, request: writeRequest(cfg, $json.story, $json.researc
 claude("Claude: write", [X(14), 0]);
 code("Check article", [X(15), 0], `
 const cfg = { ...$('Config').first().json, prompts: PROMPTS, schemas: SCHEMAS };
-const prev = $('Build article request').item.json;
+const prev = same('Build article request');
 const usage = sumUsage([$json]);
 const out = parseJsonResponse($json);
 const base = { story: prev.story, research: prev.research, usage: { ...prev.usage, cost: prev.usage.cost + usage.cost, input: prev.usage.input + usage.input, output: prev.usage.output + usage.output } };
@@ -234,7 +237,7 @@ claude("Claude: fact-check", [X(17), 0]);
 code("Apply fact-check", [X(18), 0], `
 const cfg = { ...$('Config').first().json, prompts: PROMPTS, schemas: SCHEMAS };
 const recent = $('Our recent posts').first().json || {};
-const prev = $('Check article').item.json;
+const prev = same('Check article');
 const fcUsage = sumUsage([$json]);
 const usage = { cost: prev.usage.cost + fcUsage.cost, input: prev.usage.input + fcUsage.input, output: prev.usage.output + fcUsage.output };
 const article = { ...prev.article };
@@ -280,7 +283,7 @@ add({
   parameters: { operation: "toBinary", sourceProperty: "data[0].b64_json", options: { fileName: "image.jpg", mimeType: "image/jpeg" } },
 });
 code("Attach image path", [X(21), 0], `
-return { json: $('Apply fact-check').item.json, binary: $input.item.binary };
+return { json: same('Apply fact-check'), binary: $input.item.binary };
 `, { each: true, withLib: false });
 add({
   name: "GitHub: upload image", type: "n8n-nodes-base.github", typeVersion: 1.1, position: [X(22), 0],
@@ -288,7 +291,7 @@ add({
   credentials: GITHUB_CRED, retryOnFail: true, maxTries: 3, waitBetweenTries: 5000,
 });
 code("Build post file", [X(23), 0], `
-const p = $('Attach image path').item.json;
+const p = same('Attach image path');
 const markdown = buildPost({ article: p.article, story: p.story, slug: p.slug, date: p.date, draft: p.draft, imagePath: p.imagePath, reviewNote: p.reviewNote });
 return { json: { ...p, markdown } };
 `, { each: true });
@@ -298,7 +301,7 @@ add({
   credentials: GITHUB_CRED, retryOnFail: true, maxTries: 3, waitBetweenTries: 5000,
 });
 code("Log row", [X(25), 0], `
-const p = $('Build post file').item.json;
+const p = same('Build post file');
 const memory = $getWorkflowStaticData('global');
 memory.seen = [...new Set([...(memory.seen || []), p.story.canonical])].slice(-3000);
 return { json: {
