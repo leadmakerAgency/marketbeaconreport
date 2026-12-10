@@ -89,6 +89,6 @@ const matter = (await import("../../node_modules/gray-matter/index.js")).default
 const fm = matter(md);
 assert.equal(fm.data.kind, "news");
 assert.equal(fm.data.via.label, "MINING.COM");
-assert.equal(fm.data.draft, true);
+assert.equal(fm.data.draft, false, "publishes live: fact-check fixed, wording original, only format notes");
 assert.ok(fm.content.includes("> **The number:**") && !fm.content.includes("—"));
 console.log("workflow simulation passed");

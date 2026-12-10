@@ -96,7 +96,7 @@ return [{ json: {
   MODEL_CHECK: "claude-haiku-5-5",
   EFFORT_SELECT: "low", EFFORT_RESEARCH: "medium", EFFORT_WRITE: "high", EFFORT_CHECK: "high",
   MAX_ARTICLES: 3,        // most stories per run
-  DRAFT: true,            // true = save as drafts to approve in /admin; false = publish straight away
+  DRAFT: false,           // false = publish live straight away; true = save as drafts to approve in /admin
   LOOKBACK_HOURS: 30,     // only consider feed items newer than this
   MAX_SEARCHES: 4,        // web searches per story ($0.01 each)
   MAX_FETCHES: 3,         // web pages read per story
@@ -254,7 +254,9 @@ else if (fc.data.result === 'fixed') {
 } else if (fc.data.result === 'fail') notes.push('fact-check FAILED: ' + fc.data.problems.map((p) => p.claim + ' (' + p.issue + ')').join('; '));
 if (!orig.ok) notes.push('wording too close to the MINING.COM tip (' + Math.round(orig.sharedRatio * 100) + '% shared)');
 notes.push(...articleIssues(article));
-const forceDraft = (!fc.error && fc.data.result === 'fail') || !!fc.error || !orig.ok || articleIssues(article).length > 0;
+// Only real risks hold a post back: a failed or missing fact-check, or wording copied from MINING.COM.
+// Format notes (length, missing boxes) are reported in the email but do not stop publishing.
+const forceDraft = (!fc.error && fc.data.result === 'fail') || !!fc.error || !orig.ok;
 const draft = cfg.DRAFT === true || forceDraft;
 const slug = uniqueSlug(slugify(article.title), recent.slugs || []);
 const date = new Date().toISOString().replace(/\\.\\d{3}Z$/, 'Z');

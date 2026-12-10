@@ -4,7 +4,7 @@ Runs every day at **19:00 UTC** in n8n. It asks **DataForSEO** for the newest MI
 (headline, link, time and a short snippet; MINING.COM's own feed blocks servers, so the workflow never contacts
 MINING.COM), lets Claude Haiku 5.5 pick the best new stories, researches each story **from primary sources** (company releases, regulators, exchanges; MINING.COM itself is
 blocked), writes an **original** Market Beacon briefing, fact-checks it, makes an image, and commits the post to
-GitHub. Vercel then publishes it (or keeps it as a draft for you to approve).
+GitHub. Vercel then publishes it live, about 2 minutes after the commit.
 
 The full design and reasoning is in [PLAN.md](PLAN.md). This file is the setup and day-to-day guide.
 
@@ -66,21 +66,18 @@ date_seen	canonical_url	source_title	status	reason	our_title	post_path	link	prev
 5. Open **Config** and fill `PREVIEW_KEY` (same value as Vercel) and `NOTIFY_EMAIL` (where the daily summary goes).
 6. Workflow settings → Error workflow → **MBR mining news: error alert**. Save.
 
-### 6. First test (safe)
-In **Config** set `MAX_ARTICLES: 1` and keep `DRAFT: true`. Click **Run manually**. After 3 to 6 minutes you should get:
-- a new commit in GitHub (`News: ...`) with a `draft: true` post and its image,
-- a row in the Sheet,
-- an email with a **Preview** link and an **Open in /admin to approve** link.
-
-Read the preview. If it is good, set `MAX_ARTICLES` back to 3 and **activate** the workflow.
+### 6. First test
+For a safe first run, set `MAX_ARTICLES: 1` and `DRAFT: true` in **Config**, click **Run manually**, and read the
+**Preview** link in the email. Then set `DRAFT: false` (the default), `MAX_ARTICLES: 3`, and **activate** the workflow.
 
 ## Every day
 
-- Drafts: open the email, read each **Preview**, then in `/admin` either untick *Draft* and publish, edit it, or
-  delete it. Nothing goes live while `DRAFT: true`.
-- When you trust the output (about 2 weeks of drafts is a good test), set `DRAFT: false`. Posts that fail the fact-check
-  or the originality check, or miss the house format, **always stay as drafts**, with the reason in the email and in a
-  `# review:` line in the post's front matter.
+- Articles publish live automatically (`DRAFT: false`). The email lists each one with its live link.
+- Only two things hold an article back as a draft: the fact-check **failed** (or could not run), or the wording is too
+  close to MINING.COM's. The reason is in the email and in a `# review:` line in the post's front matter; open it in
+  `/admin`, fix or delete it, or untick *Draft* to publish. Format notes (length, a missing box) are reported in the
+  email but do not stop publishing.
+- To go back to approving everything first, set `DRAFT: true` in **Config**.
 
 ## Settings (Config node)
 
@@ -88,7 +85,7 @@ Read the preview. If it is good, set `MAX_ARTICLES` back to 3 and **activate** t
 |---|---|---|
 | `MODEL_SELECT` / `MODEL_RESEARCH` / `MODEL_WRITE` / `MODEL_CHECK` | `claude-haiku-5-5` | Model per step. `claude-sonnet-5-5` writes noticeably better for about 20x the price (~US$1.40/article). |
 | `MAX_ARTICLES` | 3 | Most stories per day. |
-| `DRAFT` | true | Save as drafts instead of publishing. |
+| `DRAFT` | false | `true` saves every article as a draft to approve in `/admin`. |
 | `LOOKBACK_HOURS` | 30 | Only feed items newer than this. |
 | `MAX_SEARCHES` / `MAX_FETCHES` | 4 / 3 | Research budget per story (search US$0.01 each). |
 | `PREVIEW_KEY`, `NOTIFY_EMAIL` | empty | See setup. Emails are sent from the Gmail account connected in n8n. |
