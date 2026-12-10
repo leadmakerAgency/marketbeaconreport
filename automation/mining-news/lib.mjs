@@ -118,6 +118,25 @@ function dfsTime(item, now) {
   return null;
 }
 
+/** One-line description of a DataForSEO answer, for error messages (what came back, from which sites). */
+export function describeDataForSeo(output) {
+  const resp = output && output.tasks ? output : output && output.json && output.json.tasks ? output.json : output;
+  if (!resp || !Array.isArray(resp.tasks)) return "not a DataForSEO answer: " + JSON.stringify(output).slice(0, 300);
+  const t = resp.tasks[0] || {};
+  const results = t.result || [];
+  const all = [];
+  const walk = (list) => { for (const it of list || []) { if (it && it.url) all.push(it); if (it && Array.isArray(it.items)) walk(it.items); } };
+  for (const r of results) walk(r.items);
+  const host = (u) => ((/^https?:\/\/([^/?#:]+)/i.exec(String(u || "")) || [])[1] || "?").replace(/^www\./, "");
+  const counts = {};
+  for (const it of all) counts[host(it.url)] = (counts[host(it.url)] || 0) + 1;
+  const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([d, n]) => `${d} ${n}`).join(", ");
+  const kw = t.data ? `"${t.data.keyword}"${t.data.search_param ? " " + t.data.search_param : ""}` : "?";
+  return `query ${kw}; task ${t.status_code} ${t.status_message || ""}; ${results.length} result block(s), ` +
+    `${(results[0] && results[0].items_count) ?? "?"} items reported, ${all.length} links found; sites: ${top || "none"}; ` +
+    `first: ${all.slice(0, 3).map((i) => i.title).join(" | ") || "none"}`;
+}
+
 /**
  * Turns the output of the DataForSEO node (Google News, live, advanced) into feed items.
  * Only headline, link, time and snippet are available; the article text is not.

@@ -39,7 +39,7 @@ In the Anthropic Console (console.anthropic.com): create an API key for this wor
 Settings → Limits set a **monthly spend limit** (US$20 is plenty; expected spend is about US$6 a month).
 
 ### 3. DataForSEO
-1. Create an account at dataforseo.com and add credit (US$50 minimum; this workflow uses about US$0.10 a month).
+1. Create an account at dataforseo.com and add credit (US$50 minimum; this workflow uses about US$0.30 a month).
 2. Dashboard → **API Access**: copy the **API login** and **API password** (not your sign-in password).
 
 ### 4. Google Sheet log
@@ -96,7 +96,7 @@ Read the preview. If it is good, set `MAX_ARTICLES` back to 3 and **activate** t
 ## Cost (all Haiku 5.5)
 
 About **US$0.05 to 0.08 per article** (research searches are most of it), so about **US$0.20 a day / US$6 a month**
-for 3 articles. The DataForSEO story search adds about US$0.002 a day (one Google News search), plus the gpt-image-2 image per article on the OpenAI key. The real cost of every story is in the
+for 3 articles. The DataForSEO story search adds about US$0.01 a day (one Google News search), plus the gpt-image-2 image per article on the OpenAI key. The real cost of every story is in the
 Sheet's `cost_usd` column and in the daily email.
 
 ## How it avoids duplicates and copying

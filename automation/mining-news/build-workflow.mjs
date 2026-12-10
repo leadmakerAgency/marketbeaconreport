@@ -116,8 +116,10 @@ add({
     url: "https://api.dataforseo.com/v3/serp/google/news/live/advanced",
     authentication: "genericCredentialType", genericAuthType: "httpBasicAuth",
     sendBody: true, specifyBody: "json",
-    jsonBody: JSON.stringify([{ keyword: "mining.com", location_name: "United States", language_name: "English", depth: 100, search_param: "&tbs=qdr:d" }], null, 2),
-    options: { timeout: 60000 },
+    // resolve_goto_urls: Google News gives google.com/goto redirect links; this makes DataForSEO return the real
+    // article URLs (takes ~50 s, same price). Newest first; 50 results cover well over a day of MINING.COM stories.
+    jsonBody: JSON.stringify([{ keyword: "mining.com", location_name: "United States", language_name: "English", depth: 50, search_param: "&tbs=sbd:1", resolve_goto_urls: true }], null, 2),
+    options: { timeout: 300000 },
   },
   credentials: DATAFORSEO_CRED,
   retryOnFail: true, maxTries: 3, waitBetweenTries: 10000,
@@ -140,7 +142,7 @@ let logged = [];
 try { logged = $('Read log').all().map((i) => i.json.canonical_url).filter(Boolean); } catch (e) {}
 const memory = $getWorkflowStaticData('global');
 const items = parseDataForSeoNews(search, { domain: 'mining.com' });
-if (!items.length) throw new Error('DataForSEO returned no MINING.COM stories. Check the DataForSEO node output and your DataForSEO balance.');
+if (!items.length) throw new Error('DataForSEO returned no MINING.COM stories. What came back: ' + describeDataForSeo(search));
 const candidates = pickCandidates(items, {
   lookbackHours: cfg.LOOKBACK_HOURS,
   minWords: 0, // Google News gives headline + snippet only
