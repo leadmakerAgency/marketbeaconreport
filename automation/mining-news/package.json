@@ -1,0 +1,14 @@
+{
+  "name": "mbr-mining-news",
+  "private": true,
+  "type": "module",
+  "description": "Market Beacon Report mining news workflow: n8n builder and local test tools",
+  "scripts": {
+    "build": "node build-workflow.mjs",
+    "test": "node test-logic.mjs && node test-workflow.mjs",
+    "dry-run": "node test-run.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.19.0"
+  }
+}

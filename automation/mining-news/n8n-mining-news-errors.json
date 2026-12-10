@@ -1,0 +1,58 @@
+{
+  "name": "MBR mining news: error alert",
+  "nodes": [
+    {
+      "id": "65b3bda7-1e25-48ae-8e17-1d5f0ee1b5c0",
+      "name": "When the news workflow fails",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "16a26cf1-ff2d-476c-9cd1-31fd269ab308",
+      "name": "Email the error",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "fromEmail": "",
+        "toEmail": "",
+        "subject": "=Market Beacon mining news FAILED: {{ $json.execution.lastNodeExecuted }}",
+        "emailFormat": "html",
+        "html": "=<p>The mining news workflow stopped with an error.</p><p><b>Node:</b> {{ $json.execution.lastNodeExecuted }}<br><b>Error:</b> {{ $json.execution.error.message }}</p><p><a href=\"{{ $json.execution.url }}\">Open the failed run in n8n</a></p>",
+        "options": {}
+      },
+      "credentials": {
+        "smtp": {
+          "id": "",
+          "name": "Email (SMTP)"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When the news workflow fails": {
+      "main": [
+        [
+          {
+            "node": "Email the error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {}
+}

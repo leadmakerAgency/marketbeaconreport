@@ -1,0 +1,92 @@
+// Runs the generated n8n workflow's Code nodes in order, with the real MINING.COM feed and fake
+// Claude/OpenAI/GitHub/Sheets responses, to catch wiring and runtime errors before importing into n8n.
+// No API calls, no cost: node test-workflow.mjs
+import fs from "node:fs";
+import assert from "node:assert/strict";
+
+import { out, staticData, runCode, set, httpEach } from "./sim.mjs";
+
+// ---- fake services ----
+const usage = (i, o, s = 0) => ({ input_tokens: i, output_tokens: o, server_tool_use: { web_search_requests: s } });
+const msg = (text, extra = {}) => ({ type: "message", model: "claude-haiku-5-5", stop_reason: "end_turn", usage: usage(4000, 800), content: [{ type: "thinking", thinking: "" }, { type: "text", text }], ...extra });
+
+// ---- run ----
+const UA = "Mozilla/5.0 (compatible; MarketBeaconBot/1.0)";
+const feed = await (await fetch("https://www.mining.com/feed/", { headers: { "User-Agent": UA } })).text();
+const recent = await (await fetch("https://www.marketbeaconreport.com/api/posts/recent")).json();
+
+await runCode("Config", [{ json: {}, pid: 0 }]);
+out["Config"][0].json.PREVIEW_KEY = "test-key";
+out["Config"][0].json.LOOKBACK_HOURS = 24 * 7;
+set("Fetch MINING.COM feed", [{ json: { data: feed }, pid: 0 }]);
+set("Our recent posts", [{ json: recent, pid: 0 }]);
+set("Read log", [{ json: { canonical_url: "https://www.mining.com/already-logged/" }, pid: 0 }]);
+const found = await runCode("Find new stories", out["Read log"]);
+assert.equal(found.length, 1, "candidates found");
+const { candidates, request: selReq } = found[0].json;
+assert.ok(selReq.output_config.format.type === "json_schema" && selReq.model === "claude-haiku-5-5");
+console.log(`candidates: ${candidates.length}; select request ~${Math.round(JSON.stringify(selReq).length / 4)} tokens`);
+
+const [a, b] = candidates;
+set("Claude: pick stories", [{ json: msg(JSON.stringify({ picks: [{ url: a.url, angle: "Angle A", companies: ["Co A"], tickers: ["tsx:abc"] }, { url: b.url, angle: "Angle B", companies: [], tickers: [] }, { url: "https://example.com/not-in-list", angle: "x", companies: [], tickers: [] }], skipped: [] })), pid: 0 }]);
+const notSel = await runCode("Not-selected rows", out["Claude: pick stories"]);
+const picks = await runCode("Stories to write", out["Claude: pick stories"]);
+assert.equal(picks.length, 2, "two picks, invented URL ignored");
+assert.equal(notSel.length, candidates.length - 2);
+assert.ok(picks[0].json.request.tools[0].type === "web_search_20260318");
+
+// Story A: paused once, then verified. Story B: insufficient.
+const primary = "https://www.example-company.com/news/release-1";
+const brief = `STORY: Co A did X on 9 December 2026.\nPRIMARY SOURCE: ${primary} | Co A release | 2026-12-09\nFACTS:\n- Co A raised C$10 million [${primary}]\nCONTEXT:\n- c [${primary}]\nTICKERS: TSX:ABC\nSOURCES:\n- Co A release, 9 Dec 2026 | ${primary}\nVERDICT: VERIFIED - release opened`;
+httpEach("Claude: research", picks, (it) => it.pid === 0
+  ? { type: "message", model: "claude-haiku-5-5", stop_reason: "pause_turn", usage: usage(20000, 1000, 2), container: { id: "ctr_1" }, content: [{ type: "server_tool_use", id: "s1", name: "web_search", input: { query: "q" } }, { type: "web_search_tool_result", tool_use_id: "s1", content: [{ type: "web_search_result", url: primary, title: "t" }] }] }
+  : msg("STORY: y\nVERDICT: INSUFFICIENT - no primary source found"));
+const cont = await runCode("Research: continue if paused", out["Claude: research"]);
+assert.equal(cont[0].json.resumed, true);
+assert.equal(cont[0].json.request.container, "ctr_1");
+assert.equal(cont[1].json.resumed, false);
+httpEach("Claude: research (resume)", cont, (it) => it.pid === 0 ? msg(brief, { usage: usage(30000, 2000, 1) }) : msg("OK"));
+const briefs = await runCode("Research brief", out["Claude: research (resume)"]);
+assert.deepEqual(briefs.map((x) => x.json.research.verdict), ["VERIFIED", "INSUFFICIENT"]);
+const verified = briefs.filter((x) => x.json.research.verdict === "VERIFIED");
+set("Verified?", verified);
+await runCode("Unverified rows", briefs.filter((x) => x.json.research.verdict !== "VERIFIED"));
+
+const wr = await runCode("Build article request", verified);
+assert.ok(wr[0].json.request.messages[0].content.includes("RESEARCH BRIEF"));
+assert.ok(!wr[0].json.request.messages[0].content.includes(a.text.slice(0, 80)), "writer never sees the tip text");
+const body = `Co A raised C$10 million on 9 December — its first raise this year.\n\nMore of our own words about the raise and what it funds.\n\n## Why it matters\n\nA paragraph.\n\n> **The number:** C$10 million, the size of the raise.\n\n## What we're watching\n\n- **Drilling:** results.\n- **Cash:** runway.\n- **Permits:** timing.`;
+httpEach("Claude: write", wr, () => msg(JSON.stringify({ title: "Co A raises C$10 million to fund drilling at its flagship project", preview: "Co A raised C$10 million on 9 December.", body_markdown: body, keywords: ["co a financing"], tickers: ["TSX:ABC"], sources: [{ label: "Co A release", url: primary }, { label: "Made up", url: "https://made.up/x" }], image_brief: "a drill rig on a snowy exploration camp" })));
+const checked = await runCode("Check article", out["Claude: write"]);
+assert.equal(checked[0].json.failed, "");
+assert.deepEqual(checked[0].json.article.sources.map((s) => s.url), [primary]);
+set("Article written?", checked);
+httpEach("Claude: fact-check", checked, () => msg(JSON.stringify({ result: "fixed", problems: [{ claim: "first raise this year", issue: "not in brief", fix: "removed" }], corrected_body_markdown: body.replace(" — its first raise this year", "") })));
+const applied = await runCode("Apply fact-check", out["Claude: fact-check"]);
+const ap = applied[0].json;
+console.log(`draft=${ap.draft} slug=${ap.slug} note="${ap.reviewNote}"`);
+assert.ok(ap.postPath.startsWith("content/posts/") && ap.imagePath.startsWith("public/images/posts/"));
+assert.ok(ap.links.preview.includes("key=test-key"));
+httpEach("OpenAI: image", applied, () => ({ data: [{ b64_json: "AAAA" }] }));
+set("Image to file", applied.map((it) => ({ json: {}, binary: { data: { mimeType: "image/jpeg" } }, pid: it.pid })));
+const att = await runCode("Attach image path", out["Image to file"]);
+assert.ok(att[0].binary?.data, "binary kept");
+set("GitHub: upload image", att);
+const built = await runCode("Build post file", out["GitHub: upload image"]);
+const md = built[0].json.markdown;
+fs.writeFileSync(new URL("./.test-workflow-post.md", import.meta.url), md);
+set("GitHub: create post", built);
+const logs = await runCode("Log row", out["GitHub: create post"]);
+set("Log: written", logs);
+const sum = await runCode("Run summary", logs);
+console.log("summary subject:", sum[0].json.subject);
+assert.ok(staticData.global.seen.length > 0, "workflow memory updated");
+
+// The post file must parse and render with the site's own parser.
+const matter = (await import("../../node_modules/gray-matter/index.js")).default;
+const fm = matter(md);
+assert.equal(fm.data.kind, "news");
+assert.equal(fm.data.via.label, "MINING.COM");
+assert.equal(fm.data.draft, true);
+assert.ok(fm.content.includes("> **The number:**") && !fm.content.includes("—"));
+console.log("workflow simulation passed");
