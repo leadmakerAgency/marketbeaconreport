@@ -250,8 +250,8 @@ export function researchRequest(cfg, story) {
     system: cfg.prompts.research,
     output_config: { effort: cfg.EFFORT_RESEARCH || "medium" },
     tools: [
-      { type: "web_search_20260318", name: "web_search", max_uses: cfg.MAX_SEARCHES || 4, blocked_domains: blocked },
-      { type: "web_fetch_20260318", name: "web_fetch", max_uses: cfg.MAX_FETCHES || 3, max_content_tokens: cfg.FETCH_MAX_TOKENS || 6000, blocked_domains: blocked },
+      { type: "web_search_20260318", name: "web_search", max_uses: cfg.MAX_SEARCHES || 6, blocked_domains: blocked },
+      { type: "web_fetch_20260318", name: "web_fetch", max_uses: cfg.MAX_FETCHES || 5, max_content_tokens: cfg.FETCH_MAX_TOKENS || 6000, blocked_domains: blocked },
     ],
     messages: [
       {

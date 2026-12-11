@@ -107,8 +107,8 @@ return [{ json: {
   MAX_ARTICLES: 3,        // most stories per run
   DRAFT: false,           // false = publish live straight away; true = save as drafts to approve in /admin
   LOOKBACK_HOURS: 30,     // only consider feed items newer than this
-  MAX_SEARCHES: 4,        // web searches per story ($0.01 each)
-  MAX_FETCHES: 3,         // web pages read per story
+  MAX_SEARCHES: 6,        // web searches per story ($0.01 each)
+  MAX_FETCHES: 5,         // web pages read per story
   FETCH_MAX_TOKENS: 6000, // cap on each page read
   PREVIEW_KEY: "",        // same value as PREVIEW_KEY in Vercel; makes the email preview links work
   NOTIFY_EMAIL: "",       // where the run summary goes (sent from the Gmail account connected in "Email summary")

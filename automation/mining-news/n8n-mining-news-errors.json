@@ -2,7 +2,7 @@
   "name": "MBR mining news: error alert",
   "nodes": [
     {
-      "id": "981d52d4-18ee-4ef5-8330-3c68fcc81ac9",
+      "id": "6cdf2096-d70a-444f-a061-2d4564a1e7e0",
       "name": "When the news workflow fails",
       "type": "n8n-nodes-base.errorTrigger",
       "typeVersion": 1,
@@ -13,7 +13,7 @@
       "parameters": {}
     },
     {
-      "id": "7907698f-2a8c-413c-bb46-616fa987bb52",
+      "id": "68f0a1a2-ffda-4d82-8e44-632771c504de",
       "name": "Email the error",
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.1,
