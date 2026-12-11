@@ -92,7 +92,7 @@ For a safe first run, set `MAX_ARTICLES: 1` and `DRAFT: true` in **Config**, cli
 
 ## Cost (all Haiku 5.5)
 
-About **US$0.05 to 0.08 per article** (research searches are most of it), so about **US$0.20 a day / US$6 a month**
+About **US$0.08 to 0.15 per article** (research is most of it; a skipped story still costs its research), so about **US$0.30 to 0.45 a day / US$9 to 14 a month**
 for 3 articles. The DataForSEO story search adds about US$0.01 a day (one Google News search), plus the gpt-image-2 image per article on the OpenAI key. The real cost of every story is in the
 Sheet's `cost_usd` column and in the daily email.
 
