@@ -34,7 +34,7 @@ const UA = "Mozilla/5.0 (compatible; MarketBeaconBot/1.0; +https://www.marketbea
 await runCode("Config", [{ json: {}, pid: 0 }]);
 const cfg = out["Config"][0].json;
 cfg.MAX_ARTICLES = MAX;
-if (MODEL) for (const k of ["MODEL_SELECT", "MODEL_RESEARCH", "MODEL_WRITE", "MODEL_CHECK"]) cfg[k] = MODEL;
+if (MODEL) for (const k of ["MODEL_RESEARCH", "MODEL_WRITE"]) cfg[k] = MODEL;
 // Story list: the real DataForSEO search when DATAFORSEO_LOGIN / DATAFORSEO_PASSWORD are set, otherwise
 // the MINING.COM feed reshaped like a DataForSEO answer (works from a home connection, not from servers).
 let search;
@@ -53,15 +53,10 @@ set("Our recent posts", [{ json: await (await fetch(`${cfg.SITE}/api/posts/recen
 set("Read log", [{ json: {}, pid: 0 }]);
 const found = await runCode("Find new stories", out["Read log"]);
 if (!found.length) { console.log("No new stories in the feed."); process.exit(0); }
-console.log(`${found[0].json.candidates.length} candidate stories; asking Claude to pick up to ${MAX}...`);
+for (const f of found) console.log(`  TRY   ${f.json.story.published}  ${f.json.story.title}`);
+const picks = found;
 
-await claudeEach("Claude: pick stories", found);
-const notSel = await runCode("Not-selected rows", out["Claude: pick stories"]);
-const picks = await runCode("Stories to write", out["Claude: pick stories"]);
-for (const p of picks) console.log(`  PICK  ${p.json.story.title}\n        angle: ${p.json.story.angle}`);
-for (const r of notSel.slice(0, 8)) console.log(`  skip  ${r.json.source_title}: ${r.json.reason}`);
-
-console.log("Researching (web search + fetch)...");
+console.log("Getting the facts (opens the article, or searches for the same news)...");
 await claudeEach("Claude: research", picks);
 const cont = await runCode("Research: continue if paused", out["Claude: research"]);
 // n8n sends a tiny no-op request when nothing was paused; skip that here.
@@ -77,27 +72,26 @@ for (const b of briefs) {
   if (r.verdict !== "VERIFIED") rows.push({ title: b.json.story.title, status: "skipped", cost: b.json.usage.cost, note: r.reason });
 }
 const verified = briefs.filter((b) => b.json.research.verdict === "VERIFIED");
-set("Verified?", verified);
+set("Facts found?", verified);
 if (verified.length) {
-  console.log("Writing and fact-checking...");
+  console.log("Rewriting...");
   await claudeEach("Claude: write", await runCode("Build article request", verified));
   const checked = await runCode("Check article", out["Claude: write"]);
   for (const c of checked.filter((c) => c.json.failed)) rows.push({ title: c.json.story.title, status: "failed", cost: c.json.usage.cost, note: c.json.failed });
   const ok = checked.filter((c) => !c.json.failed);
   set("Article written?", ok);
-  await claudeEach("Claude: fact-check", ok);
-  const applied = await runCode("Apply fact-check", out["Claude: fact-check"]);
+  const kept = await runCode("Keep newest", ok);
+  const applied = await runCode("Prepare post", kept);
   set("OpenAI: image", applied.map((it) => ({ json: { data: [{ b64_json: "AAAA" }] }, pid: it.pid })));
   set("GitHub: upload image", await runCode("Attach image path", out["OpenAI: image"]));
   for (const p of await runCode("Build post file", out["GitHub: upload image"])) {
     const j = p.json;
     const file = j.postPath.split("/").pop();
     fs.writeFileSync(new URL(file, dir), j.markdown);
-    rows.push({ title: j.article.title, status: j.draft ? "draft" : "publish", cost: j.usage.cost, note: `fact-check ${j.factcheck}; ${j.reviewNote || "no issues"}`, file });
+    rows.push({ title: j.article.title, status: j.draft ? "draft" : "publish", cost: j.usage.cost, note: j.reviewNote || "no issues", file });
   }
 }
-const selectCost = sumUsage([out["Claude: pick stories"][0].json]).cost;
-const total = rows.reduce((s, r) => s + r.cost, 0) + selectCost;
+const total = rows.reduce((s, r) => s + r.cost, 0);
 console.log("\nRESULTS");
 for (const r of rows) console.log(`  [${r.status}] ${r.title}\n     US$${r.cost.toFixed(4)} | ${r.note}${r.file ? `\n     .dry-run/${r.file}` : ""}`);
-console.log(`\nTotal Claude cost: US$${total.toFixed(4)} (selection US$${selectCost.toFixed(4)})`);
+console.log(`\nTotal Claude cost: US$${total.toFixed(4)}`);

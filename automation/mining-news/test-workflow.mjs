@@ -23,18 +23,14 @@ set("DataForSEO: Google News", [{ json: toDataForSeo(parseRss(feed)), pid: 0 }])
 set("Our recent posts", [{ json: recent, pid: 0 }]);
 set("Read log", [{ json: { canonical_url: "https://www.mining.com/already-logged/" }, pid: 0 }]);
 const found = await runCode("Find new stories", out["Read log"]);
-assert.equal(found.length, 1, "candidates found");
-const { candidates, request: selReq } = found[0].json;
-assert.ok(selReq.output_config.format.type === "json_schema" && selReq.model === "claude-haiku-5-5");
-console.log(`candidates: ${candidates.length}; select request ~${Math.round(JSON.stringify(selReq).length / 4)} tokens`);
-
-const [a, b] = candidates;
-set("Claude: pick stories", [{ json: msg(JSON.stringify({ picks: [{ url: a.url, angle: "Angle A", companies: ["Co A"], tickers: ["tsx:abc"] }, { url: b.url, angle: "Angle B", companies: [], tickers: [] }, { url: "https://example.com/not-in-list", angle: "x", companies: [], tickers: [] }], skipped: [] })), pid: 0 }]);
-const notSel = await runCode("Not-selected rows", out["Claude: pick stories"]);
-const picks = await runCode("Stories to write", out["Claude: pick stories"]);
-assert.equal(picks.length, 2, "two picks, invented URL ignored");
-assert.equal(notSel.length, candidates.length - 2);
-assert.ok(picks[0].json.request.tools[0].type === "web_search_20260318");
+assert.equal(found.length, 5, "newest 3 plus 2 backups");
+const dates = found.map((f) => Date.parse(f.json.story.published));
+assert.deepEqual(dates, [...dates].sort((x, y) => y - x), "newest first");
+assert.equal(found[0].json.request.tools[0].type, "web_fetch_20260318");
+assert.ok(found[0].json.request.messages[0].content.includes(found[0].json.story.url), "article URL given to Claude");
+console.log(`stories tried: ${found.length}`);
+const picks = found.slice(0, 2);
+const [a] = picks.map((p) => p.json.story);
 
 // Story A: paused once, then verified. Story B: insufficient.
 const primary = "https://www.example-company.com/news/release-1";
@@ -50,8 +46,8 @@ httpEach("Claude: research (resume)", cont, (it) => it.pid === 0 ? msg(brief, { 
 const briefs = await runCode("Research brief", out["Claude: research (resume)"]);
 assert.deepEqual(briefs.map((x) => x.json.research.verdict), ["VERIFIED", "INSUFFICIENT"]);
 const verified = briefs.filter((x) => x.json.research.verdict === "VERIFIED");
-set("Verified?", verified);
-await runCode("Unverified rows", briefs.filter((x) => x.json.research.verdict !== "VERIFIED"));
+set("Facts found?", verified);
+await runCode("No-facts rows", briefs.filter((x) => x.json.research.verdict !== "VERIFIED"));
 
 const wr = await runCode("Build article request", verified);
 assert.ok(wr[0].json.request.messages[0].content.includes("RESEARCH BRIEF"));
@@ -62,8 +58,13 @@ const checked = await runCode("Check article", out["Claude: write"]);
 assert.equal(checked[0].json.failed, "");
 assert.deepEqual(checked[0].json.article.sources.map((s) => s.url), [primary]);
 set("Article written?", checked);
-httpEach("Claude: fact-check", checked, () => msg(JSON.stringify({ result: "fixed", problems: [{ claim: "first raise this year", issue: "not in brief", fix: "removed" }], corrected_body_markdown: body.replace(" — its first raise this year", "") })));
-const applied = await runCode("Apply fact-check", out["Claude: fact-check"]);
+// Keep newest: of several written articles, only the newest MAX_ARTICLES go on.
+const older = { ...checked[0].json, story: { ...checked[0].json.story, published: "2000-01-01T00:00:00Z", title: "old" } };
+const many = [{ json: older, pid: 0 }, ...checked, { json: older, pid: 0 }, { json: older, pid: 0 }];
+const kept = await runCode("Keep newest", many);
+assert.equal(kept.length, 3);
+assert.equal(kept[0].json.story.title, checked[0].json.story.title, "newest first");
+const applied = await runCode("Prepare post", kept.slice(0, 1));
 const ap = applied[0].json;
 console.log(`draft=${ap.draft} slug=${ap.slug} note="${ap.reviewNote}"`);
 assert.ok(ap.postPath.startsWith("content/posts/") && ap.imagePath.startsWith("public/images/posts/"));
@@ -89,7 +90,7 @@ const matter = (await import("../../node_modules/gray-matter/index.js")).default
 const fm = matter(md);
 assert.equal(fm.data.kind, "news");
 assert.equal(fm.data.via.label, "MINING.COM");
-assert.equal(fm.data.draft, false, "publishes live: fact-check fixed, wording original, only format notes");
+assert.equal(fm.data.draft, false, "publishes live");
 assert.ok(fm.content.includes("> **The number:**") && !fm.content.includes("—"));
 console.log("workflow simulation passed");
 
@@ -97,7 +98,7 @@ console.log("workflow simulation passed");
 {
   const { nodeParams: np } = await import("./sim.mjs");
   const cols = ["date_seen", "canonical_url", "source_title", "status", "reason", "our_title", "post_path", "link", "preview_url", "admin_url", "primary_source", "searches", "input_tokens", "output_tokens", "cost_usd", "run_id"];
-  for (const n of ["Log: not selected", "Log: unverified", "Log: write failed", "Log: written"]) {
+  for (const n of ["Log: no facts", "Log: write failed", "Log: written"]) {
     const c = np(n).columns;
     assert.equal(c.mappingMode, "defineBelow", n);
     assert.deepEqual(Object.keys(c.value), cols, n);
@@ -105,4 +106,19 @@ console.log("workflow simulation passed");
   }
   assert.deepEqual(Object.keys(logs[0].json), cols, "written row has exactly the sheet columns");
   console.log("log column mapping checked");
+}
+
+// An article that copies the page Claude read is marked failed (the next story is used instead).
+{
+  const { fetchedText } = await import("./lib.mjs");
+  const page = "Co A said on Tuesday that it had raised ten million Canadian dollars through a private placement to fund drilling at its flagship gold project in northern Quebec this winter.";
+  const resp = { content: [{ type: "web_fetch_tool_result", content: { type: "web_fetch_result", url: "https://www.mining.com/x/", content: { type: "document", source: { type: "text", data: page } } } }] };
+  assert.equal(fetchedText([resp]), page, "fetched page text captured");
+  const prev = out["Build article request"][0];
+  set("Build article request", [{ json: { ...prev.json, research: { ...prev.json.research, sourceText: page } }, pid: 0 }]);
+  const copyBody = `${page}\n\n## Why it matters\n\n${page}\n\n> **The number:** C$10 million.\n\n## What we're watching\n\n- **Drilling:** results.`;
+  httpEach("Claude: write", [{ pid: 0 }], () => msg(JSON.stringify({ title: "Co A raises money", preview: "p", body_markdown: copyBody, keywords: [], tickers: [], sources: [], image_brief: "x" })));
+  const bad = await runCode("Check article", out["Claude: write"]);
+  assert.ok(bad[0].json.failed.startsWith("wording too close"), bad[0].json.failed);
+  console.log("copied-wording check passed");
 }

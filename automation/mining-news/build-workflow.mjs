@@ -11,7 +11,7 @@ import { SCHEMAS } from "./schemas.mjs";
 
 const here = (f) => new URL(f, import.meta.url);
 const read = (f) => fs.readFileSync(here(f), "utf8");
-const PROMPTS = Object.fromEntries(["select", "research", "write", "factcheck", "image"].map((k) => [k, read(`prompts/${k}.md`).trim()]));
+const PROMPTS = Object.fromEntries(["research", "write", "image"].map((k) => [k, read(`prompts/${k}.md`).trim()]));
 const LIB = read("lib.mjs").replace(/^export /gm, "");
 const BUNDLE = `// ---- shared library: generated from automation/mining-news (lib.mjs, prompts/, schemas.mjs). Do not edit here, rebuild instead. ----
 const PROMPTS = ${JSON.stringify(PROMPTS)};
@@ -99,16 +99,15 @@ code("Config", [X(1), 0], `
 return [{ json: {
   SITE: "https://www.marketbeaconreport.com",
   // Models (claude-haiku-5-5 is the cheapest; claude-sonnet-5-5 / claude-opus-5-5 write better)
-  MODEL_SELECT: "claude-haiku-5-5",
   MODEL_RESEARCH: "claude-haiku-5-5",
   MODEL_WRITE: "claude-haiku-5-5",
-  MODEL_CHECK: "claude-haiku-5-5",
-  EFFORT_SELECT: "low", EFFORT_RESEARCH: "medium", EFFORT_WRITE: "high", EFFORT_CHECK: "high",
-  MAX_ARTICLES: 3,        // most stories per run
+  EFFORT_RESEARCH: "low", EFFORT_WRITE: "high",
+  MAX_ARTICLES: 3,        // articles to publish per run: the newest stories that work
+  BACKUP_STORIES: 2,      // extra stories tried at the same time, used when one of the newest cannot be read or written
   DRAFT: false,           // false = publish live straight away; true = save as drafts to approve in /admin
   LOOKBACK_HOURS: 30,     // only consider feed items newer than this
-  MAX_SEARCHES: 6,        // web searches per story ($0.01 each)
-  MAX_FETCHES: 5,         // web pages read per story
+  MAX_SEARCHES: 3,        // web searches per story, only when the article itself cannot be opened ($0.01 each)
+  MAX_FETCHES: 3,         // web pages read per story
   FETCH_MAX_TOKENS: 6000, // cap on each page read
   PREVIEW_KEY: "",        // same value as PREVIEW_KEY in Vercel; makes the email preview links work
   NOTIFY_EMAIL: "",       // where the run summary goes (sent from the Gmail account connected in "Email summary")
@@ -159,35 +158,15 @@ const candidates = pickCandidates(items, {
   recentTitles: (recent.posts || []).map((p) => p.title),
 });
 if (!candidates.length) return []; // nothing new today: stop quietly
-return [{ json: { candidates, request: selectRequest(cfg, candidates, recent) } }];
+// Newest first. Try the newest MAX_ARTICLES plus a few backups; the newest ones that work get published.
+const pool = candidates.slice(0, (cfg.MAX_ARTICLES || 3) + (cfg.BACKUP_STORIES ?? 2));
+return pool.map((story) => ({ json: { story, request: researchRequest(cfg, story) } }));
 `);
 
-// ---------------- Section B: pick the stories ----------------
-claude("Claude: pick stories", [X(6), 0], { failSoft: false });
-code("Stories to write", [X(7), 0], `
-const cfg = { ...$('Config').first().json, prompts: PROMPTS, schemas: SCHEMAS };
-const { candidates } = $('Find new stories').first().json;
-const res = readPicks($input.first().json, candidates, cfg.MAX_ARTICLES);
-if (res.error) throw new Error('Story selection failed: ' + res.error);
-const memory = $getWorkflowStaticData('global');
-memory.seen = [...new Set([...(memory.seen || []), ...res.skipped.map((s) => s.canonical)])].slice(-3000);
-return res.picks.map((story, i) => ({ json: { story, request: researchRequest(cfg, story) }, pairedItem: { item: 0 } }));
-`);
-code("Not-selected rows", [X(7), -420], `
-const cfg = $('Config').first().json;
-const { candidates } = $('Find new stories').first().json;
-const res = readPicks($input.first().json, candidates, cfg.MAX_ARTICLES);
-return res.skipped.map((s) => ({ json: {
-  date_seen: new Date().toISOString(), canonical_url: s.canonical, source_title: s.title, status: 'not selected', reason: s.reason,
-  our_title: '', post_path: '', link: '', preview_url: '', admin_url: '', primary_source: '', searches: 0, input_tokens: 0, output_tokens: 0, cost_usd: 0, run_id: $execution.id,
-} }));
-`);
-sheetAppend("Log: not selected", [X(8), -420]);
-
-// ---------------- Section C: research, write, check, publish (one item per story) ----------------
+// ---------------- Section B: get the facts, rewrite, publish (one item per story) ----------------
 claude("Claude: research", [X(8), 0]);
 code("Research: continue if paused", [X(9), 0], `
-const prev = same('Stories to write');
+const prev = same('Find new stories');
 const cont = continueRequest(prev.request, $json);
 return { json: { story: prev.story, research1: $json, resumed: cont.resumed, request: cont.request } };
 `, { each: true });
@@ -199,16 +178,16 @@ const research = collectResearch(responses);
 const usage = sumUsage([prev.research1, $json]);
 return { json: { story: prev.story, research, usage } };
 `, { each: true });
-ifNode("Verified?", [X(12), 0], "={{ $json.research.verdict }}", "VERIFIED");
-code("Unverified rows", [X(13), -240], `
+ifNode("Facts found?", [X(12), 0], "={{ $json.research.verdict }}", "VERIFIED");
+code("No-facts rows", [X(13), -240], `
 const p = $json;
 return { json: {
-  date_seen: new Date().toISOString(), canonical_url: p.story.canonical, source_title: p.story.title, status: 'skipped', reason: 'not verified: ' + p.research.reason,
+  date_seen: new Date().toISOString(), canonical_url: p.story.canonical, source_title: p.story.title, status: 'skipped', reason: 'could not get the article: ' + p.research.reason,
   our_title: '', post_path: '', link: '', preview_url: '', admin_url: '', primary_source: p.research.primaryUrl || '', searches: p.research.searches,
   input_tokens: p.usage.input, output_tokens: p.usage.output, cost_usd: p.usage.cost, run_id: $execution.id,
 } };
 `, { each: true, withLib: false });
-sheetAppend("Log: unverified", [X(14), -240]);
+sheetAppend("Log: no facts", [X(14), -240]);
 
 code("Build article request", [X(13), 0], `
 const cfg = { ...$('Config').first().json, prompts: PROMPTS, schemas: SCHEMAS };
@@ -230,8 +209,9 @@ const article = {
   tickers: normalizeTickers([...(a.tickers || []), ...(prev.story.tickers || [])]),
 };
 article.sources = checkedSources(article, prev.research);
-const orig = originality(article.body_markdown, prev.story.text);
-return { json: { ...base, failed: '', article, originality: orig, request: factcheckRequest(cfg, prev.research, article) } };
+const orig = originality(article.body_markdown, [prev.story.text, prev.research.sourceText].join('\\n'));
+if (!orig.ok) return { json: { ...base, failed: 'wording too close to the source (' + Math.round(orig.sharedRatio * 100) + '% shared)' } };
+return { json: { ...base, failed: '', article } };
 `, { each: true });
 ifNode("Article written?", [X(16), 0], "={{ $json.failed }}", "");
 code("Write-failed rows", [X(17), -240], `
@@ -244,36 +224,26 @@ return { json: {
 `, { each: true, withLib: false });
 sheetAppend("Log: write failed", [X(18), -240]);
 
-claude("Claude: fact-check", [X(17), 0]);
-code("Apply fact-check", [X(18), 0], `
+// Keep only the newest MAX_ARTICLES articles that worked. Backups that are not needed are not logged, so they
+// can still be used on a later run.
+code("Keep newest", [X(17), 0], `
+const max = $('Config').first().json.MAX_ARTICLES || 3;
+const all = $input.all().map((it, i) => ({ it, i }));
+all.sort((a, b) => Date.parse(b.it.json.story.published || 0) - Date.parse(a.it.json.story.published || 0));
+return all.slice(0, max).map(({ it, i }) => ({ json: it.json, pairedItem: { item: i } }));
+`, { withLib: false });
+code("Prepare post", [X(18), 0], `
 const cfg = { ...$('Config').first().json, prompts: PROMPTS, schemas: SCHEMAS };
 const recent = $('Our recent posts').first().json || {};
-const prev = same('Check article');
-const fcUsage = sumUsage([$json]);
-const usage = { cost: prev.usage.cost + fcUsage.cost, input: prev.usage.input + fcUsage.input, output: prev.usage.output + fcUsage.output };
-const article = { ...prev.article };
-const notes = [];
-let orig = prev.originality;
-const fc = parseJsonResponse($json);
-if (fc.error) notes.push('fact-check did not run: ' + fc.error);
-else if (fc.data.result === 'fixed') {
-  article.body_markdown = normalizeBody(fc.data.corrected_body_markdown || article.body_markdown);
-  orig = originality(article.body_markdown, prev.story.text);
-  notes.push('fact-check fixed: ' + fc.data.problems.map((p) => p.issue).join('; '));
-} else if (fc.data.result === 'fail') notes.push('fact-check FAILED: ' + fc.data.problems.map((p) => p.claim + ' (' + p.issue + ')').join('; '));
-if (!orig.ok) notes.push('wording too close to the MINING.COM tip (' + Math.round(orig.sharedRatio * 100) + '% shared)');
-notes.push(...articleIssues(article));
-// Only real risks hold a post back: a failed or missing fact-check, or wording copied from MINING.COM.
-// Format notes (length, missing boxes) are reported in the email but do not stop publishing.
-const forceDraft = (!fc.error && fc.data.result === 'fail') || !!fc.error || !orig.ok;
-const draft = cfg.DRAFT === true || forceDraft;
+const prev = $json;
+const article = prev.article;
+const draft = cfg.DRAFT === true;
 const slug = uniqueSlug(slugify(article.title), recent.slugs || []);
 const date = new Date().toISOString().replace(/\\.\\d{3}Z$/, 'Z');
 const day = date.slice(0, 10);
 return { json: {
-  story: prev.story, research: prev.research, usage, article, draft, slug, date, day,
-  reviewNote: notes.join(' | '),
-  factcheck: fc.error ? 'error' : fc.data.result,
+  story: prev.story, research: prev.research, usage: prev.usage, article, draft, slug, date, day,
+  reviewNote: articleIssues(article).join(' | '),
   imagePath: 'public/images/posts/' + slug + '-' + $execution.id + '.jpg',
   postPath: 'content/posts/' + day + '-' + slug + '.md',
   links: postLinks(cfg, slug, day),
@@ -297,7 +267,7 @@ add({
 code("Attach image path", [X(20), 0], `
 const b64 = $json.data && $json.data[0] && $json.data[0].b64_json;
 if (!b64) throw new Error('OpenAI returned no image: ' + JSON.stringify($json).slice(0, 300));
-return { json: { ...same('Apply fact-check'), imageB64: b64 } };
+return { json: { ...same('Prepare post'), imageB64: b64 } };
 `, { each: true, withLib: false });
 add({
   name: "GitHub: upload image", type: "n8n-nodes-base.httpRequest", typeVersion: 4.2, position: [X(22), 0],
@@ -337,8 +307,8 @@ sheetAppend("Log: written", [X(26), 0]);
 code("Run summary", [X(27), 0], `
 const rows = (name) => { try { return $(name).all().map((i) => i.json); } catch (e) { return []; } };
 const done = rows('Log row');
-const skipped = [...rows('Unverified rows'), ...rows('Write-failed rows')];
-const total = [...done, ...skipped].reduce((s, r) => s + Number(r.cost_usd || 0), 0) + sumUsage(rows('Claude: pick stories')).cost;
+const skipped = [...rows('No-facts rows'), ...rows('Write-failed rows')];
+const total = [...done, ...skipped].reduce((s, r) => s + Number(r.cost_usd || 0), 0);
 const drafts = done.filter((r) => r.status === 'draft').length;
 return [{ json: {
   to: $('Config').first().json.NOTIFY_EMAIL,
@@ -355,24 +325,20 @@ add({
 // ---------------- Wiring ----------------
 chain("Every day 19:00 UTC", "Config");
 chain("Run manually", "Config");
-chain("Config", "DataForSEO: Google News", "Our recent posts", "Read log", "Find new stories", "Claude: pick stories");
-link("Claude: pick stories", "Not-selected rows"); // runs first (it sits higher on the canvas)
-link("Claude: pick stories", "Stories to write");
-chain("Not-selected rows", "Log: not selected");
-chain("Stories to write", "Claude: research", "Research: continue if paused", "Claude: research (resume)", "Research brief", "Verified?");
-link("Verified?", "Build article request", 0);
-link("Verified?", "Unverified rows", 1);
-chain("Unverified rows", "Log: unverified");
+chain("Config", "DataForSEO: Google News", "Our recent posts", "Read log", "Find new stories", "Claude: research", "Research: continue if paused", "Claude: research (resume)", "Research brief", "Facts found?");
+link("Facts found?", "Build article request", 0);
+link("Facts found?", "No-facts rows", 1);
+chain("No-facts rows", "Log: no facts");
 chain("Build article request", "Claude: write", "Check article", "Article written?");
-link("Article written?", "Claude: fact-check", 0);
+link("Article written?", "Keep newest", 0);
 link("Article written?", "Write-failed rows", 1);
 chain("Write-failed rows", "Log: write failed");
-chain("Claude: fact-check", "Apply fact-check", "OpenAI: image", "Attach image path", "GitHub: upload image", "Build post file", "GitHub: create post", "Log row", "Log: written", "Run summary", "Email summary");
+chain("Keep newest", "Prepare post", "OpenAI: image", "Attach image path", "GitHub: upload image", "Build post file", "GitHub: create post", "Log row", "Log: written", "Run summary", "Email summary");
 
 // Sticky note with the setup checklist
 add({
   name: "Read me", type: "n8n-nodes-base.stickyNote", typeVersion: 1, position: [X(0) - 40, -700],
-  parameters: { width: 760, height: 520, content: "## Market Beacon mining news\nDaily: DataForSEO finds new MINING.COM stories on Google News → Claude picks stories → researches primary sources → writes an original briefing → fact-check → image → commit to GitHub (Vercel publishes).\n\n**Setup** (details in automation/mining-news/README.md):\n1. Credentials: *Anthropic API key* (Header Auth, name `x-api-key`), DataForSEO, GitHub, OpenAI, Google Sheets, Gmail.\n2. Pick the Market Beacon spreadsheet in the 5 Google Sheets nodes (tab **Mining news log**).\n3. Fill PREVIEW_KEY and NOTIFY_EMAIL in **Config**.\n4. Settings → Error workflow → *MBR mining news: error alert*.\n5. Test with **Run manually**, then activate.\n\nAll other settings (models, number of stories, drafts on/off) are in **Config**. Don't edit the code nodes here: change automation/mining-news and rebuild." },
+  parameters: { width: 760, height: 520, content: "## Market Beacon mining news\nDaily: DataForSEO finds the newest MINING.COM stories → Claude reads each one (or the same news elsewhere if the article cannot be opened) → rewrites it in our own words → the newest 3 that worked get an image and are committed to GitHub (Vercel publishes). A story that fails is replaced by the next newest.\n\n**Setup** (details in automation/mining-news/README.md):\n1. Credentials: *Anthropic API key* (Header Auth, name `x-api-key`), DataForSEO, GitHub, OpenAI, Google Sheets, Gmail.\n2. Pick the Market Beacon spreadsheet in the 4 Google Sheets nodes (tab **Mining news log**).\n3. Fill PREVIEW_KEY and NOTIFY_EMAIL in **Config**.\n4. Settings → Error workflow → *MBR mining news: error alert*.\n5. Test with **Run manually**, then activate.\n\nAll other settings (models, number of stories, drafts on/off) are in **Config**. Don't edit the code nodes here: change automation/mining-news and rebuild." },
 });
 
 const workflow = {
