@@ -3,7 +3,8 @@
 Runs every day at **19:00 UTC** in n8n:
 
 1. **DataForSEO** returns the newest MINING.COM stories from Google News (headline, link, time, one-line summary).
-2. The workflow takes the **newest 3 new stories plus 2 backups**.
+2. The workflow takes the **newest 3 new stories plus 2 backups**. Sponsored stories are skipped; nothing else is
+   filtered out.
 3. For each, Claude Haiku 5.5 opens the MINING.COM article. If MINING.COM blocks it, Claude finds the same news on
    other sites (or the official announcement) instead.
 4. Claude rewrites the facts as a Market Beacon briefing in its own words.

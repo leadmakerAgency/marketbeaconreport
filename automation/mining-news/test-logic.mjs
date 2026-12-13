@@ -80,4 +80,16 @@ assert.equal(dn[1].published, "2026-12-10T17:00:00.000Z");
 assert.equal(L.parseDataForSeoNews({ json: dfs }).length, 2, "nested json accepted");
 assert.throws(() => L.parseDataForSeoNews({ status_code: 40200, status_message: "Payment Required." }), /40200/);
 assert.equal(L.pickCandidates(dn, { now: Date.parse("2026-12-10T20:00:00Z"), minWords: 0 }).length, 2);
+// Sponsored stories are skipped, everything else is kept.
+{
+  const t = "2026-12-12T23:00:00Z", n = Date.parse("2026-12-13T00:00:00Z");
+  const mk = (title, url) => ({ title, url, published: t, categories: [], author: "", text: "" });
+  const got = L.pickCandidates([
+    mk("Sponsored London Symposium video: Lahontan eyes late 2027 gold pour", "https://www.mining.com/joint-venture/sponsored-london-symposium-video-lahontan/"),
+    mk("Gold pour planned for 2027", "https://www.mining.com/sponsored-content/gold-pour/"),
+    mk("Op-Ed: Lithium has a double problem", "https://www.mining.com/web/op-ed-lithium/"),
+    mk("Albemarle said to explore sale of China lithium refineries", "https://www.mining.com/web/albemarle-sale/"),
+  ], { now: n, minWords: 0 });
+  assert.deepEqual(got.map((g) => g.title), ["Op-Ed: Lithium has a double problem", "Albemarle said to explore sale of China lithium refineries"]);
+}
 console.log("all logic checks passed");

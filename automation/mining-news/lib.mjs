@@ -180,12 +180,16 @@ export function parseDataForSeoNews(output, { domain = "mining.com", now = Date.
  * Feed items that are new and worth showing the editor: recent, long enough, not in a skipped
  * category, not seen before (log, site, workflow memory), no reposts or near-duplicate titles.
  */
+/** Sponsored or paid content (headline or link says "sponsored"). The only kind of story the robot never uses. */
+export const isSponsored = (it) => /\bsponsored\b/i.test(`${it.title || ""} ${it.url || ""}`);
+
 export function pickCandidates(items, { now = Date.now(), lookbackHours = 30, minWords = 120, skipCategories = ["Education"], seenUrls = [], recentTitles = [] } = {}) {
   const seen = new Set(seenUrls.map(canonicalUrl));
   const out = [];
   const sorted = [...items].sort((a, b) => Date.parse(b.published || 0) - Date.parse(a.published || 0));
   for (const it of sorted) {
     if (!it.url || !it.published) continue;
+    if (isSponsored(it)) continue;
     if (now - Date.parse(it.published) > lookbackHours * 3600e3) continue;
     const canonical = canonicalUrl(it.url);
     if (seen.has(canonical)) continue;
