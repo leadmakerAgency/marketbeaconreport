@@ -278,7 +278,9 @@ add({
     sendHeaders: true, headerParameters: { parameters: [{ name: "Accept", value: "application/vnd.github+json" }, { name: "X-GitHub-Api-Version", value: "2022-11-28" }] },
     sendBody: true, specifyBody: "json",
     jsonBody: "={{ JSON.stringify({ message: 'Image for: ' + $json.article.title, content: $json.imageB64 }) }}",
-    options: { timeout: 120000 },
+    // One image at a time, 10 s apart. Every upload is a commit; uploads sent together clash on GitHub, and the retry
+    // then fails with "sha wasn't supplied" because some of the images are already there (stopped 14-16 Dec 2026).
+    options: { timeout: 120000, batching: { batch: { batchSize: 1, batchInterval: 10000 } } },
   },
   credentials: GITHUB_CRED, retryOnFail: true, maxTries: 3, waitBetweenTries: 5000,
 });

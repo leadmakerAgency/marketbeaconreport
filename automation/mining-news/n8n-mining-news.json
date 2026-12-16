@@ -2,7 +2,7 @@
   "name": "MBR mining news",
   "nodes": [
     {
-      "id": "d2893eb4-c32c-47c7-9c1b-102e5f717551",
+      "id": "ed7f6328-40f8-44c9-a5ff-eb96a33999f4",
       "name": "Every day 19:00 UTC",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
@@ -21,7 +21,7 @@
       }
     },
     {
-      "id": "60edfdc9-02ec-4fe6-a5c8-85a010ecce00",
+      "id": "9db8d006-e113-49f0-ad0d-84ac309151b0",
       "name": "Run manually",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
@@ -32,7 +32,7 @@
       "parameters": {}
     },
     {
-      "id": "0d25327e-6285-41da-8981-a19e00bdfade",
+      "id": "9bba6897-3934-40ca-b7cf-cd869e715dc7",
       "name": "Config",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -45,7 +45,7 @@
       }
     },
     {
-      "id": "13660ba4-aa5a-4089-8d5b-1964fc101c35",
+      "id": "89b4c8d4-2a31-4f5c-8f15-cd0ed3af9654",
       "name": "DataForSEO: Google News",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -76,7 +76,7 @@
       "waitBetweenTries": 10000
     },
     {
-      "id": "4c431ed2-0f0a-4706-a54c-2b52255a68da",
+      "id": "bcaee02f-1811-4cb7-8ac8-21b41e0229ac",
       "name": "Our recent posts",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -95,7 +95,7 @@
       "waitBetweenTries": 5000
     },
     {
-      "id": "9b57b050-9808-4759-bf07-f4987a62aa63",
+      "id": "e5612820-3c7f-4866-9b16-a627be6174da",
       "name": "Read log",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
@@ -129,7 +129,7 @@
       "waitBetweenTries": 5000
     },
     {
-      "id": "abc4dfd2-c02d-45a3-bf37-23fbc7b843ae",
+      "id": "04fb4384-0d98-421b-b999-79f9107ac790",
       "name": "Find new stories",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -142,7 +142,7 @@
       }
     },
     {
-      "id": "a21b221e-de4c-429d-a90b-b412fb17d88b",
+      "id": "b6adfde6-ea71-4539-b7fe-ba18ff1c7d71",
       "name": "Claude: research",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -187,7 +187,7 @@
       "onError": "continueRegularOutput"
     },
     {
-      "id": "a478b0fb-43ad-41d4-bb8d-113c5d8530a2",
+      "id": "5daf6ae2-42d7-4506-9ee1-a196b2b4b4d5",
       "name": "Research: continue if paused",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -201,7 +201,7 @@
       }
     },
     {
-      "id": "2bf7e75e-6520-45b9-b363-06812cf2bff1",
+      "id": "5705fa91-436f-49f7-9394-6f8b3aa89979",
       "name": "Claude: research (resume)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -246,7 +246,7 @@
       "onError": "continueRegularOutput"
     },
     {
-      "id": "8b88d974-cfe5-4e56-b29b-8b2d6d986b64",
+      "id": "444c4bca-61de-424c-955a-0505cac39116",
       "name": "Research brief",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -260,7 +260,7 @@
       }
     },
     {
-      "id": "d5269492-1c84-4e42-97d8-77d9ccc44b3b",
+      "id": "2449acff-7aca-453f-ba73-26434d24048d",
       "name": "Facts found?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
@@ -277,7 +277,7 @@
           },
           "conditions": [
             {
-              "id": "d59920ed-e2fb-48c5-9b98-cfa2c70b166b",
+              "id": "95a97c0b-5731-4c6d-8865-07c786035314",
               "leftValue": "={{ $json.research.verdict }}",
               "rightValue": "VERIFIED",
               "operator": {
@@ -292,7 +292,7 @@
       }
     },
     {
-      "id": "74168f19-f2fa-4364-a67c-62a2d59b7d3a",
+      "id": "51701235-ad7b-4289-b5bd-21e45fe9d556",
       "name": "No-facts rows",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -306,7 +306,7 @@
       }
     },
     {
-      "id": "27f61c53-3578-49a4-9ece-c2e52c96a0b8",
+      "id": "6216b5a0-61d2-4c5f-ac0f-52d4bdb1eb09",
       "name": "Log: no facts",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
@@ -508,7 +508,7 @@
       "waitBetweenTries": 5000
     },
     {
-      "id": "f7b63b12-43b6-47d3-94c5-abd765e31fd0",
+      "id": "bfdbf11e-12ff-476e-8106-7b64b22e7040",
       "name": "Build article request",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -522,7 +522,7 @@
       }
     },
     {
-      "id": "4365eaf9-5186-40ca-be8f-edc5d0d3d056",
+      "id": "9f519ac2-b721-430c-89e4-6e35bcd83047",
       "name": "Claude: write",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -567,7 +567,7 @@
       "onError": "continueRegularOutput"
     },
     {
-      "id": "7360a00f-3a5e-4709-a488-7c49ed4d1cc2",
+      "id": "714fc834-d758-4814-a625-817af547ca2a",
       "name": "Check article",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -581,7 +581,7 @@
       }
     },
     {
-      "id": "0e2e6915-6586-4a2a-b8e2-f874b5b0e151",
+      "id": "e36ea8bc-2f94-4d52-9aeb-78ff03a2a886",
       "name": "Article written?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
@@ -598,7 +598,7 @@
           },
           "conditions": [
             {
-              "id": "b0301d2d-4146-46ae-814f-f5a0118bd91f",
+              "id": "661f7e65-e1f5-4cb3-8f59-1f6f357196dc",
               "leftValue": "={{ $json.failed }}",
               "rightValue": "",
               "operator": {
@@ -613,7 +613,7 @@
       }
     },
     {
-      "id": "98f66618-e141-4b43-8d44-e95e735ed66a",
+      "id": "d18fa4fc-5363-4078-8e6c-b9b61629bd6b",
       "name": "Write-failed rows",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -627,7 +627,7 @@
       }
     },
     {
-      "id": "cc661447-babd-4384-9013-0bb649c309ea",
+      "id": "7364bacb-7a56-49d3-b489-faf0346c7dfa",
       "name": "Log: write failed",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
@@ -829,7 +829,7 @@
       "waitBetweenTries": 5000
     },
     {
-      "id": "25d933fb-6828-4cb0-9283-71bf456d8679",
+      "id": "97e555c6-2a2c-4985-8759-ea9cb058f2fa",
       "name": "Keep newest",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -842,7 +842,7 @@
       }
     },
     {
-      "id": "d55e5534-c712-4ac8-a427-adb003cd38dd",
+      "id": "02d12047-df5f-43fa-9e15-3d650edc190f",
       "name": "Prepare post",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -856,7 +856,7 @@
       }
     },
     {
-      "id": "836e1fa6-cf49-4a14-89f0-67d560429d90",
+      "id": "8e398e43-48bd-4ed7-bccf-fd052e155b1b",
       "name": "OpenAI: image",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -887,7 +887,7 @@
       "waitBetweenTries": 5000
     },
     {
-      "id": "ce3587d1-a250-49e8-9fce-c0380376db25",
+      "id": "38a2bb8d-856f-460a-83fa-75e28a343ade",
       "name": "Attach image path",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -901,7 +901,7 @@
       }
     },
     {
-      "id": "238b3b87-78d0-4410-beaa-223443df71cc",
+      "id": "4272f271-d129-429c-822f-784579ebc707",
       "name": "GitHub: upload image",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -931,7 +931,13 @@
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ message: 'Image for: ' + $json.article.title, content: $json.imageB64 }) }}",
         "options": {
-          "timeout": 120000
+          "timeout": 120000,
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 10000
+            }
+          }
         }
       },
       "credentials": {
@@ -945,7 +951,7 @@
       "waitBetweenTries": 5000
     },
     {
-      "id": "ef4c0912-f865-4a7b-be27-a6fbeb3b80c9",
+      "id": "b7f846a5-2f69-4490-ac22-44ec4f03faf7",
       "name": "Build post file",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -959,7 +965,7 @@
       }
     },
     {
-      "id": "e19aacc7-3d95-4216-b2b6-fb0f178a284e",
+      "id": "e260b559-1aec-4682-aa6f-3af397c4d707",
       "name": "GitHub: create post",
       "type": "n8n-nodes-base.github",
       "typeVersion": 1.1,
@@ -998,7 +1004,7 @@
       "waitBetweenTries": 5000
     },
     {
-      "id": "8ccc51d5-0759-42ee-a329-34b957c4d784",
+      "id": "e3a37bcc-f291-423b-8851-4223c369c14b",
       "name": "Log row",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -1012,7 +1018,7 @@
       }
     },
     {
-      "id": "b1e7f685-2193-4857-9faa-09170162288c",
+      "id": "2465a0a8-b7d4-4d97-807e-68fb87b9afd6",
       "name": "Log: written",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
@@ -1214,7 +1220,7 @@
       "waitBetweenTries": 5000
     },
     {
-      "id": "f3c7787a-d807-4a89-8919-e82943629b98",
+      "id": "b47d57ee-5aa2-4c33-9de2-d0676da95ba8",
       "name": "Run summary",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -1227,7 +1233,7 @@
       }
     },
     {
-      "id": "b2560597-4ae9-401e-a70d-c7aed7b8a3a2",
+      "id": "51a5a2c8-629e-472e-afdc-67f6b3ee8f4b",
       "name": "Email summary",
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.1,
@@ -1258,7 +1264,7 @@
       "waitBetweenTries": 5000
     },
     {
-      "id": "800321e4-0595-4414-99d7-99f5d1066a61",
+      "id": "21eec038-d2c7-4062-a76f-86f0ba76dea5",
       "name": "Read me",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
