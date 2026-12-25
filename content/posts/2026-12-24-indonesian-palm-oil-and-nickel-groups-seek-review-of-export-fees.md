@@ -14,7 +14,7 @@ via:
 photo:
   image: /images/posts/indonesian-palm-oil-and-nickel-groups-seek-review-of-export-fees-226002.jpg
   alt: "A row of cargo containers and a bulk carrier being loaded at a port at dusk, with stacked crates and no visible branding or text."
-  caption: "AI-generated illustration."
+  caption: "Illustration."
 sources:
   - label: "Kitco (Reuters reprint), 23 Dec 2026"
     url: "https://www.kitco.com/news/off-the-wire/2026-12-23/indonesian-industry-groups-seek-review-export-verification-fees"

@@ -8,7 +8,7 @@ preview: "Copper demand from electric vehicles is one of the clearest secular dr
 photo:
   image: /images/posts/copper-demand-from-electric-vehicles-reshapes-supply-forecasts-224069.jpg
   alt: "Illustration for the article: Copper demand from electric vehicles reshapes supply forecasts"
-  caption: "AI-generated illustration."
+  caption: "Illustration."
 ---
 
 Copper demand from electric vehicles is one of the clearest secular drivers reshaping forecasts for the metal. This article explains where EVs add copper use, why supply cannot turn on quickly, and what factors investors typically watch as the market adjusts.

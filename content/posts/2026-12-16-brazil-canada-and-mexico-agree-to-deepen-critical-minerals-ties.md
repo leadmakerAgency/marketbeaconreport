@@ -14,7 +14,7 @@ via:
 photo:
   image: /images/posts/brazil-canada-and-mexico-agree-to-deepen-critical-minerals-ties-225512.jpg
   alt: "a row of covered ore trucks waiting beside a rail siding at a port, with stacked shipping containers under an overcast sky"
-  caption: "AI-generated illustration."
+  caption: "Illustration."
 sources:
   - label: "U.S. News, 15 Dec 2026"
     url: "https://www.usnews.com/news/world/articles/2026-12-15/brazil-canada-mexico-agree-to-deepen-cooperation-after-g20-talks"

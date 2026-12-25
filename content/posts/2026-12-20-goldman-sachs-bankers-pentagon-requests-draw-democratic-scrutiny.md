@@ -15,7 +15,7 @@ via:
 photo:
   image: /images/posts/goldman-sachs-bankers-pentagon-requests-draw-democratic-scrutiny-225774.jpg
   alt: "a rough rock sample resting on a desk beside a blank folded document in soft morning light from a window"
-  caption: "AI-generated illustration."
+  caption: "Illustration."
 sources:
   - label: "Bloomberg News via NewsBreak, 18 Dec 2026"
     url: "https://www.newsbreak.com/news/5078707770969-goldman-banker-rakes-in-pentagon-deals-creating-trouble-for-his-firm"

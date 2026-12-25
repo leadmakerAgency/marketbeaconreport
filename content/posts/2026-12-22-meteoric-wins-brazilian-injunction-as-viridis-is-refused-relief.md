@@ -15,7 +15,7 @@ via:
 photo:
   image: /images/posts/meteoric-wins-brazilian-injunction-as-viridis-is-refused-relief-225864.jpg
   alt: "a rare earth processing plant beside a tropical river at dusk, with stacked drums, conveyor belts and no visible signage"
-  caption: "AI-generated illustration."
+  caption: "Illustration."
 sources:
   - label: "Northern Miner"
     url: "https://www.northernminer.com/news/brazil-court-rulings-divide-rare-earth-developers/1003903748/"

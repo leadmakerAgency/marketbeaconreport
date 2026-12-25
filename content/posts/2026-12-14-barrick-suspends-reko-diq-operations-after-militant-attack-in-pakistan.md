@@ -15,7 +15,7 @@ via:
 photo:
   image: /images/posts/barrick-suspends-reko-diq-operations-after-militant-attack-in-pakistan-225361.jpg
   alt: "A remote copper and gold mining camp in a dry, mountainous region at dusk, with a perimeter fence, a guarded gate and a dirt access road leading to empty site buildings."
-  caption: "AI-generated illustration."
+  caption: "Illustration."
 sources:
   - label: "Reuters via Investing.com, 13 Dec 2026"
     url: "https://au.investing.com/news/stock-market-news/security-fears-then-hostagetaking-barricks-dashed-dream-of-mining-riches-in-pakistan-4830731"

@@ -8,7 +8,7 @@ preview: "The Toronto Stock Exchange and the S&P 500 are two of the most referen
 photo:
   image: /images/posts/tsx-vs-sp-500-sector-mix-highlights-resource-and-finance-tilt-224124.jpg
   alt: "Illustration for the article: TSX vs S&P 500 sector mix highlights resource and finance tilt"
-  caption: "AI-generated illustration."
+  caption: "Illustration."
 ---
 
 The Toronto Stock Exchange and the S&P 500 are two of the most referenced benchmarks for North American equity investors, but they are not the same animal. This briefing explains how the TSX and the S&P 500 differ by sector, why that matters for returns and risk, and what signals investors tend to watch when weighing the two exposures.

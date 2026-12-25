@@ -8,7 +8,7 @@ preview: "This piece explains how to read a company earnings report and what the
 photo:
   image: /images/posts/how-to-read-a-company-earnings-report-and-interpret-key-metrics-224416.jpg
   alt: "Illustration for the article: How to read a company earnings report and interpret key metrics"
-  caption: "AI-generated illustration."
+  caption: "Illustration."
 ---
 
 This piece explains how to read a company earnings report and what the main metrics mean for investors. It aims to make the numbers less mystifying so you can focus on what matters when a company publishes results and when management speaks to analysts.

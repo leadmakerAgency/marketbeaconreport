@@ -15,7 +15,7 @@ via:
 photo:
   image: /images/posts/sumitomo-metal-mining-to-take-full-control-of-philippine-nickel-unit-225938.jpg
   alt: "A nickel processing plant in the Philippines at dusk, with rows of storage tanks and pipework beside a green hillside."
-  caption: "AI-generated illustration."
+  caption: "Illustration."
 sources:
   - label: "Reuters via TradingView, 22 Dec 2026"
     url: "https://www.tradingview.com/news/reuters.com,2026:newsml_L1N47X056:0-japan-s-sumitomo-metal-mining-to-take-full-ownership-of-philippine-nickel-unit/"

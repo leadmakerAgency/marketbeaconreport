@@ -14,7 +14,7 @@ via:
 photo:
   image: /images/posts/magrathea-starts-buying-equipment-for-utah-magnesium-plant-225743.jpg
   alt: "a large industrial hall under construction with stainless steel process vessels and pipework being fitted, lit by low late-afternoon sun and with no people or signage visible"
-  caption: "AI-generated illustration."
+  caption: "Illustration."
 sources:
   - label: "SMM Flash report on Magrathea's 16 December 2026 announcement"
     url: "https://news.metal.com/newscontent/6PQ6RDO5SQIW66XYWP7SIE2AB5Q3PBDZSVHW6HQ-magrathea-starts-buying-equipment-for-utah-magnesium-demonstration-plant"

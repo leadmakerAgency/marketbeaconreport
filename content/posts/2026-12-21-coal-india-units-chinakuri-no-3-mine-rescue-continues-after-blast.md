@@ -14,7 +14,7 @@ via:
 photo:
   image: /images/posts/coal-india-units-chinakuri-no-3-mine-rescue-continues-after-blast-225794.jpg
   alt: "The entrance of a coal mine at dusk with water pumps running across a flooded yard and a parked rescue truck, its lights glowing through the haze."
-  caption: "AI-generated illustration."
+  caption: "Illustration."
 sources:
   - label: "JPOST (Reuters-sourced), 20 Dec 2026"
     url: "https://www.jpost.com/international/article-918726"

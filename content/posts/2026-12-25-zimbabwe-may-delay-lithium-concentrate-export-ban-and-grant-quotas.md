@@ -15,7 +15,7 @@ via:
 photo:
   image: /images/posts/zimbabwe-may-delay-lithium-concentrate-export-ban-and-grant-quotas-226035.jpg
   alt: "An open-pit lithium mine in southern Africa at dawn, with haul trucks on terraced benches beside a processing plant with storage tanks."
-  caption: "AI-generated illustration."
+  caption: "Illustration."
 sources:
   - label: "Reuters via CNBC Africa, 24 Dec 2026"
     url: "https://www.cnbcafrica.com/2026/zimbabwe-may-delay-lithium-concentrate-export-ban-grant-quotas"

@@ -14,7 +14,7 @@ via:
 photo:
   image: /images/posts/romania-renews-claim-to-915-tonnes-of-wartime-gold-held-in-moscow-225512.jpg
   alt: "a row of gold bars stacked on dark wooden shelves inside an old bank vault, lit by a single overhead lamp"
-  caption: "AI-generated illustration."
+  caption: "Illustration."
 sources:
   - label: "Northern Miner, 15 Dec 2026"
     url: "https://www.northernminer.com/regulatory-issues/romania-presses-russia-to-return-11b-in-gold/1003903521/"

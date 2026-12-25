@@ -8,7 +8,7 @@ preview: "This piece explains the practical differences between lithium from bri
 photo:
   image: /images/posts/lithium-brine-vs-hard-rock-mining-costs-and-environmental-trade-offs-224168.jpg
   alt: "Illustration for the article: Lithium brine vs hard rock mining, costs and environmental trade-offs"
-  caption: "AI-generated illustration."
+  caption: "Illustration."
 ---
 
 This piece explains the practical differences between lithium from brine and lithium from hard rock, and why those differences matter for the economics and environmental footprint of projects. It is aimed at self-directed investors who want to understand the trade-offs behind headlines about new lithium supply.

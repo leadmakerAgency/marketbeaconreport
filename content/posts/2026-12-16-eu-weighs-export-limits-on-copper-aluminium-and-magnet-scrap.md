@@ -14,7 +14,7 @@ via:
 photo:
   image: /images/posts/eu-weighs-export-limits-on-copper-aluminium-and-magnet-scrap-225512.jpg
   alt: "a stack of mixed metal scrap, including copper cable and aluminium cans, in an outdoor recycling yard at dusk with a cargo container in the background"
-  caption: "AI-generated illustration."
+  caption: "Illustration."
 sources:
   - label: "IndexBox, 16 Dec 2026"
     url: "https://www.indexbox.io/blog/eu-proposes-export-limits-on-scrap-metals-containing-critical-materials/"

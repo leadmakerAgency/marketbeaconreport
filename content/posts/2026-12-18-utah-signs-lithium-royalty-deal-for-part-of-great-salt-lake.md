@@ -14,7 +14,7 @@ via:
 photo:
   image: /images/posts/utah-signs-lithium-royalty-deal-for-part-of-great-salt-lake-225664.jpg
   alt: "a wide shoreline of the Great Salt Lake at dawn, shallow brine pools on pale salt flats and a row of pump pipes running along the water's edge"
-  caption: "AI-generated illustration."
+  caption: "Illustration."
 sources:
   - label: "Fox13, 17 Dec 2026"
     url: "https://www.fox13now.com/news/great-salt-lake-collaborative/utah-inks-deal-for-non-evaporative-lithium-extraction-on-great-salt-lake"

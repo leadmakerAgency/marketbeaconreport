@@ -8,7 +8,7 @@ preview: "Interest rates matter to investors because they change the price you p
 photo:
   image: /images/posts/how-interest-rates-affect-stock-valuations-and-portfolio-choices-224068.jpg
   alt: "Illustration for the article: How interest rates affect stock valuations and portfolio choices"
-  caption: "AI-generated illustration."
+  caption: "Illustration."
 ---
 
 Interest rates matter to investors because they change the price you pay for future cash. This short briefing explains how interest-rate moves filter into stock valuations and why that should shape portfolio choices, risk checks and the questions you ask company management.

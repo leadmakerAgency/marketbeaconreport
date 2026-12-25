@@ -16,7 +16,7 @@ const STANDARDS = [
   ["Corrections", "Material errors are corrected on the web version with a dated note, and in the next issue of the same briefing."],
 ];
 const AI_STEPS = [
-  ["Where AI helps", "Some news briefings on the website are researched and drafted with AI tools. They carry a note at the end that says so."],
+  ["Where AI helps", "Some news briefings on the website are researched and drafted with AI tools."],
   ["Primary sources first", "A news tip only starts the process. The AI has to find the original announcement, filing or official release, and a story is dropped if it can't be verified."],
   ["Our own words", "Briefings are written from the primary sources, in our own words and house style. When another outlet broke the story, we credit and link it."],
   ["Checked before publishing", "A separate check compares every figure, name and date with the sources before a briefing goes live, and anything that fails is held back for an editor."],

@@ -15,7 +15,7 @@ via:
 photo:
   image: /images/posts/anglo-americans-los-bronces-copper-mine-halted-for-10-days-in-chile-225794.jpg
   alt: "an open-pit copper mine in the Andes foothills at dusk, with haul trucks idle on terraced benches above a settling pond"
-  caption: "AI-generated illustration."
+  caption: "Illustration."
 sources:
   - label: "GazeWire, 20 Dec 2026"
     url: "https://gazewire.com/economy/precious-metals/chile-orders-10-day-halt-at-anglo-american-s-los-bronces-copper-mine-after-spill"

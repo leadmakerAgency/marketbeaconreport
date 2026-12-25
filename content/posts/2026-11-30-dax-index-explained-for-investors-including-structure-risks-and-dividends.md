@@ -8,7 +8,7 @@ preview: "The DAX index explained for investors, including structure, risks and 
 photo:
   image: /images/posts/dax-index-explained-for-investors-including-structure-risks-and-dividends-224258.jpg
   alt: "Illustration for the article: DAX index explained for investors including structure, risks and dividends"
-  caption: "AI-generated illustration."
+  caption: "Illustration."
 ---
 
 The DAX index explained for investors, including structure, risks and dividends

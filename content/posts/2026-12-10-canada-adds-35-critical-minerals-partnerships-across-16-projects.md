@@ -15,7 +15,7 @@ via:
 photo:
   image: /images/posts/canada-adds-35-critical-minerals-partnerships-across-16-projects-225226.jpg
   alt: "a wide view of an open-pit copper mine at dusk, with haul trucks on terraced benches and a processing plant under a cloudy sky"
-  caption: "AI-generated illustration."
+  caption: "Illustration."
 sources:
   - label: "Natural Resources Canada news release, 9 December 2026"
     url: "https://www.canada.ca/en/natural-resources-canada/news/2026/12/canada-secures-35-new-partnerships-to-unlock-157-billion-in-critical-minerals-projects-surpassing-more-than-100-deals-under-the-critical-minerals-r.html"

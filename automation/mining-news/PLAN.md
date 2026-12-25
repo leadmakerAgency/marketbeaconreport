@@ -55,7 +55,7 @@ Same publishing path as today's autoblog (GitHub node → commit → Vercel), so
 | D2 | Articles per day | **3** (max; fewer if the news is thin) | 1–10 |
 | D3 | Run time | **Once daily, 19:00 UTC** (after the North American session, 06:00 in Sydney, so ASX readers see it in the morning) | Twice daily (11:00 + 19:00 UTC) |
 | D4 | Review mode | **Drafts for the first 2 weeks**, then auto-publish | Always drafts / auto-publish from day 1 |
-| D5 | Images | **gpt-image-2**, same as today ("AI-generated illustration.") | No image / Wikimedia (manual) |
+| D5 | Images | **gpt-image-2**, same as today ("Illustration.") | No image / Wikimedia (manual) |
 | D6 | Run summary | **Email** after each run | Nothing / Slack |
 | D7 | Log and memory | **New tab "Mining news log"** in the existing Market Beacon Google Sheet | n8n Data Table |
 | D8 | Old keyword autoblog | Keep it separate. Fix it later (see §12) | Retire it |
@@ -101,7 +101,7 @@ kind: news                  # news | explainer (default explainer). Shows a "New
 via:                        # who first reported it, credited and linked
   label: MINING.COM
   url: https://www.mining.com/...
-ai_assisted: true           # shows the transparency note (5.2)
+ai_assisted: true           # internal record, not shown (5.2)
 tickers: ["ASX:EVN", "TSX:IVN"]   # optional, also added to keywords/JSON-LD
 ```
 Parse them like `keywords` (lists or comma strings), and type them on `Post`.
@@ -109,7 +109,7 @@ Parse them like `keywords` (lists or comma strings), and type them on `Post`.
 ### 5.2 Article page — `src/components/Article.tsx` and `briefings/[slug]/page.tsx`
 - A small **"News"** label next to the desk name when `kind: news`.
 - A credit line under the sources: *"First reported by [MINING.COM](url). Market Beacon checked the details against the sources below."*
-- A transparency note when `ai_assisted: true`: *"This briefing was researched and drafted with AI assistance, checked against the listed sources and reviewed under our editorial policy."* (Honest, it builds reader trust, and it is in line with Google's guidance on AI content.)
+- `ai_assisted: true` is an internal record only. The note it used to show on the article was removed on 25 Dec 2026 at the owner's request.
 - JSON-LD: add `isBasedOn` (the MINING.COM URL) and `about` entries for tickers. The `citation` from sources already exists.
 
 ### 5.3 Recent-posts feed for the robot — new `src/app/api/posts/recent/route.ts`
@@ -269,7 +269,7 @@ via:
 photo:
   image: /images/posts/bhp-spence-labour-deal-copper-12345.jpg
   alt: "..."
-  caption: "AI-generated illustration."
+  caption: "Illustration."
 sources:
   - label: "BHP media release, 10 Dec 2026"
     url: https://www.bhp.com/...

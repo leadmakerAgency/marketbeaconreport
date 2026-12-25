@@ -15,7 +15,7 @@ via:
 photo:
   image: /images/posts/anglo-american-ceo-heads-to-chile-as-prosecutors-charge-two-executives-225938.jpg
   alt: "a copper open-pit mine at dusk with haul trucks on terraced benches and snow-capped Andes mountains in the distance"
-  caption: "AI-generated illustration."
+  caption: "Illustration."
 sources:
   - label: "Northern Miner, 22 Dec 2026"
     url: "https://www.northernminer.com/news/anglo-american-ceo-apologizes-for-chile-spill-crisis/1003903816/"

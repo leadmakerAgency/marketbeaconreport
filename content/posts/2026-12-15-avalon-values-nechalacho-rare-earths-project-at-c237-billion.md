@@ -15,7 +15,7 @@ via:
 photo:
   image: /images/posts/avalon-values-nechalacho-rare-earths-project-at-c237-billion-225431.jpg
   alt: "a rare earth processing plant beside a lake in northern Canada at dusk, with a gravel access road and a stockpile of crushed ore"
-  caption: "AI-generated illustration."
+  caption: "Illustration."
 sources:
   - label: "Yahoo Finance, Avalon PEA press release, 10 Dec 2026"
     url: "https://finance.yahoo.com/markets/commodities/articles/avalon-announces-nechalacho-pea-results-153000395.html"

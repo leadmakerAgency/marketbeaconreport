@@ -15,7 +15,7 @@ via:
 photo:
   image: /images/posts/brightstar-resources-fires-first-blast-at-lord-byron-gold-mine-226002.jpg
   alt: "An open-pit gold mine in the Western Australian goldfields at dawn, with haul trucks on terraced benches above a freshly blasted rock face."
-  caption: "AI-generated illustration."
+  caption: "Illustration."
 sources:
   - label: "The Northern Miner"
     url: "https://www.northernminer.com/news/brightstar-clears-way-for-january-gold-mining-start/1003903852/"

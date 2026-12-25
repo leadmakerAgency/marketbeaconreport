@@ -14,7 +14,7 @@ via:
 photo:
   image: /images/posts/us-probe-into-battery-imports-could-reach-lithium-and-graphite-225431.jpg
   alt: "Rows of finished lithium-ion battery cells on a factory conveyor line under bright industrial lighting."
-  caption: "AI-generated illustration."
+  caption: "Illustration."
 sources:
   - label: "Northern Miner, 14 Dec 2026"
     url: "https://www.northernminer.com/news/us-battery-import-probe-could-extend-to-minerals/1003903419/"

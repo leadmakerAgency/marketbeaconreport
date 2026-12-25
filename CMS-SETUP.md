@@ -58,7 +58,7 @@ Every day at 10:00 (n8n's time zone) it:
 2. Writes a headline (gpt-5-mini) and saves it in the sheet's **Title** column.
 3. Writes the article (gpt-5-mini) in Market Beacon's house style: plain English, 700 to 1,100 words, `##` sections, one `> **The takeaway:**` box, and a closing "What we're watching" section. The prompt forbids invented figures, quotes and events, and buy or sell advice.
 4. Writes an image prompt and generates a 1536 x 1024 JPEG photo (gpt-image-2) with no text or logos.
-5. Commits the photo to `public/images/posts/` and the post to `content/posts/YYYY-MM-DD-<slug>.md` on `main`. Vercel puts it live a minute or two later. The photo caption says "AI-generated illustration."
+5. Commits the photo to `public/images/posts/` and the post to `content/posts/YYYY-MM-DD-<slug>.md` on `main`. Vercel puts it live a minute or two later. The photo caption says "Illustration."
 
 ### Setting it up
 

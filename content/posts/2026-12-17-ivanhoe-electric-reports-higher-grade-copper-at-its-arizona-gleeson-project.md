@@ -15,7 +15,7 @@ via:
 photo:
   image: /images/posts/ivanhoe-electric-reports-higher-grade-copper-at-its-arizona-gleeson-project-225607.jpg
   alt: "a drill rig working on a dry, scrubby hillside in southeastern Arizona at dusk, with stacked core trays on wooden pallets in the foreground"
-  caption: "AI-generated illustration."
+  caption: "Illustration."
 sources:
   - label: "Ivanhoe Electric press release (SEC EX-99.1), 15 Dec 2026"
     url: "https://www.sec.gov/Archives/edgar/data/1879016/000110465926137157/tm2631929d1_ex99-1.htm"

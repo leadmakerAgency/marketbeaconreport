@@ -15,7 +15,7 @@ via:
 photo:
   image: /images/posts/chinakuri-coal-mine-recovery-stalls-as-flooded-tunnels-halt-divers-226002.jpg
   alt: "a dark flooded mine tunnel with murky water reaching the roof and a single diver's torch beam cutting through the haze."
-  caption: "AI-generated illustration."
+  caption: "Illustration."
 sources:
   - label: "Reuters via Kathmandu Post, 23 Dec 2026"
     url: "https://www.kathmandupost.com/world/2026/12/23/india-coal-mine-recovery-stalls-as-flooded-tunnels-pose-fresh-challenge"

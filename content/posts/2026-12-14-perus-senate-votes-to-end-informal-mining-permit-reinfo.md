@@ -14,7 +14,7 @@ via:
 photo:
   image: /images/posts/perus-senate-votes-to-end-informal-mining-permit-reinfo-225361.jpg
   alt: "a small informal gold mining site beside a muddy river in the Peruvian Andes foothills, with rough sluice channels, wooden pumps and a grey sky, and no people in close view"
-  caption: "AI-generated illustration."
+  caption: "Illustration."
 sources:
   - label: "Bloomberg, 12 Dec 2026"
     url: "https://www.bloomberg.com/news/articles/2026-12-12/peru-ends-informal-miners-permit-with-one-year-grace-period"

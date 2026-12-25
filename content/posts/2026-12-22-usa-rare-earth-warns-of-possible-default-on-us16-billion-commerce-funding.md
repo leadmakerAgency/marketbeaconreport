@@ -14,7 +14,7 @@ via:
 photo:
   image: /images/posts/usa-rare-earth-warns-of-possible-default-on-us16-billion-commerce-funding-225864.jpg
   alt: "a rare earth processing plant at dusk with stacked steel drums and empty conveyor belts under floodlights, with no people or signage visible"
-  caption: "AI-generated illustration."
+  caption: "Illustration."
 sources:
   - label: "NewsAgent Data (Bloomberg reprint)"
     url: "https://newsagentdata.com/news/a/1453764798-lutnick-backed-rare-earth-firm-warns-of-default-risk-on-us"

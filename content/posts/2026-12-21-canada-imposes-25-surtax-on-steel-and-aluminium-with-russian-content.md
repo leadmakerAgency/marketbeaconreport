@@ -14,7 +14,7 @@ via:
 photo:
   image: /images/posts/canada-imposes-25-surtax-on-steel-and-aluminium-with-russian-content-225794.jpg
   alt: "a stacked pile of steel coils and aluminium extrusions on a port quay beside shipping containers under grey winter skies, with no people or signage visible"
-  caption: "AI-generated illustration."
+  caption: "Illustration."
 sources:
   - label: "Government of Canada (Department of Finance) news release, 18 Dec 2026"
     url: "https://www.canada.ca/en/department-finance/news/2026/12/government-of-canada-announces-surtax-expansion-to-protect-canadas-steel-and-aluminum-industries.html"

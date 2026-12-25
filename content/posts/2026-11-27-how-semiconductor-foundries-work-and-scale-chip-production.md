@@ -8,7 +8,7 @@ preview: "Semiconductor foundries make the actual chips that power phones, serve
 photo:
   image: /images/posts/how-semiconductor-foundries-work-and-scale-chip-production-224066.jpg
   alt: "Illustration for the article: How semiconductor foundries work and scale chip production"
-  caption: "AI-generated illustration."
+  caption: "Illustration."
 ---
 
 Semiconductor foundries make the actual chips that power phones, servers and cars for other companies. This piece explains how foundries turn designs into silicon at scale, the technical levers they use to increase output, and the economic constraints that shape investment decisions.

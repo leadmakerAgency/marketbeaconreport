@@ -13,7 +13,7 @@ keywords:
 photo:
   image: /images/posts/how-gold-royalty-companies-make-money-from-royalties-and-streams-224065.jpg
   alt: "A haul truck loaded with ore climbing a road out of a terraced open-pit mine under a blue sky"
-  caption: "AI-generated illustration."
+  caption: "Illustration."
 sources:
   - label: "JORC: The Australasian Code for Reporting of Exploration Results, Mineral Resources and Ore Reserves"
     url: https://www.jorc.org/

@@ -189,7 +189,7 @@ const markdown = [
   'photo:',
   '  image: /' + imagePath.replace(/^public\\//, ''),
   '  alt: ' + q('Illustration for the article: ' + title),
-  '  caption: ' + q('AI-generated illustration.'),
+  '  caption: ' + q('Illustration.'),
   '---',
   '',
   body,

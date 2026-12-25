@@ -14,7 +14,7 @@ via:
 photo:
   image: /images/posts/copper-rebounds-above-12000-a-tonne-as-short-sellers-cover-225664.jpg
   alt: "a stack of copper cathodes on a warehouse floor under soft morning light, with a container port crane in the background"
-  caption: "AI-generated illustration."
+  caption: "Illustration."
 sources:
   - label: "IndexBox, 17 December 2026"
     url: "https://www.indexbox.io/blog/copper-prices-rebound-above-12000-a-tonne/"

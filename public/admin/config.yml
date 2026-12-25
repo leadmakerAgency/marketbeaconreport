@@ -98,7 +98,7 @@ collections:
         widget: boolean
         default: false
         required: false
-        hint: "On when the post was researched or drafted with AI. Shows a short note at the end of the article."
+        hint: "Internal record: on when the post was researched or drafted with AI. Not shown on the article."
       - label: Tickers
         name: tickers
         widget: list

@@ -14,7 +14,7 @@ via:
 photo:
   image: /images/posts/us-links-saudi-civil-nuclear-deal-to-abraham-accords-recognition-225361.jpg
   alt: "A row of pale concrete cooling towers beside a flat desert plain at dusk, with a power line running across the empty ground."
-  caption: "AI-generated illustration."
+  caption: "Illustration."
 sources:
   - label: "Reuters via US News, 12 Dec 2026"
     url: "https://www.usnews.com/news/world/articles/2026-12-12/no-final-saudi-nuclear-power-deal-until-riyadh-recognizes-israel-us-says"

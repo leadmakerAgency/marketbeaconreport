@@ -9,6 +9,9 @@ import { imageSize } from "image-size";
 // Each becomes a page at /briefings/<slug> and appears in the archive, on desk pages and in the
 // homepage card alongside sent Brevo briefings.
 
+/** Posts from an automation that still writes the old caption show "Illustration." too. */
+const photoCaption = (caption: string) => (/^AI[- ]generated (illustration|image)\.?$/i.test(caption.trim()) ? "Illustration." : caption);
+
 export type PostImage = { src: string; width: number; height: number; alt: string; caption: string; credit: string; creditUrl: string; license: string; licenseUrl: string };
 
 export type Post = {
@@ -27,7 +30,7 @@ export type Post = {
   kind: "news" | "explainer";
   /** Who first reported the story, credited and linked on the page. */
   via?: { label: string; url: string };
-  /** Researched and drafted with AI tools; the page says so. */
+  /** Researched and drafted with AI tools (internal record, not shown on the article). */
   aiAssisted: boolean;
   /** Exchange tickers the post is about, e.g. ASX:BHP. Used in structured data. */
   tickers: string[];
@@ -78,7 +81,7 @@ function readImage(photo: Record<string, unknown> | undefined, file: string): Po
   try {
     const { width, height } = imageSize(fs.readFileSync(path.join(PUBLIC_DIR, decodeURI(src))));
     if (!width || !height) throw new Error("no size");
-    return { src, width, height, alt: str(photo?.alt), caption: str(photo?.caption), credit: str(photo?.credit), creditUrl: str(photo?.credit_url), license: str(photo?.license), licenseUrl: str(photo?.license_url) };
+    return { src, width, height, alt: str(photo?.alt), caption: photoCaption(str(photo?.caption)), credit: str(photo?.credit), creditUrl: str(photo?.credit_url), license: str(photo?.license), licenseUrl: str(photo?.license_url) };
   } catch {
     console.warn(`[posts] ${file}: photo ${src} not found in public/, showing the post without it`);
     return undefined;

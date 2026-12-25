@@ -61,7 +61,7 @@ export function PostPage({ post, preview = false }: { post: Post; preview?: bool
           <p className="post-note">First reported by <a href={post.via.url} rel="noopener" target="_blank">{post.via.label}</a>. Market Beacon checked the details against the sources above.</p>
         )}
         {post.aiAssisted && (
-          <p className="post-note">This briefing was researched and drafted with AI assistance and checked against the listed sources. <a href="/about#ai">How we use AI</a>. Spotted an error? <a href="/contact">Tell us</a>.</p>
+          <p className="post-note">Spotted an error? <a href="/contact">Tell us</a>.</p>
         )}
       </Article>
     </>

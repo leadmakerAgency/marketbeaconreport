@@ -14,7 +14,7 @@ via:
 photo:
   image: /images/posts/norinco-takes-control-of-zimbabwes-global-platinum-resources-project-225774.jpg
   alt: "an open-pit platinum mine in southern Africa at dusk, with haul trucks on terraced benches and a processing plant in the distance"
-  caption: "AI-generated illustration."
+  caption: "Illustration."
 sources:
   - label: "Reuters via NewsBreak, 18 Dec 2026"
     url: "https://newsbreak.com/news/5078554579053-china-s-norinco-takes-control-of-zimbabwe-platinum-project"

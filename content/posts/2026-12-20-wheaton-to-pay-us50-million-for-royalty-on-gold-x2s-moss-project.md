@@ -15,7 +15,7 @@ via:
 photo:
   image: /images/posts/wheaton-to-pay-us50-million-for-royalty-on-gold-x2s-moss-project-225774.jpg
   alt: "A tray of grey drill core on a wooden bench at a remote northern Ontario exploration camp, with spruce forest and a pickup truck blurred in the background."
-  caption: "AI-generated illustration."
+  caption: "Illustration."
 sources:
   - label: "Gold X2 Mining company announcement (SEC 6-K exhibit), 17 Dec 2026"
     url: "https://www.sec.gov/Archives/edgar/data/0001961592/000106299326006586/exhibit99-1.htm"

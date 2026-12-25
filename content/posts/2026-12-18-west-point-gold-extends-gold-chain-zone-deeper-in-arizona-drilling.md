@@ -15,7 +15,7 @@ via:
 photo:
   image: /images/posts/west-point-gold-extends-gold-chain-zone-deeper-in-arizona-drilling-225664.jpg
   alt: "a diamond drill rig on a dusty Arizona hillside at dawn, with stacked core boxes beside it and desert ranges in the distance"
-  caption: "AI-generated illustration."
+  caption: "Illustration."
 sources:
   - label: "Northern Miner, 17 Dec 2026"
     url: "https://www.northernminer.com/news/west-point-extends-arizona-gold-zone-at-depth/1003903642/"

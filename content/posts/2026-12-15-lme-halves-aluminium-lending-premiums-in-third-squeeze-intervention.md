@@ -14,7 +14,7 @@ via:
 photo:
   image: /images/posts/lme-halves-aluminium-lending-premiums-in-third-squeeze-intervention-225431.jpg
   alt: "Rows of aluminium ingots stacked in a metal warehouse with a forklift parked between the pallets and daylight coming through high windows."
-  caption: "AI-generated illustration."
+  caption: "Illustration."
 sources:
   - label: "The Private Banker, 14 Dec 2026"
     url: "https://leprivatebanker.com/2026/12/14/lme-halves-aluminum-lending-premiums-in-third-intervention-as-squeeze-persists"

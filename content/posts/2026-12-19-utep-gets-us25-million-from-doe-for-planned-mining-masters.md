@@ -14,7 +14,7 @@ via:
 photo:
   image: /images/posts/utep-gets-us25-million-from-doe-for-planned-mining-masters-225743.jpg
   alt: "A row of rock core samples in wooden trays on a university laboratory bench, with a blurred mine headframe visible through a window behind."
-  caption: "AI-generated illustration."
+  caption: "Illustration."
 sources:
   - label: "El Paso Matters, 18 December 2026"
     url: "https://elpasomatters.org/2026/12/18/el-paso-news-southwest-university-ballpark-upgrades-salvation-army-utep/"

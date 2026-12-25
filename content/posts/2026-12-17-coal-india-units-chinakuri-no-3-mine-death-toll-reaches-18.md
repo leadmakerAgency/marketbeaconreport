@@ -15,7 +15,7 @@ via:
 photo:
   image: /images/posts/coal-india-units-chinakuri-no-3-mine-death-toll-reaches-18-225607.jpg
   alt: "A coal mine headframe and ventilation shaft at dusk, with empty rescue vehicles parked on a dirt access road."
-  caption: "AI-generated illustration."
+  caption: "Illustration."
 sources:
   - label: "Reuters via Kathmandu Post, 16 Dec 2026"
     url: "https://kathmandupost.com/world/2026/12/16/india-coal-mine-blast-death-toll-rises-to-18-hopes-of-finding-survivors-fade"

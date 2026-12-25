@@ -14,7 +14,7 @@ via:
 photo:
   image: /images/posts/us-sets-100-tariff-on-anthracite-coal-imports-from-11-january-225864.jpg
   alt: "a dark pile of anthracite coal lumps beside an electric arc furnace inside a steel mill, lit by warm industrial light"
-  caption: "AI-generated illustration."
+  caption: "Illustration."
 sources:
   - label: "Reuters via US News, 21 Dec 2026"
     url: "https://www.usnews.com/news/top-news/articles/2026-12-21/trump-imposes-100-tariff-on-us-anthracite-coal-imports"

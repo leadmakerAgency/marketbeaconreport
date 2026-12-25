@@ -8,7 +8,7 @@ preview: "Data centres are one of the fastest-growing sources of electricity dem
 photo:
   image: /images/posts/data-centre-power-demand-pressures-utilities-across-markets-224126.jpg
   alt: "Illustration for the article: Data centre power demand pressures utilities across markets"
-  caption: "AI-generated illustration."
+  caption: "Illustration."
 ---
 
 Data centres are one of the fastest-growing sources of electricity demand, and that matters for investors because the strain shows up in utility capital spending, rate design and local politics. For communities and power companies, large, concentrated computing loads create different technical and commercial challenges than ordinary households or factories.

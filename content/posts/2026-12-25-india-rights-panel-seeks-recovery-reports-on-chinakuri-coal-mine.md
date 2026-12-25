@@ -15,7 +15,7 @@ via:
 photo:
   image: /images/posts/india-rights-panel-seeks-recovery-reports-on-chinakuri-coal-mine-226035.jpg
   alt: "a dark underground coal mine tunnel with water pumps and hoses on a wet floor, lit by a single helmet lamp."
-  caption: "AI-generated illustration."
+  caption: "Illustration."
 sources:
   - label: "Reuters via devdiscourse, 24 Dec 2026"
     url: "https://www.devdiscourse.com/article/international/4025416-india-rights-panel-calls-for-details-of-coal-mine-recovery-efforts"

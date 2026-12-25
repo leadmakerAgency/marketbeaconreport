@@ -14,7 +14,7 @@ via:
 photo:
   image: /images/posts/australian-government-cuts-2027-spodumene-price-outlook-by-almost-a-third-225938.jpg
   alt: "a lithium-bearing ore stockpile at an Australian mine site under a clear afternoon sky, with a haul truck far in the distance"
-  caption: "AI-generated illustration."
+  caption: "Illustration."
 sources:
   - label: "Australia News Beep (MINING.COM republication), 22 Dec 2026"
     url: "https://newsbeep.com/au/1007919/"

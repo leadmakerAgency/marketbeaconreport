@@ -14,7 +14,7 @@ via:
 photo:
   image: /images/posts/congo-cobalt-mine-radiation-far-above-public-limit-investigation-finds-225743.jpg
   alt: "a cobalt mining site in the Democratic Republic of Congo at dusk, with ore trucks on a dirt road beside a fenced processing plant"
-  caption: "AI-generated illustration."
+  caption: "Illustration."
 sources:
   - label: "Semafor, 17 Dec 2026: Lighthouse Reports investigation on DRC cobalt mine radiation"
     url: "https://semafor.com/article/12/17/2026/record-radiation-in-drc-cobalt-mines-finds-investigation"

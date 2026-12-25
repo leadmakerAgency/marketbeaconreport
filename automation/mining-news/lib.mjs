@@ -444,7 +444,7 @@ export function buildPost({ article, story, slug, date, draft, imagePath, review
   if (article.tickers && article.tickers.length) lines.push(`tickers: ${JSON.stringify(article.tickers)}`);
   lines.push("ai_assisted: true", "via:", "  label: MINING.COM", `  url: ${q(story.url)}`);
   if (imagePath) {
-    lines.push("photo:", `  image: /${imagePath.replace(/^public\//, "")}`, `  alt: ${q(article.image_brief || "Illustration for the article: " + article.title)}`, `  caption: ${q("AI-generated illustration.")}`);
+    lines.push("photo:", `  image: /${imagePath.replace(/^public\//, "")}`, `  alt: ${q(article.image_brief || "Illustration for the article: " + article.title)}`, `  caption: ${q("Illustration.")}`);
   }
   if (article.sources && article.sources.length) {
     lines.push("sources:");

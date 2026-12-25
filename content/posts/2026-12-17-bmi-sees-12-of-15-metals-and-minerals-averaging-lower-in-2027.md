@@ -14,7 +14,7 @@ via:
 photo:
   image: /images/posts/bmi-sees-12-of-15-metals-and-minerals-averaging-lower-in-2027-225607.jpg
   alt: "a stockpile of iron ore beside a rail line at a quiet port, with a few stacked gold bars on a table in the foreground at dusk"
-  caption: "AI-generated illustration."
+  caption: "Illustration."
 sources:
   - label: "IndexBox write-up of the BMI metals forecast, 17 Dec 2026"
     url: "https://www.indexbox.io/blog/bmi-forecasts-lower-average-prices-for-most-metals-and-minerals-in-2027/"
