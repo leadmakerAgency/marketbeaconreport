@@ -1,0 +1,61 @@
+{
+  "name": "MBR desk news: error alert",
+  "nodes": [
+    {
+      "id": "3406a63c-e4b5-4431-82aa-3a0f997441d3",
+      "name": "When a news workflow fails",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "78bd712b-8336-4e06-873b-8961061a98cb",
+      "name": "Email the error",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        260,
+        0
+      ],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "",
+          "name": "Gmail account"
+        }
+      },
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "",
+        "subject": "={{ $json.workflow.name }} FAILED: {{ $json.execution.lastNodeExecuted }}",
+        "emailType": "html",
+        "message": "=<p>The workflow <b>{{ $json.workflow.name }}</b> stopped with an error.</p><p><b>Node:</b> {{ $json.execution.lastNodeExecuted }}<br><b>Error:</b> {{ $json.execution.error.message }}</p><p><a href=\"{{ $json.execution.url }}\">Open the failed run in n8n</a></p>",
+        "options": {
+          "appendAttribution": false
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When a news workflow fails": {
+      "main": [
+        [
+          {
+            "node": "Email the error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {}
+}

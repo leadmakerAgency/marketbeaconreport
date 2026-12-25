@@ -30,7 +30,7 @@ export function PostPage({ post, preview = false }: { post: Post; preview?: bool
         author: org,
         publisher: org,
         citation: post.sources.length ? post.sources.map((s) => ({ "@type": "CreativeWork", name: s.label, url: s.url })) : undefined,
-        isBasedOn: post.via ? { "@type": "NewsArticle", url: post.via.url, publisher: { "@type": "Organization", name: post.via.label } } : undefined,
+        isBasedOn: post.via ? { "@type": post.via.official ? "CreativeWork" : "NewsArticle", url: post.via.url, publisher: { "@type": "Organization", name: post.via.label } } : undefined,
         about: post.tickers.length ? post.tickers.map((t) => ({ "@type": "Corporation", tickerSymbol: t })) : undefined,
       },
       { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: siteUrl() }, { "@type": "ListItem", position: 2, name: POST_LABEL[post.tag], item: deskUrl }, { "@type": "ListItem", position: 3, name: post.title, item: url }] },
@@ -58,7 +58,9 @@ export function PostPage({ post, preview = false }: { post: Post; preview?: bool
           </div>
         )}
         {post.via && (
-          <p className="post-note">First reported by <a href={post.via.url} rel="noopener" target="_blank">{post.via.label}</a>. Market Beacon checked the details against the sources above.</p>
+          post.via.official
+            ? <p className="post-note">Based on an official announcement by <a href={post.via.url} rel="noopener" target="_blank">{post.via.label}</a>.</p>
+            : <p className="post-note">First reported by <a href={post.via.url} rel="noopener" target="_blank">{post.via.label}</a>. Market Beacon checked the details against the sources above.</p>
         )}
         {post.aiAssisted && (
           <p className="post-note">Spotted an error? <a href="/contact">Tell us</a>.</p>

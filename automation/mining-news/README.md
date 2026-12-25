@@ -109,7 +109,7 @@ Sheet's `cost_usd` column and in the daily email.
 - An originality check compares the article with every page Claude read: any 12-word identical run, or more than 3%
   shared 8-word phrases (quotes excluded), skips the story and the next one is used.
 - Sources listed in the post must be pages the research step actually opened or found; invented links are dropped.
-- Each post credits *First reported by MINING.COM* and carries the AI-assisted note.
+- Each post credits *First reported by MINING.COM*.
 
 ## Local tests
 

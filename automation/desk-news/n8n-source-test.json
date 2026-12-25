@@ -1,0 +1,121 @@
+{
+  "name": "MBR source test",
+  "nodes": [
+    {
+      "id": "f3dc69ad-78b2-43e5-87a6-2824fd2693ec",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "1b819fcd-18dd-4e89-8500-d0c86ff06147",
+      "name": "Sources",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const EMAIL = \"\"; // your email: the SEC wants to know who is reading. It is only sent to sec.gov.\nif (!/.+@.+/.test(EMAIL)) throw new Error(\"Please fill in EMAIL at the top of the Sources node.\");\nconst sources = [\n  {\n    \"source\": \"SEC company list\",\n    \"url\": \"https://www.sec.gov/files/company_tickers_exchange.json\",\n    \"expect\": \"\\\"fields\\\"\"\n  },\n  {\n    \"source\": \"SEC daily list\",\n    \"url\": \"https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/form.20261221.idx\",\n    \"expect\": \"8-K\"\n  },\n  {\n    \"source\": \"SEC filing page\",\n    \"url\": \"https://www.sec.gov/Archives/edgar/data/927628/0001193125-26-504393-index.htm\",\n    \"expect\": \"EX-99.1\"\n  },\n  {\n    \"source\": \"SEC press release\",\n    \"url\": \"https://www.sec.gov/Archives/edgar/data/927628/000119312526504393/d193636dex991.htm\",\n    \"expect\": \"Capital One\"\n  },\n  {\n    \"source\": \"Stocks: US Federal Reserve\",\n    \"url\": \"https://www.federalreserve.gov/feeds/press_monetary.xml\",\n    \"expect\": \"<item|<entry\"\n  },\n  {\n    \"source\": \"Stocks: US Bureau of Labor Statistics\",\n    \"url\": \"https://www.bls.gov/feed/cpi.rss\",\n    \"expect\": \"<item|<entry\"\n  },\n  {\n    \"source\": \"Stocks: US Bureau of Labor Statistics\",\n    \"url\": \"https://www.bls.gov/feed/empsit.rss\",\n    \"expect\": \"<item|<entry\"\n  },\n  {\n    \"source\": \"Stocks: US Bureau of Economic Analysis\",\n    \"url\": \"https://apps.bea.gov/rss/rss.xml\",\n    \"expect\": \"<item|<entry\"\n  },\n  {\n    \"source\": \"Stocks: Bank of Canada\",\n    \"url\": \"https://www.bankofcanada.ca/content_type/press-releases/feed/\",\n    \"expect\": \"<item|<entry\"\n  },\n  {\n    \"source\": \"Stocks: Statistics Canada\",\n    \"url\": \"https://www150.statcan.gc.ca/n1/rss/dai-quo/0-eng.atom\",\n    \"expect\": \"<item|<entry\"\n  },\n  {\n    \"source\": \"Stocks: European Central Bank\",\n    \"url\": \"https://www.ecb.europa.eu/rss/press.html\",\n    \"expect\": \"<item|<entry\"\n  },\n  {\n    \"source\": \"Stocks: Siemens\",\n    \"url\": \"https://press.siemens.com/global/en/rss.xml\",\n    \"expect\": \"<item|<entry\"\n  },\n  {\n    \"source\": \"Technology: Nvidia\",\n    \"url\": \"https://nvidianews.nvidia.com/releases.xml\",\n    \"expect\": \"<item|<entry\"\n  },\n  {\n    \"source\": \"Technology: AMD\",\n    \"url\": \"https://ir.amd.com/news-events/press-releases/rss\",\n    \"expect\": \"<item|<entry\"\n  },\n  {\n    \"source\": \"Technology: Intel\",\n    \"url\": \"https://www.intc.com/news-events/press-releases/rss\",\n    \"expect\": \"<item|<entry\"\n  },\n  {\n    \"source\": \"Technology: Broadcom\",\n    \"url\": \"https://investors.broadcom.com/rss/news-releases.xml\",\n    \"expect\": \"<item|<entry\"\n  },\n  {\n    \"source\": \"Technology: Microsoft\",\n    \"url\": \"https://news.microsoft.com/source/feed/\",\n    \"expect\": \"<item|<entry\"\n  },\n  {\n    \"source\": \"Technology: Apple\",\n    \"url\": \"https://www.apple.com/newsroom/rss-feed.rss\",\n    \"expect\": \"<item|<entry\"\n  },\n  {\n    \"source\": \"Technology: Google\",\n    \"url\": \"https://blog.google/rss/\",\n    \"expect\": \"<item|<entry\"\n  },\n  {\n    \"source\": \"Technology: Meta\",\n    \"url\": \"https://about.fb.com/news/feed/\",\n    \"expect\": \"<item|<entry\"\n  },\n  {\n    \"source\": \"Technology: Amazon\",\n    \"url\": \"https://www.aboutamazon.com/news/feed\",\n    \"expect\": \"<item|<entry\"\n  },\n  {\n    \"source\": \"Technology: IBM\",\n    \"url\": \"https://newsroom.ibm.com/announcements?pagetemplate=rss\",\n    \"expect\": \"<item|<entry\"\n  },\n  {\n    \"source\": \"Technology: Dell Technologies\",\n    \"url\": \"https://investors.delltechnologies.com/rss/news-releases.xml\",\n    \"expect\": \"<item|<entry\"\n  },\n  {\n    \"source\": \"Technology: SK hynix\",\n    \"url\": \"https://news.skhynix.com/feed/\",\n    \"expect\": \"<item|<entry\"\n  },\n  {\n    \"source\": \"Technology: SAP\",\n    \"url\": \"https://news.sap.com/feed/\",\n    \"expect\": \"<item|<entry\"\n  }\n];\nreturn sources.map((s) => ({ json: { ...s, agent: s.url.includes(\"sec.gov\") ? \"Market Beacon Report \" + EMAIL : \"MarketBeaconReport/1.0 (+https://www.marketbeaconreport.com)\" } }));"
+      }
+    },
+    {
+      "id": "fd407027-45f9-4e20-860f-52603d946da2",
+      "name": "Open each source",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "={{ $json.agent }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 60000,
+          "response": {
+            "response": {
+              "responseFormat": "text",
+              "outputPropertyName": "data"
+            }
+          },
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 500
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "ff92d439-5411-44d8-8e5c-8e70d6fb2194",
+      "name": "Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const answers = $input.all();\nreturn $('Sources').all().map((s, i) => {\n  const a = answers[i] ? answers[i].json : {};\n  const text = typeof a.data === 'string' ? a.data : '';\n  const works = !a.error && s.json.expect.split('|').some((e) => text.includes(e));\n  const detail = works ? text.length + ' characters' : a.error ? String(a.error.message || a.error.status || JSON.stringify(a.error)).slice(0, 160) : 'opened, but not the expected content: ' + text.slice(0, 80);\n  return { json: { source: s.json.source, result: works ? 'WORKS' : 'BLOCKED', detail } };\n}).sort((a, b) => (a.json.result < b.json.result ? -1 : 1));"
+      }
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Sources",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sources": {
+      "main": [
+        [
+          {
+            "node": "Open each source",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Open each source": {
+      "main": [
+        [
+          {
+            "node": "Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true
+  },
+  "meta": {}
+}

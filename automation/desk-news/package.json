@@ -1,0 +1,10 @@
+{
+  "name": "mbr-desk-news",
+  "private": true,
+  "type": "module",
+  "description": "Market Beacon Report news workflows for the Stocks and Technology desks",
+  "scripts": {
+    "build": "node build-workflow.mjs",
+    "test": "node test-logic.mjs && node test-workflow.mjs"
+  }
+}

@@ -83,16 +83,17 @@ collections:
         options:
           - { label: Explainer or analysis, value: explainer }
           - { label: News, value: news }
-        hint: "News posts show a News label. The mining news robot sets this."
-      - label: First reported by
+        hint: "News posts show a News label. The news robots set this."
+      - label: Story comes from
         name: via
         widget: object
         required: false
         collapsed: true
-        hint: "Optional. Credits the outlet that broke the story, with a link, under the sources."
+        hint: "Optional. Credits where the story comes from, with a link, under the sources."
         fields:
-          - { label: Outlet name, name: label, widget: string, required: false }
+          - { label: Name, name: label, widget: string, required: false }
           - { label: Link to their story, name: url, widget: string, required: false }
+          - { label: Official announcement, name: official, widget: boolean, required: false, default: false, hint: "On when this is the company or authority itself. Off when it is a news outlet (shown as First reported by)." }
       - label: AI-assisted
         name: ai_assisted
         widget: boolean

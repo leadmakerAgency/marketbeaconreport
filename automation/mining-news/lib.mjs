@@ -429,20 +429,22 @@ export function normalizeTickers(list) {
 // ---------- Post file ----------
 const q = (v) => JSON.stringify(cleanLine(v));
 
-export function buildPost({ article, story, slug, date, draft, imagePath, reviewNote }) {
+/** `desk` and `via` are set by the other desks (automation/desk-news); the defaults are the mining desk. */
+export function buildPost({ article, story, slug, date, draft, imagePath, reviewNote, desk = "mining", via = { label: "MINING.COM" } }) {
   const lines = [
     "---",
     `title: ${q(article.title)}`,
     `slug: ${slug}`,
     `date: ${date}`,
     `draft: ${draft ? "true" : "false"}`,
-    "desk: mining",
+    `desk: ${desk}`,
     "kind: news",
     `preview: ${q(article.preview)}`,
     `keywords: ${JSON.stringify((article.keywords || []).map(cleanLine).filter(Boolean).slice(0, 8))}`,
   ];
   if (article.tickers && article.tickers.length) lines.push(`tickers: ${JSON.stringify(article.tickers)}`);
-  lines.push("ai_assisted: true", "via:", "  label: MINING.COM", `  url: ${q(story.url)}`);
+  lines.push("ai_assisted: true", "via:", `  label: ${via.official ? q(via.label) : via.label}`, `  url: ${q(story.url)}`);
+  if (via.official) lines.push("  official: true");
   if (imagePath) {
     lines.push("photo:", `  image: /${imagePath.replace(/^public\//, "")}`, `  alt: ${q(article.image_brief || "Illustration for the article: " + article.title)}`, `  caption: ${q("Illustration.")}`);
   }
@@ -491,7 +493,7 @@ export function postLinks(cfg, slug, day) {
 
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
-export function summaryHtml(done, skipped, totalCost) {
+export function summaryHtml(done, skipped, totalCost, desk = "mining") {
   const row = (r) =>
     `<li><b>${esc(r.our_title || r.source_title)}</b> <i>(${esc(r.status)})</i>` +
     (r.reason ? `<br>${esc(r.reason)}` : "") +
@@ -500,9 +502,9 @@ export function summaryHtml(done, skipped, totalCost) {
     (r.status === "published" && r.link ? `<br><a href="${esc(r.link)}">Live page</a> (live about 2 minutes after the commit)` : "") +
     `<br><small>Tip: <a href="${esc(r.canonical_url)}">${esc(r.source_title)}</a> &middot; cost US$${Number(r.cost_usd || 0).toFixed(3)}</small></li>`;
   return (
-    `<p>Market Beacon mining news run finished.</p>` +
+    `<p>Market Beacon ${desk} news run finished.</p>` +
     `<h3>Written (${done.length})</h3><ul>${done.map(row).join("") || "<li>None</li>"}</ul>` +
     `<h3>Skipped after research (${skipped.length})</h3><ul>${skipped.map(row).join("") || "<li>None</li>"}</ul>` +
-    `<p>Claude cost for this run: about US$${totalCost.toFixed(3)}. Every story is also logged in the "Mining news log" sheet.</p>`
+    `<p>Claude cost for this run: about US$${totalCost.toFixed(3)}. Every story is also logged in the "${desk[0].toUpperCase() + desk.slice(1)} news log" sheet.</p>`
   );
 }

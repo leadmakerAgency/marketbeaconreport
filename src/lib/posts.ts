@@ -28,8 +28,8 @@ export type Post = {
   disclosure?: string;
   /** "news" for dated news briefings, "explainer" (default) for evergreen pieces. */
   kind: "news" | "explainer";
-  /** Who first reported the story, credited and linked on the page. */
-  via?: { label: string; url: string };
+  /** Who the story comes from, credited and linked on the page. `official` = the company or authority itself, not a news outlet. */
+  via?: { label: string; url: string; official: boolean };
   /** Researched and drafted with AI tools (internal record, not shown on the article). */
   aiAssisted: boolean;
   /** Exchange tickers the post is about, e.g. ASX:BHP. Used in structured data. */
@@ -109,7 +109,7 @@ function readPost(file: string): Post | null {
       keywords: toList(data.keywords),
       disclosure: str(data.disclosure) || undefined,
       kind: data.kind === "news" ? "news" : "explainer",
-      via: str(data.via?.url) ? { label: str(data.via?.label) || str(data.via?.url), url: str(data.via?.url) } : undefined,
+      via: str(data.via?.url) ? { label: str(data.via?.label) || str(data.via?.url), url: str(data.via?.url), official: data.via?.official === true } : undefined,
       aiAssisted: data.ai_assisted === true,
       tickers: toList(data.tickers).map((t) => t.toUpperCase()),
       image: readImage(data.photo, file),
