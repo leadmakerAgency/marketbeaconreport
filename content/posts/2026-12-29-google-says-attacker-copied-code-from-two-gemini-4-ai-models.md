@@ -2,7 +2,7 @@
 title: "Google says attacker copied code from two Gemini 4 AI models"
 slug: google-says-attacker-copied-code-from-two-gemini-4-ai-models
 date: 2026-12-29T19:07:45Z
-draft: true
+draft: false
 desk: tech
 kind: news
 preview: "Google says an attacker copied code from two Gemini models during a 24 and 25 December breach. It reports no access to customer, user or training data."

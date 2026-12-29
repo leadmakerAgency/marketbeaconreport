@@ -2,7 +2,7 @@
 title: "Dr. Reddy's CEO Erez Israeli to step down on 31 March 2027"
 slug: dr-reddys-ceo-erez-israeli-to-step-down-on-31-march-2027
 date: 2026-12-29T19:01:17Z
-draft: true
+draft: false
 desk: stocks
 kind: news
 preview: "Dr. Reddy's Laboratories says chief executive Erez Israeli will leave on 31 March 2027. G.V. Prasad will oversee leadership while the board searches for a successor."
@@ -10,7 +10,7 @@ keywords: ["dr reddy's ceo erez israeli resignation","dr reddy's laboratories ce
 tickers: ["NYSE:RDY","NSE:DRREDDY","BSE:500124"]
 ai_assisted: true
 via:
-  label: "Dr Reddys Laboratories"
+  label: "Dr. Reddy's Laboratories"
   url: "https://www.sec.gov/Archives/edgar/data/1135951/000157587226000856/rdy0976_ex99-1.htm"
   official: true
 photo:
