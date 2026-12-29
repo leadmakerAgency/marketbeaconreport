@@ -39,6 +39,8 @@ for (const [sic, sym, desk] of [[3674, "NVDA", "tech"], [7372, "MSFT", "tech"], 
 // ---- press release text ----
 const release = "<DOCUMENT>\n<TYPE>EX-99.1\n<SEQUENCE>2\n<FILENAME>dex991.htm\n<TEXT>\n<html><head><title>EX-99.1</title></head><body><p>Exhibit 99.1</p><p>FOR IMMEDIATE RELEASE</p><p>1680 Capital One Drive, McLean, VA 22102</p><p>Travis Bullard Pat Uotila</p><p>Sanofi and Cheplapharm announce the signing of</p><p>their partnership</p><p>December 21, 2026</p></body></html>";
 assert.equal(D.releaseTitle(D.releaseText(release)), "Sanofi and Cheplapharm announce the signing of their partnership");
+assert.equal(D.subjectLine("National Stock Exchange\nDear Sir/Madam,\nSub: Disclosure under Regulation 30 of the Listing Regulations \u2013 Resignation of Chief Executive Officer\nWe would like to inform"), "Resignation of Chief Executive Officer");
+assert.equal(D.subjectLine("Sanofi and Cheplapharm announce the signing\nResults: up 5%"), "");
 assert.ok(D.releaseText("<p>for &#128;3 billion, &euro;1 billion and &pound;2 million</p>").includes("\u20ac3 billion, \u20ac1 billion and \u00a32 million"), "currency signs kept");
 assert.equal(D.niceName("CAPITAL ONE FINANCIAL CORP"), "Capital One Financial");
 assert.equal(D.niceName("Dell Technologies Inc."), "Dell Technologies");
@@ -92,4 +94,5 @@ for (const desk of Object.values(DESKS)) for (const p of ["choose", "facts", "wr
   const deskPost = L.buildPost({ ...post, desk: "stocks", via: { label: "Capital One Financial", official: true } });
   assert.ok(/\ndesk: stocks\n/.test(deskPost) && deskPost.includes('via:\n  label: "Capital One Financial"\n  url: "https://www.mining.com/x/"\n  official: true\n'));
 }
+assert.deepEqual(D.parseFeed("<rss><item><title>News</title><link>https://x.com/a</link><pubDate>Mon, 21 Dec 2026 15:00:00 GMT</pubDate></item></rss>", { label: "Google", ticker: "NASDAQ:GOOGL" })[0].tickers, ["NASDAQ:GOOGL"]);
 console.log("all desk logic checks passed");

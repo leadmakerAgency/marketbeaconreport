@@ -7,6 +7,7 @@ desk: tech
 kind: news
 preview: "Google says an attacker copied code from two Gemini models during a 24 and 25 December breach. It reports no access to customer, user or training data."
 keywords: ["google gemini testing environment breach","gemini 4 hydrogen code copied","gemini 4 carbon security incident","google ai model code theft","google secure ai framework","ai model distillation attacks","google nasdaq googl security incident"]
+tickers: ["NASDAQ:GOOGL"]
 ai_assisted: true
 via:
   label: "Google"

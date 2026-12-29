@@ -96,6 +96,8 @@ for (const desk of ["stocks", "tech"]) {
   // SEC blocked: the feeds still work, and the email says what is wrong.
   const noSec = await runWorkflow(file, { now: NOW, config, http: web(desk, { secDown: true }), fake: (n, ...a) => (n === "Claude: choose" ? msg('{"picks":[]}') : services(n, ...a)) });
   assert.match(noSec.out["Build candidates"][0].json.problems[0], /no SEC daily list/);
+  // SEC blocked on a day without feed news: an error, not a silent stop.
+  await assert.rejects(runWorkflow(file, { now: NOW, config, memory: {}, http: web(desk, { secDown: true, quiet: true }), fake: services }), /SEC may be refusing/);
   // Everything blocked, or no contact address: a clear error (the error alert emails it).
   await assert.rejects(runWorkflow(file, { now: NOW, config, http: web(desk, { allDown: true }), fake: services }), /No news source could be opened/);
   await assert.rejects(runWorkflow(file, { now: NOW, config: {}, http: web(desk), fake: services }), /SEC_CONTACT/);

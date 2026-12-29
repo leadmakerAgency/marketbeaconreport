@@ -142,6 +142,16 @@ export function releaseText(html, maxChars = 20000) {
 }
 
 const NEWS_VERB = /\b(announc|report|complet|acqui|agree|launch|post|appoint|name[ds]?\b|declar|increas|rais|cut|lower|sell|sold|buy|merg|partner|sign|submit|clos|enter|expand|authoriz|authoris|updat|provid|reach|receiv|approv|invest|open|deliver|achiev|grow|record|guidance|results|transition|retire|hir)/i;
+/** Formal letters to a stock exchange have a subject line instead of a headline: "Sub: Disclosure under Regulation 30 - Resignation of CEO". */
+export function subjectLine(text) {
+  const lines = String(text || "").split("\n").slice(0, 45).map((l) => l.replace(/\s+/g, " ").trim()).filter(Boolean);
+  const i = lines.findIndex((l) => /^(sub|subject|re)\s*:/i.test(l));
+  if (i < 0) return "";
+  const t = lines[i].replace(/^\w+\s*:\s*/, "") || lines[i + 1] || "";
+  const last = t.split(/\s[\u2013\u2014-]\s/).pop();
+  return (last.split(" ").length >= 2 ? last : t).slice(0, 160);
+}
+
 /** The headline of a press release: the first line that reads like news, otherwise the first normal line. Wrapped headlines are joined. */
 export function releaseTitle(text) {
   const lines = String(text || "").split("\n").slice(0, 45).map((l) => l.replace(/\s+/g, " ").trim());
@@ -180,9 +190,9 @@ export function secStories(releases, bodies) {
     if (!bodies[i]) return;
     const text = releaseText(bodies[i]);
     if (words(text).length < 80) return;
-    const company = niceName(r.name);
+    const company = niceName(r.name), subject = subjectLine(text);
     out.push({
-      kind: "sec", title: releaseTitle(text) || `${company}: company announcement`, url: r.url, canonical: r.url, filingUrl: r.filingUrl,
+      kind: "sec", title: subject ? `${company}: ${subject}` : releaseTitle(text) || `${company}: company announcement`, url: r.url, canonical: r.url, filingUrl: r.filingUrl,
       published: r.accepted ? r.accepted + "Z" : `${r.day.slice(0, 4)}-${r.day.slice(4, 6)}-${r.day.slice(6)}T12:00:00Z`,
       label: company, company, tickers: r.ticker ? [r.ticker] : [], rank: r.rank, items: r.items, categories: [], text,
     });
@@ -202,7 +212,7 @@ export function parseFeed(xml, feed) {
     const url = link.replace(/[?&]utm_[^#]*/i, "").replace(/#.*$/, "").replace(/^http:\/\//i, "https://");
     return {
       kind: "feed", title: htmlToText(unwrap(inner(it, "title"))).replace(/\s+/g, " ").trim(), url, canonical: url, published: Number.isNaN(time) ? null : new Date(time).toISOString(),
-      label: feed.label, company: feed.label, tickers: [], categories: [],
+      label: feed.label, company: feed.label, tickers: feed.ticker ? [feed.ticker] : [], categories: [],
       text: htmlToText(unwrap(inner(it, "description") || inner(it, "summary"))).slice(0, 1200),
     };
   }).filter((s) => s.title && /^https:\/\//.test(s.url) && s.published && (!only || only.test(s.title)));

@@ -53,6 +53,7 @@ for up to 3 articles a day.
 
 ## Good to know
 
+- **After importing a workflow again**, check Settings → Error workflow: n8n does not take that setting from the file.
 - **Runs started by hand** can use the same day again. The log sheet and the website stop the same story from being used twice.
 - **"figures not found in the source"** in the log means the number check stopped an article. That is the check doing its job.
 - **"not enough facts"** means the announcement was too short for an article.

@@ -32,7 +32,10 @@ ${END}
 const settings = () => ({ ...$('Config').first().json, prompts: PROMPTS, schemas: SCHEMAS });
 `;
 const SAME = "const same = (n) => { try { return $(n).item.json; } catch (e) { return $(n).all()[$itemIndex].json; } };\n";
-const SEC_AGENT = "={{ 'Market Beacon Report ' + $('Config').first().json.SEC_CONTACT }}";
+// The SEC contact line must come ready-made with each item. Built here with $('Config'), n8n 1.123 does not
+// deliver it and the SEC answers 403 (tested in n8n on 29 December 2026).
+const SEC_AGENT = "={{ $json.agent }}";
+const WITH_AGENT = "const secItem = (json) => ({ json: { ...json, agent: 'Market Beacon Report ' + $('Config').first().json.SEC_CONTACT } });\n";
 const SITE_AGENT = "MarketBeaconReport/1.0 (+https://www.marketbeaconreport.com)";
 
 function builder(name) {
@@ -100,7 +103,7 @@ const settings = {
   SITE: "https://www.marketbeaconreport.com",
 };
 if (!/.+@.+/.test(settings.SEC_CONTACT)) throw new Error("Please fill in SEC_CONTACT (your email) in the Config node.");
-return [{ json: settings }];
+return [{ json: { ...settings, agent: 'Market Beacon Report ' + settings.SEC_CONTACT } }];
 `, { withLib: false });
   add({ ...httpText("SEC: company list", [X(2), 0], SEC_AGENT), retryOnFail: true, maxTries: 3, waitBetweenTries: 5000 });
   nodes.at(-1).parameters.url = "https://www.sec.gov/files/company_tickers_exchange.json";
@@ -110,29 +113,29 @@ return [{ json: settings }];
   // ---------------- B. Find ----------------
   code("Feed list", [X(5), 0], `return DESK.feeds.map((f) => ({ json: f }));`);
   add(httpText("Official feeds", [X(6), 0], SITE_AGENT));
-  code("SEC: days", [X(7), 0], `return secDays().map((d) => ({ json: d }));`);
+  code("SEC: days", [X(7), 0], WITH_AGENT + `return secDays().map(secItem);`);
   add(httpText("SEC: daily lists", [X(8), 0], SEC_AGENT));
-  code("Shortlist filings", [X(9), 0], `
+  code("Shortlist filings", [X(9), 0], WITH_AGENT + `
 // Only the newest list there is, and only once. Later nodes need at least one item, so an empty day passes a harmless link on.
 const memory = $getWorkflowStaticData('global');
 const days = $('SEC: days').all().map((d, i) => ({ ...d.json, text: bodyOf($('SEC: daily lists').all()[i]?.json) }));
 const newest = days.find((d) => parseSecIndex(d.text).length);
-const none = (why) => [{ json: { none: why, url: 'https://www.sec.gov/robots.txt' } }];
-if (!newest) return none('no SEC daily list could be read');
+const none = (why) => [secItem({ none: why, url: 'https://www.sec.gov/robots.txt' })];
+if (!newest) return none(days.some((d) => d.text) ? '' : 'no SEC daily list could be read');
 if (memory.secDay === newest.ymd) return none('');
 const companies = companyMap($('SEC: company list').first().json);
 if (!companies.size) return none('the SEC company list could not be read');
 const list = shortlistFilings(parseSecIndex(newest.text), companies, { ...DESK, companyRankMax: settings().COMPANY_RANK_MAX || DESK.companyRankMax });
-return list.length ? list.map((f) => ({ json: f })) : none('');
+return list.length ? list.map(secItem) : none('');
 `);
   add(httpText("SEC: filing pages", [X(10), 0], SEC_AGENT, { size: 5, interval: 1100 }));
-  code("Pick press releases", [X(11), 0], `
+  code("Pick press releases", [X(11), 0], WITH_AGENT + `
 const filings = $('Shortlist filings').all().map((i) => i.json);
 if (filings[0].none !== undefined) return [{ json: filings[0] }];
 const pages = $input.all().map((i) => bodyOf(i.json));
 const picked = pickReleases(filings, pages, DESK.desk);
 const problem = pages.every((p) => !p) ? 'SEC filing pages could not be opened' : '';
-return picked.length ? picked.map((p) => ({ json: p })) : [{ json: { none: problem, url: 'https://www.sec.gov/robots.txt' } }];
+return picked.length ? picked.map(secItem) : [secItem({ none: problem, url: 'https://www.sec.gov/robots.txt' })];
 `);
   add(httpText("SEC: press releases", [X(12), 0], SEC_AGENT, { size: 5, interval: 1100 }));
   code("Build candidates", [X(13), 0], `
@@ -157,7 +160,10 @@ const candidates = buildCandidates(stories, {
   seenUrls: [...logged, ...(recent.via_urls || []), ...(memory.seen || [])],
   recentTitles: (recent.posts || []).map((p) => p.title),
 });
-if (!candidates.length) return []; // a day without news: stop quietly
+if (!candidates.length) {
+  if (releases[0].none) throw new Error('No news found, because ' + releases[0].none + '. The SEC may be refusing this server.');
+  return []; // a day without news: stop quietly
+}
 return [{ json: { candidates, problems, request: chooseRequest(cfg, DESK, candidates, recent) } }];
 `);
   copy("Claude: research", [X(14), 0], { name: "Claude: choose", edit: (n) => { delete n.onError; return n; } });
