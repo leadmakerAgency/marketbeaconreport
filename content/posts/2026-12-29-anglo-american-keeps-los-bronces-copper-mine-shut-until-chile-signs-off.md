@@ -47,7 +47,7 @@ Los Bronces also holds about two percent of the world's copper reserves. Reserve
 
 Chile's government has filed a criminal complaint against Anglo American executives. It accuses the mine of causing serious environmental damage and of deliberately submitting incomplete information to authorities. The spills have also damaged crops, hampered drinking-water treatment and sparked street protests, which adds pressure on the company beyond the regulatory process.
 
-For the court timeline, read our earlier briefing on [the shutdown extension to 15 January](https://marketbeaconreport.com/briefings/chile-extends-anglo-american-los-bronces-copper-mine-shutdown-to-15-january).
+For the court timeline, read our earlier briefing on [the shutdown extension to 15 January](https://www.marketbeaconreport.com/briefings/chile-extends-anglo-american-los-bronces-copper-mine-shutdown-to-15-january).
 
 ## What we're watching
 

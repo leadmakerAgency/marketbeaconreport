@@ -24,7 +24,7 @@ Contact attributes: COUNTRY, EXPERIENCE, RISK_APPETITE (create these three as Te
 ## Brevo setup (you do once the site is live)
 
 1. **Webhook.** Brevo > Settings > Webhooks > Add a marketing webhook.
-   URL: `https://marketbeaconreport.com/api/brevo/webhook?key=<BREVO_WEBHOOK_SECRET>`
+   URL: `https://www.marketbeaconreport.com/api/brevo/webhook?key=<BREVO_WEBHOOK_SECRET>`
    Events: *Contact added to list* and *Unsubscribed*. This sends the welcome email the moment someone confirms. The daily cron is a backstop.
 2. **Sender domain.** Add the DKIM, Brevo code, SPF and DMARC records Brevo shows for marketbeaconreport.com, then click Authenticate.
 3. **Plan.** Standard (removes Brevo branding, unlocks send-time features).

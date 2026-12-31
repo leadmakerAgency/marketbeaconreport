@@ -47,7 +47,7 @@ Short-term supply concerns can lift prices even when the wider outlook remains u
 
 Copper is still lower for the year. According to IndexBox, it was down about 3% in 2026 and roughly 22% below its record on 9 September. The metal had also fallen nearly 15% in the month before the rebound, as bets built around AI demand were unwound, according to GazeWire.
 
-A Comex copper contract fell to $5.2455/lb on 15 December, its lowest level in a year, before recovering. Copper is a widely used industrial metal, so miners, manufacturers and investors all watch its price closely. For background on demand, read [Copper demand from electric vehicles reshapes supply forecasts](https://marketbeaconreport.com/briefings/copper-demand-from-electric-vehicles-reshapes-supply-forecasts). For the slide that came before this rebound, see [Copper slides 14% in three weeks as the AI and tariff bets unwind](https://marketbeaconreport.com/briefings/copper-price-slump-ai-tariff-trades-unwind).
+A Comex copper contract fell to $5.2455/lb on 15 December, its lowest level in a year, before recovering. Copper is a widely used industrial metal, so miners, manufacturers and investors all watch its price closely. For background on demand, read [Copper demand from electric vehicles reshapes supply forecasts](https://www.marketbeaconreport.com/briefings/copper-demand-from-electric-vehicles-reshapes-supply-forecasts). For the slide that came before this rebound, see [Copper slides 14% in three weeks as the AI and tariff bets unwind](https://www.marketbeaconreport.com/briefings/copper-price-slump-ai-tariff-trades-unwind).
 
 ## What we're watching
 

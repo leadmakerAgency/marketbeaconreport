@@ -40,7 +40,7 @@ The smelter has annual capacity of 1.5 million tonnes of aluminium and had 1,262
 
 The smelter relies on the Al Taweelah alumina refinery, which turns raw material into alumina, the powder the smelter converts into metal. That refinery returned to full production on 7 December 2026, after restarting in early July. Refinery output sets how fast the smelter can run, so the two restarts are linked.
 
-In late 2026, EGA's own guidance pointed to full smelter production in Q1 2027, meaning the first three months of that year. If the 30 December report holds, the smelter would be running ahead of that timetable. For a wider view of aluminium pricing, see our briefing on [Japan's aluminium premium for Q1 2027](https://marketbeaconreport.com/briefings/japan-aluminium-premium-drops-51-to-us125-a-tonne-for-q1-2027).
+In late 2026, EGA's own guidance pointed to full smelter production in Q1 2027, meaning the first three months of that year. If the 30 December report holds, the smelter would be running ahead of that timetable. For a wider view of aluminium pricing, see our briefing on [Japan's aluminium premium for Q1 2027](https://www.marketbeaconreport.com/briefings/japan-aluminium-premium-drops-51-to-us125-a-tonne-for-q1-2027).
 
 ## Where the figures disagree
 

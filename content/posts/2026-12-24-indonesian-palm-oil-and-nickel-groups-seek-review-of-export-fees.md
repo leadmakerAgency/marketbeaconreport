@@ -50,7 +50,7 @@ DSI has said the fees would fund its operations and improve the export system, a
 
 Because the verification fee is a share of declared value, the cost rises with the value of each shipment. The per-contract charge applies regardless of size, so smaller shipments carry a larger cost relative to their value. Investors who follow producers or exporters of palm oil, coal or ferroalloys may want to understand how much of their export value will run through the platform.
 
-The European Union is also weighing its own export limits on copper, aluminium and magnet scrap, which we covered in [a separate briefing](https://marketbeaconreport.com/briefings/eu-weighs-export-limits-on-copper-aluminium-and-magnet-scrap). Export controls of this kind can change how buyers and sellers plan their shipments, so the detail of each scheme matters.
+The European Union is also weighing its own export limits on copper, aluminium and magnet scrap, which we covered in [a separate briefing](https://www.marketbeaconreport.com/briefings/eu-weighs-export-limits-on-copper-aluminium-and-magnet-scrap). Export controls of this kind can change how buyers and sellers plan their shipments, so the detail of each scheme matters.
 
 ## What we're watching
 

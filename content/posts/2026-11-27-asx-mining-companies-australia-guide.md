@@ -20,9 +20,9 @@ sources:
   - label: "ASX: Australian Securities Exchange"
     url: https://www.asx.com.au/
   - label: "Market Beacon Report: Evolution Mining (ASX: EVN), what drives the share price"
-    url: https://marketbeaconreport.com/briefings/evolution-mining-share-price-asx-evn
+    url: https://www.marketbeaconreport.com/briefings/evolution-mining-share-price-asx-evn
   - label: "Market Beacon Report: JORC, NI 43-101 and the CIM standards explained"
-    url: https://marketbeaconreport.com/briefings/jorc-vs-ni-43-101-cim-definition-standards
+    url: https://www.marketbeaconreport.com/briefings/jorc-vs-ni-43-101-cim-definition-standards
 ---
 
 Australia is one of the world's biggest mining countries, and the Australian Securities Exchange (ASX) is home to hundreds of listed mining firms. They range from global giants to explorers with a single drill rig. For investors, the most useful first step is to sort them by what stage they are at, because each stage is moved by different things.

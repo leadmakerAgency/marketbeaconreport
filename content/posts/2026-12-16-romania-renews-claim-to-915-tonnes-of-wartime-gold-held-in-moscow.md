@@ -46,7 +46,7 @@ The dispute has also moved into European institutions. On 9 December 2026 the Co
 
 ## Why it matters for investors
 
-This is a government dispute rather than a company story. No listed company or ticker appears in the reporting, so there is no share price to follow directly. The link to markets runs through gold, because the value of the claim is set by the metal's price. Investors who follow gold producers usually watch the metal price first, and any dollar figure in a report is a snapshot, since gold futures can move quickly. For background on how gold miners are valued, our [Newmont briefing](https://marketbeaconreport.com/briefings/newmont-share-price-what-drives-nem) explains the main drivers.
+This is a government dispute rather than a company story. No listed company or ticker appears in the reporting, so there is no share price to follow directly. The link to markets runs through gold, because the value of the claim is set by the metal's price. Investors who follow gold producers usually watch the metal price first, and any dollar figure in a report is a snapshot, since gold futures can move quickly. For background on how gold miners are valued, our [Newmont briefing](https://www.marketbeaconreport.com/briefings/newmont-share-price-what-drives-nem) explains the main drivers.
 
 ## What we're watching
 

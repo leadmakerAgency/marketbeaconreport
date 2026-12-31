@@ -33,7 +33,7 @@ A cathode plant is the stage of copper production where the metal is refined int
 
 ## What happened at Los Bronces
 
-The first discharge was detected on 25 November 2026. Anglo American blames an exceptional Andean snow build-up, followed by a rapid thaw, for overwhelming its reservoirs. Chile's Second Environmental Court later authorised a 10-day suspension of operations after a new discharge into a Mapocho tributary. Reports dated 23 December 2026 say the regulator then ordered the mine closed until safety measures are in place. Market Beacon covered the earlier pause in [our briefing on the 10-day halt](https://marketbeaconreport.com/briefings/anglo-americans-los-bronces-copper-mine-halted-for-10-days-in-chile).
+The first discharge was detected on 25 November 2026. Anglo American blames an exceptional Andean snow build-up, followed by a rapid thaw, for overwhelming its reservoirs. Chile's Second Environmental Court later authorised a 10-day suspension of operations after a new discharge into a Mapocho tributary. Reports dated 23 December 2026 say the regulator then ordered the mine closed until safety measures are in place. Market Beacon covered the earlier pause in [our briefing on the 10-day halt](https://www.marketbeaconreport.com/briefings/anglo-americans-los-bronces-copper-mine-halted-for-10-days-in-chile).
 
 ## Legal and regulatory action
 
@@ -49,7 +49,7 @@ Investors usually watch how long a site stays idle, what the remedial works invo
 
 ## What we're watching
 
-Market Beacon will follow the next steps. Our earlier note on [the shutdown staying in place until Chile signs off](https://marketbeaconreport.com/briefings/anglo-american-keeps-los-bronces-copper-mine-shut-until-chile-signs-off) covers the regulatory position.
+Market Beacon will follow the next steps. Our earlier note on [the shutdown staying in place until Chile signs off](https://www.marketbeaconreport.com/briefings/anglo-american-keeps-los-bronces-copper-mine-shut-until-chile-signs-off) covers the regulatory position.
 
 - Whether Anglo American completes the remedial works on the cathode plant's water management system within the three-week period it has set.
 - Any decision from Chile's Second Environmental Court or the environmental regulator that changes the closure order, which applies until safety measures are in place.

@@ -46,7 +46,7 @@ The Canada Border Services Agency (CBSA) updated its Customs Notice 25-28 on 18 
 
 Tariffs and surtaxes change the cost of bringing metal into Canada. Importers, fabricators and manufacturers that buy steel and aluminium from affected sources may see their input costs rise. Investors usually look at how much of a company's supply comes from the affected origins, whether it can switch sourcing, and whether it can pass higher costs on to customers.
 
-The brief does not name any listed companies or price effects, so the direct impact on individual firms is not yet clear. Readers who follow metals trade policy may also want to compare this with the EU's own proposals in [EU weighs export limits on copper, aluminium and magnet scrap](https://marketbeaconreport.com/briefings/eu-weighs-export-limits-on-copper-aluminium-and-magnet-scrap).
+The brief does not name any listed companies or price effects, so the direct impact on individual firms is not yet clear. Readers who follow metals trade policy may also want to compare this with the EU's own proposals in [EU weighs export limits on copper, aluminium and magnet scrap](https://www.marketbeaconreport.com/briefings/eu-weighs-export-limits-on-copper-aluminium-and-magnet-scrap).
 
 ## What we're watching
 

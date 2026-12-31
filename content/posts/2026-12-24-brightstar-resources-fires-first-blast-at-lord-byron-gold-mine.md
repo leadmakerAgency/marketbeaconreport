@@ -52,7 +52,7 @@ Brightstar describes itself as an emerging gold producer and developer based in 
 
 Investors usually watch whether a project moves from construction to production on the dates it has set. On the company's targets, the gap between the first blast and first gold is about six months. Mine start dates can move, so the next few updates will show whether the schedule holds.
 
-The Laverton plant is the part with the most work still ahead. At about 60% complete in early December, it still has to be finished and commissioned before the company can produce gold from the new operation. Gold projects are also funded in different ways. For a recent example built around a royalty, a payment linked to a mine's output, see [Wheaton to pay US$50 million for royalty on Gold X2's Moss project](https://marketbeaconreport.com/briefings/wheaton-to-pay-us50-million-for-royalty-on-gold-x2s-moss-project).
+The Laverton plant is the part with the most work still ahead. At about 60% complete in early December, it still has to be finished and commissioned before the company can produce gold from the new operation. Gold projects are also funded in different ways. For a recent example built around a royalty, a payment linked to a mine's output, see [Wheaton to pay US$50 million for royalty on Gold X2's Moss project](https://www.marketbeaconreport.com/briefings/wheaton-to-pay-us50-million-for-royalty-on-gold-x2s-moss-project).
 
 ## What we're watching
 

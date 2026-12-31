@@ -36,7 +36,7 @@ The joint statement sets out plans, so the detail of how each area will work is 
 
 Critical minerals are raw materials that industry depends on, including those used in batteries and electronics. Governments treat a secure supply of them as a strategic concern. Critical minerals are described as a key area of cooperation in this agreement, and the move could challenge US efforts to expand its own output and to offset China's dominance of the sector.
 
-That makes the statement relevant to any investor tracking US supply plans, because government policy of this kind can shape where investment goes. The plans are not yet spelled out in detail in the sources available to us, so the practical effects will depend on follow-up action. For background, Market Beacon has covered Canada's own push in our briefing on [Canada adds 35 critical minerals partnerships across 16 projects](https://marketbeaconreport.com/briefings/canada-adds-35-critical-minerals-partnerships-across-16-projects). It shows how one of the three partners is building ties in the same field.
+That makes the statement relevant to any investor tracking US supply plans, because government policy of this kind can shape where investment goes. The plans are not yet spelled out in detail in the sources available to us, so the practical effects will depend on follow-up action. For background, Market Beacon has covered Canada's own push in our briefing on [Canada adds 35 critical minerals partnerships across 16 projects](https://www.marketbeaconreport.com/briefings/canada-adds-35-critical-minerals-partnerships-across-16-projects). It shows how one of the three partners is building ties in the same field.
 
 ## The trade backdrop
 

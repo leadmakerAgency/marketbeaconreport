@@ -31,7 +31,7 @@ The case now involves more than regulation. Chile's government has also filed a 
 
 ## How the shutdown unfolded
 
-According to Discovery Alert, the court first authorised a 10-day halt on 19 December 2026. The extension runs to 15 January 2027, well beyond that original period. Our earlier briefing covers the first order in more detail: [Anglo American's Los Bronces copper mine halted for 10 days in Chile](https://marketbeaconreport.com/briefings/anglo-americans-los-bronces-copper-mine-halted-for-10-days-in-chile).
+According to Discovery Alert, the court first authorised a 10-day halt on 19 December 2026. The extension runs to 15 January 2027, well beyond that original period. Our earlier briefing covers the first order in more detail: [Anglo American's Los Bronces copper mine halted for 10 days in Chile](https://www.marketbeaconreport.com/briefings/anglo-americans-los-bronces-copper-mine-halted-for-10-days-in-chile).
 
 > **The number:** roughly 24%, Discovery Alert's estimate of Los Bronces's share of Anglo American's 2025 group copper output, which shows how much weight a single site can carry.
 

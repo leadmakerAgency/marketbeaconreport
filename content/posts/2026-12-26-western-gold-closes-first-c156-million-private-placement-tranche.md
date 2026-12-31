@@ -45,7 +45,7 @@ The proceeds are earmarked for exploration drilling and related work on the comp
 
 The company describes its focus as gold, silver and critical minerals in Scotland. In November 2025 it formed the Glen Lyon Joint Venture with Acrux Gold Limited to explore the Caledonian Gold Project in central Scotland. A joint venture is an arrangement where two companies pool money and work toward a shared project. The joint venture has applied for two Crown Estate Scotland exploration licences across the Tyndrum Mineral District, covering the Glen Orchy and Lyon areas. An exploration licence is the permission needed to search for minerals in a defined area.
 
-Readers who follow drilling-led explorers may also find [West Point Gold extends Gold Chain zone deeper in Arizona drilling](https://marketbeaconreport.com/briefings/west-point-gold-extends-gold-chain-zone-deeper-in-arizona-drilling) useful as a comparison.
+Readers who follow drilling-led explorers may also find [West Point Gold extends Gold Chain zone deeper in Arizona drilling](https://www.marketbeaconreport.com/briefings/west-point-gold-extends-gold-chain-zone-deeper-in-arizona-drilling) useful as a comparison.
 
 ## Why it matters for investors
 

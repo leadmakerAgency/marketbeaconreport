@@ -19,7 +19,7 @@ sources:
   - label: "Krait Critical Minerals corporate presentation (Nov 2026)"
     url: https://kraitminerals.com/KRAIT-Presentation.pdf
   - label: "Market Beacon Report: United States Antimony Q3 2026, volumes up, prices down"
-    url: https://marketbeaconreport.com/briefings/united-states-antimony-q3-2026-volumes-up-prices-down
+    url: https://www.marketbeaconreport.com/briefings/united-states-antimony-q3-2026-volumes-up-prices-down
 ---
 
 When people ask what the antimony trade looks like when it works, United States Antimony is the usual answer. The Dallas Business Journal recently named it the second fastest-growing company in the Dallas-Fort Worth area, with revenue up 352% over three years, and the only critical minerals company on the list. Behind it, a handful of small explorers are trying to get started. One that has just set out is Krait Critical Minerals (CSE: KRIT, FSE: U0S).

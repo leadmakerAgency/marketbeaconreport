@@ -40,7 +40,7 @@ Commerce is seeking public comment on three questions. The first is whether dome
 
 Lithium and graphite feed into the battery supply chain, which is why BMO analysts see a strong chance that they will be considered, even though they are not named. The probe also follows an earlier step. In January 2026, a Presidential Proclamation under Section 232 covered processed critical minerals, including lithium and graphite. It directed negotiations with trading partners and did not itself impose tariffs.
 
-Other US policy tools sit alongside this. The 45X tax credit pays battery cell makers US$35 per kilowatt-hour of cell capacity for qualifying US-made cells. In February 2026, the US announced Project Vault, a strategic critical minerals reserve seeded with a direct loan of up to US$10 billion from the Export-Import Bank. A strategic reserve is a stockpile held for supply security. For background on how US minerals funding has held up, see [Why US critical minerals money should survive a change in Congress](https://marketbeaconreport.com/briefings/us-critical-minerals-funding-survives-congress-change).
+Other US policy tools sit alongside this. The 45X tax credit pays battery cell makers US$35 per kilowatt-hour of cell capacity for qualifying US-made cells. In February 2026, the US announced Project Vault, a strategic critical minerals reserve seeded with a direct loan of up to US$10 billion from the Export-Import Bank. A strategic reserve is a stockpile held for supply security. For background on how US minerals funding has held up, see [Why US critical minerals money should survive a change in Congress](https://www.marketbeaconreport.com/briefings/us-critical-minerals-funding-survives-congress-change).
 
 ## Why it matters for investors
 

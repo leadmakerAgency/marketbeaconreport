@@ -38,7 +38,7 @@ Cochilco, Chile's copper commission, said the Andina, El Teniente and Chuquicama
 
 Nationwide copper output in Chile fell 8% over the first 11 months of 2026. A surge at Los Pelambres only partly offset Codelco's decline. Cochilco also said Escondida, Spence and Codelco together accounted for 77% of Chile's net output decline in the first nine months of 2026, which shows how much of the national picture depends on a small number of operators.
 
-Market Beacon has also covered [a separate Chilean copper story about Anglo American's Los Bronces mine](https://marketbeaconreport.com/briefings/chile-extends-anglo-american-los-bronces-copper-mine-shutdown-to-15-january), which adds context on the country's wider supply picture.
+Market Beacon has also covered [a separate Chilean copper story about Anglo American's Los Bronces mine](https://www.marketbeaconreport.com/briefings/chile-extends-anglo-american-los-bronces-copper-mine-shutdown-to-15-january), which adds context on the country's wider supply picture.
 
 ## Why it matters for investors
 

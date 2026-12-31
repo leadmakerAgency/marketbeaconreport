@@ -42,7 +42,7 @@ The same reporting said gas control work was about 60 percent complete on 18 Dec
 
 Eastern Coalfields Ltd, a subsidiary of Coal India, operates the mine with a private partner, Innovative Mining Projects. The two companies work under a revenue-sharing arrangement, which means they divide the income the mine generates under an agreed split. The incident therefore sits within the operations of a larger listed group, although this briefing does not include any share price or financial data for the operators.
 
-For an earlier snapshot of the toll, see [Coal India unit's Chinakuri No. 3 mine death toll reaches 18](https://marketbeaconreport.com/briefings/coal-india-units-chinakuri-no-3-mine-death-toll-reaches-18).
+For an earlier snapshot of the toll, see [Coal India unit's Chinakuri No. 3 mine death toll reaches 18](https://www.marketbeaconreport.com/briefings/coal-india-units-chinakuri-no-3-mine-death-toll-reaches-18).
 
 ## Why it matters for investors
 

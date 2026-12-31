@@ -42,7 +42,7 @@ The USGS profile also lists other minerals produced in Cuba: bentonite, cement, 
 
 Cobalt is used in rechargeable batteries and high-performance alloys, which is why investors often track where it comes from. Cuba's 1.1% share is small on its own, but the Sherritt figures show that part of that output comes from one operation run with a 50/50 partner, and analysts usually check how concentrated a supply chain is.
 
-Rankings are estimates, and a country can move up or down from one year to the next as other producers change their output. Readers should treat these figures as a snapshot of 2024 production, not a forecast. Investors following cobalt supply may also want to read our briefing on [a separate investigation into radiation at a Congolese cobalt mine](https://marketbeaconreport.com/briefings/congo-cobalt-mine-radiation-far-above-public-limit-investigation-finds), which looks at cobalt supply from another country.
+Rankings are estimates, and a country can move up or down from one year to the next as other producers change their output. Readers should treat these figures as a snapshot of 2024 production, not a forecast. Investors following cobalt supply may also want to read our briefing on [a separate investigation into radiation at a Congolese cobalt mine](https://www.marketbeaconreport.com/briefings/congo-cobalt-mine-radiation-far-above-public-limit-investigation-finds), which looks at cobalt supply from another country.
 
 ## What we're watching
 

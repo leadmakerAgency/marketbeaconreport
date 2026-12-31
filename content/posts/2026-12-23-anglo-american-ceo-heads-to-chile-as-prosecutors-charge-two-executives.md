@@ -43,7 +43,7 @@ Authorities said the water reaching households was safe. Even so, Aguas Andinas 
 
 Prosecutors charged Felipe Rau and Kattherine Ferrada, two executives of Anglo American Sur, with each facing up to 13 years in prison if convicted. Charges are allegations that a court still has to test, so the case will take time to resolve.
 
-Prosecutors also asked Wanblad to testify on Wednesday 23 December as part of the investigation. Anglo's chief executive is therefore being drawn directly into the legal process, not only the public response. Our earlier briefing on the court-ordered halt covers the shutdown order in more detail: [Anglo American's Los Bronces copper mine halted for 10 days in Chile](https://marketbeaconreport.com/briefings/anglo-americans-los-bronces-copper-mine-halted-for-10-days-in-chile).
+Prosecutors also asked Wanblad to testify on Wednesday 23 December as part of the investigation. Anglo's chief executive is therefore being drawn directly into the legal process, not only the public response. Our earlier briefing on the court-ordered halt covers the shutdown order in more detail: [Anglo American's Los Bronces copper mine halted for 10 days in Chile](https://www.marketbeaconreport.com/briefings/anglo-americans-los-bronces-copper-mine-halted-for-10-days-in-chile).
 
 ## Why it matters for investors
 

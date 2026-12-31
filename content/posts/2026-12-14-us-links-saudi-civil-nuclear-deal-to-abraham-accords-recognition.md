@@ -44,7 +44,7 @@ Saudi Arabia has not joined the accords because it wants an irreversible path to
 
 The reactor build would benefit Westinghouse, which is jointly owned by Cameco and Brookfield Asset Management. Cameco is a uranium miner, so the project touches the nuclear fuel side of the minerals sector. Investors usually watch the timing of final sign-off and any contract awards that follow, since reactor projects of this kind tend to move slowly from agreement to construction.
 
-For background on how Congress oversight shapes US minerals deals, see our briefing on [US midterms leave mining policy intact, but put the deals under the microscope](https://marketbeaconreport.com/briefings/us-midterms-mining-policy-oversight).
+For background on how Congress oversight shapes US minerals deals, see our briefing on [US midterms leave mining policy intact, but put the deals under the microscope](https://www.marketbeaconreport.com/briefings/us-midterms-mining-policy-oversight).
 
 ## The risks
 

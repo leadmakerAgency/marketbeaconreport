@@ -6,8 +6,8 @@ backend:
   repo: leadmakerAgency/marketbeaconreport
   branch: main
 
-site_url: https://marketbeaconreport.com
-display_url: https://marketbeaconreport.com
+site_url: https://www.marketbeaconreport.com
+display_url: https://www.marketbeaconreport.com
 
 media_folder: public/images/posts
 public_folder: /images/posts

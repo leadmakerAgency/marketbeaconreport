@@ -47,9 +47,9 @@ West Point announced the start of the drilling on 17 November 2026, with three r
 
 West Point holds four projects along the Walker Lane trend in Nevada and Arizona, and Gold Chain is its near-term development priority. That makes this result relevant to the company's plans, because the project is where it is focusing its nearest-term work.
 
-A resource estimate is a formal calculation of how much metal a deposit may hold, prepared under recognised reporting codes. West Point expects its maiden, or first, resource estimate in Q1 2027. Deeper mineralisation that stays open could add to the volume of rock that goes into that calculation, which is why investors tend to compare drill results with that timetable. For background on how these reports are structured, see our guide to [JORC, NI 43-101 and the CIM standards](https://marketbeaconreport.com/briefings/jorc-vs-ni-43-101-cim-definition-standards).
+A resource estimate is a formal calculation of how much metal a deposit may hold, prepared under recognised reporting codes. West Point expects its maiden, or first, resource estimate in Q1 2027. Deeper mineralisation that stays open could add to the volume of rock that goes into that calculation, which is why investors tend to compare drill results with that timetable. For background on how these reports are structured, see our guide to [JORC, NI 43-101 and the CIM standards](https://www.marketbeaconreport.com/briefings/jorc-vs-ni-43-101-cim-definition-standards).
 
-Company shares rose after the results were released. A share move on the day does not show whether the zone will prove economic. For another recent Arizona drilling update, see [Ivanhoe Electric's higher-grade copper results at its Gleeson project](https://marketbeaconreport.com/briefings/ivanhoe-electric-reports-higher-grade-copper-at-its-arizona-gleeson-project).
+Company shares rose after the results were released. A share move on the day does not show whether the zone will prove economic. For another recent Arizona drilling update, see [Ivanhoe Electric's higher-grade copper results at its Gleeson project](https://www.marketbeaconreport.com/briefings/ivanhoe-electric-reports-higher-grade-copper-at-its-arizona-gleeson-project).
 
 ## The risks
 

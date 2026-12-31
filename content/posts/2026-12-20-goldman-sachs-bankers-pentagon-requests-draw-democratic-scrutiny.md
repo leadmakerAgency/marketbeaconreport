@@ -51,7 +51,7 @@ Mining has already drawn direct government stakes. In July 2025 the Pentagon agr
 
 The story also says Goldman advised Brazilian miner Serra Verde, a longtime client, on its sale to a company part-owned by the Commerce Department. Over the past 18 months, Goldman's Defense Department work has included missile makers, magnet makers and a uranium miner. At least five Senate Democrats and three House Democrats have raised transparency questions or asked for records to be preserved about deals involving Goldman and other banks.
 
-For a wider view of government support for minerals projects, see our briefing on [Canada adds 35 critical minerals partnerships across 16 projects](https://marketbeaconreport.com/briefings/canada-adds-35-critical-minerals-partnerships-across-16-projects).
+For a wider view of government support for minerals projects, see our briefing on [Canada adds 35 critical minerals partnerships across 16 projects](https://www.marketbeaconreport.com/briefings/canada-adds-35-critical-minerals-partnerships-across-16-projects).
 
 ## What we're watching
 

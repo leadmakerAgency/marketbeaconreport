@@ -43,7 +43,7 @@ Zhejiang Huayou Cobalt (SSE:603799) is the only firm currently processing concen
 
 State-owned Mutapa Energy Resources plans a concentrator, which turns raw ore into concentrate, and a sulphate plant at Sandawana. The two facilities are worth US$700 million combined and are due to be commissioned by December 2027.
 
-Output is forecast to rise. Lithium concentrate output is forecast at 2.3 million tons in 2027, up from 2.2 million tons in 2026. Zimbabwe is the world's fourth-largest lithium producer, with about 10% of global mined output according to the US Geological Survey. For another recent Zimbabwe mining story, see [Norinco takes control of Zimbabwe's Global Platinum Resources project](https://marketbeaconreport.com/briefings/norinco-takes-control-of-zimbabwes-global-platinum-resources-project).
+Output is forecast to rise. Lithium concentrate output is forecast at 2.3 million tons in 2027, up from 2.2 million tons in 2026. Zimbabwe is the world's fourth-largest lithium producer, with about 10% of global mined output according to the US Geological Survey. For another recent Zimbabwe mining story, see [Norinco takes control of Zimbabwe's Global Platinum Resources project](https://www.marketbeaconreport.com/briefings/norinco-takes-control-of-zimbabwes-global-platinum-resources-project).
 
 ## Why it matters for investors
 

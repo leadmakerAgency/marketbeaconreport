@@ -45,13 +45,13 @@ In its 2026 guidance, which is the company's public outlook for the year ahead, 
 
 > **The number:** US$450 million to US$500 million is the revised investment range for Reko Diq in Barrick's 2026 guidance, well below the initial estimate of up to US$700 million.
 
-For background on how electric vehicle demand is shaping copper supply forecasts, see [Copper demand from electric vehicles reshapes supply forecasts](https://marketbeaconreport.com/briefings/copper-demand-from-electric-vehicles-reshapes-supply-forecasts).
+For background on how electric vehicle demand is shaping copper supply forecasts, see [Copper demand from electric vehicles reshapes supply forecasts](https://www.marketbeaconreport.com/briefings/copper-demand-from-electric-vehicles-reshapes-supply-forecasts).
 
 ## Why it matters for investors
 
 The security risk was not hidden. Barrick's February 2025 technical report, the formal document that sets out a project's plans and risks, listed terrorism, violent attacks and kidnapping among the risks at the site. Investors who follow mining companies often read those sections first, because they show what the company itself expected could go wrong.
 
-Lenders are watching too. The US Export-Import Bank, a US government agency that provides export and project finance, says it is monitoring the situation and has not yet disbursed money for the project. For context on how US critical minerals funding fares when Congress changes hands, see [Why US critical minerals money should survive a change in Congress](https://marketbeaconreport.com/briefings/us-critical-minerals-funding-survives-congress-change).
+Lenders are watching too. The US Export-Import Bank, a US government agency that provides export and project finance, says it is monitoring the situation and has not yet disbursed money for the project. For context on how US critical minerals funding fares when Congress changes hands, see [Why US critical minerals money should survive a change in Congress](https://www.marketbeaconreport.com/briefings/us-critical-minerals-funding-survives-congress-change).
 
 ## The risks
 

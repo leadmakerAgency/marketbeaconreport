@@ -44,7 +44,7 @@ Model code is a company's core technical asset, so incidents like this tend to d
 
 Google also says it has seen a wider pattern of attempts to access, distill or exfiltrate AI model code, both at Google and at other AI companies. Distillation means training one model on another's outputs to copy its abilities, while exfiltration means copying data out of a system without permission.
 
-Under its Secure AI Framework (SAIF), Google lists automated detection, anti-distillation sampling and rapid account enforcement as its defences. It says countering these campaigns needs collective defence, and it plans to share threat intelligence, coordinate with partners, restrict misuse and strengthen its defences. For a wider view of how investors are reading the AI sector, see our briefing on [Nvidia's Jensen Huang steps down, and the AI trade asks what comes next](https://marketbeaconreport.com/briefings/nvidia-jensen-huang-steps-down-ai-trade).
+Under its Secure AI Framework (SAIF), Google lists automated detection, anti-distillation sampling and rapid account enforcement as its defences. It says countering these campaigns needs collective defence, and it plans to share threat intelligence, coordinate with partners, restrict misuse and strengthen its defences. For a wider view of how investors are reading the AI sector, see our briefing on [Nvidia's Jensen Huang steps down, and the AI trade asks what comes next](https://www.marketbeaconreport.com/briefings/nvidia-jensen-huang-steps-down-ai-trade).
 
 ## What we're watching
 

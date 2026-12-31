@@ -49,7 +49,7 @@ Twelve holes are now complete, totalling 15,399 metres, and two more are in prog
 
 According to Northern Miner, Gleeson could complement Ivanhoe Electric's more advanced Santa Cruz copper project near Casa Grande, as the US seeks more domestic metal output. For a self-directed investor, the key point is that Gleeson is still an exploration story rather than a producing mine. Exploration results show what the rock contains at specific points, but they are not yet a resource estimate, the formal calculation of how much metal a deposit holds.
 
-For background on how companies report these figures, our guide to [JORC, NI 43-101 and the CIM standards](https://marketbeaconreport.com/briefings/jorc-vs-ni-43-101-cim-definition-standards) explains the reporting rules. Demand for the metal itself is also part of the picture, as covered in our briefing on [copper demand from electric vehicles](https://marketbeaconreport.com/briefings/copper-demand-from-electric-vehicles-reshapes-supply-forecasts).
+For background on how companies report these figures, our guide to [JORC, NI 43-101 and the CIM standards](https://www.marketbeaconreport.com/briefings/jorc-vs-ni-43-101-cim-definition-standards) explains the reporting rules. Demand for the metal itself is also part of the picture, as covered in our briefing on [copper demand from electric vehicles](https://www.marketbeaconreport.com/briefings/copper-demand-from-electric-vehicles-reshapes-supply-forecasts).
 
 ## The risks
 

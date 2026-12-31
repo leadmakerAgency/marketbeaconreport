@@ -32,7 +32,7 @@ Non-evaporative means the lithium is removed without waiting for the brine, the 
 
 Lilac will pump water near Gunnison Bay, pull out the lithium and return the brine to the lake. Its process uses ion exchange, a method in which a special material captures the lithium from the brine. KVNU reports that the process returns an equal volume of lithium-depleted brine, which is why lake levels are meant to be preserved.
 
-Readers who want wider context can compare this approach with conventional mining in our [briefing on lithium brine and hard rock mining](https://marketbeaconreport.com/briefings/lithium-brine-vs-hard-rock-mining-costs-and-environmental-trade-offs), which covers costs and environmental trade-offs.
+Readers who want wider context can compare this approach with conventional mining in our [briefing on lithium brine and hard rock mining](https://www.marketbeaconreport.com/briefings/lithium-brine-vs-hard-rock-mining-costs-and-environmental-trade-offs), which covers costs and environmental trade-offs.
 
 ## The project in numbers
 

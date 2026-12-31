@@ -52,7 +52,7 @@ Japan's port inventories fell 9.2% month over month to 202,700 tons at the end o
 
 Marubeni has forecast Japanese aluminium premiums of US$100 to US$250 per tonne for 2027. The January to March deal at US$125 sits near the lower end of that range. Premiums add to the price producers earn on each tonne sold into Japan, so a lower figure can squeeze margins, although the effect depends on each company's costs and contracts.
 
-For a broader view of metals prices, read our briefing on [BMI's 2027 outlook for metals and minerals](https://marketbeaconreport.com/briefings/bmi-sees-12-of-15-metals-and-minerals-averaging-lower-in-2027).
+For a broader view of metals prices, read our briefing on [BMI's 2027 outlook for metals and minerals](https://www.marketbeaconreport.com/briefings/bmi-sees-12-of-15-metals-and-minerals-averaging-lower-in-2027).
 
 ## The risks
 

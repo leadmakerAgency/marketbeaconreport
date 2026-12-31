@@ -49,7 +49,7 @@ Sumitomo is also building a new nickel matte furnace at its Hyuga Smelting unit 
 
 ## The risks
 
-The purchase price was not disclosed, so the cost of the 25% stake cannot be judged from the announcement alone. Readers who want a primer on the figures to check in company results can read our guide to [how to read a company earnings report](https://marketbeaconreport.com/briefings/how-to-read-a-company-earnings-report-and-interpret-key-metrics).
+The purchase price was not disclosed, so the cost of the 25% stake cannot be judged from the announcement alone. Readers who want a primer on the figures to check in company results can read our guide to [how to read a company earnings report](https://www.marketbeaconreport.com/briefings/how-to-read-a-company-earnings-report-and-interpret-key-metrics).
 
 The furnace timetable also matters. It is due for completion by March 2028, so the supply plan depends on that date holding.
 

@@ -42,7 +42,7 @@ On 7 December 2026, President Emmerson Mnangagwa urged several platinum develope
 
 ## Why it matters for investors
 
-Zimbabwe is a major platinum source. The US Geological Survey (USGS) ranked it as the world's third-largest platinum producer in 2024, with 10.3% of global output. A single controlling owner may be able to make decisions faster than a group of shareholders that disagreed, but the reports do not say what Norinco plans to do with the project. Readers who want to know how companies classify feasibility work and resource estimates can read our guide to [JORC, NI 43-101 and the CIM standards](https://marketbeaconreport.com/briefings/jorc-vs-ni-43-101-cim-definition-standards).
+Zimbabwe is a major platinum source. The US Geological Survey (USGS) ranked it as the world's third-largest platinum producer in 2024, with 10.3% of global output. A single controlling owner may be able to make decisions faster than a group of shareholders that disagreed, but the reports do not say what Norinco plans to do with the project. Readers who want to know how companies classify feasibility work and resource estimates can read our guide to [JORC, NI 43-101 and the CIM standards](https://www.marketbeaconreport.com/briefings/jorc-vs-ni-43-101-cim-definition-standards).
 
 ## What the notice leaves out
 

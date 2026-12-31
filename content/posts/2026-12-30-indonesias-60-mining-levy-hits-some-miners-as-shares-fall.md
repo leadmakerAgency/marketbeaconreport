@@ -46,7 +46,7 @@ Samuel Sekuritas said in a client note on 29 December 2026 that the regulation c
 
 The Indonesian Coal Miners Association said it was surprised, because no public briefing was held before the decree. It is now consulting its members. The association has said it is unclear when the levy starts and which firms it covers.
 
-Coal and nickel miners were already facing additional fees from 1 January 2027, when Jakarta launches its commodity export monitoring platform. Whether the new levy and those fees would stack is not yet clear from the reporting. For background on the export fee debate, see our briefing on [Indonesian palm oil and nickel groups seek review of export fees](https://marketbeaconreport.com/briefings/indonesian-palm-oil-and-nickel-groups-seek-review-of-export-fees).
+Coal and nickel miners were already facing additional fees from 1 January 2027, when Jakarta launches its commodity export monitoring platform. Whether the new levy and those fees would stack is not yet clear from the reporting. For background on the export fee debate, see our briefing on [Indonesian palm oil and nickel groups seek review of export fees](https://www.marketbeaconreport.com/briefings/indonesian-palm-oil-and-nickel-groups-seek-review-of-export-fees).
 
 ## What we're watching
 

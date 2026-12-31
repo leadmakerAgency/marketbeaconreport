@@ -48,7 +48,7 @@ Demand is forecast to grow 20% to 2.36 million tonnes in 2027, which is 220,000 
 
 China took 92% of Australia's concentrate exports last year. Concentrate is a partly processed mineral product, so a large share of Australian sales depends on one buyer market. Investors often watch how that share changes over time.
 
-Citi also cut its spodumene forecast to US$1,200 a tonne from US$2,000 in November 2026. The department's September 2026 Resources and Energy Quarterly had already said spodumene and lithium hydroxide prices would moderate from 2027, so the December cut follows a warning that was already on record. For a wider view of how forecasters see metal prices next year, read our briefing on [BMI sees 12 of 15 metals and minerals averaging lower in 2027](https://marketbeaconreport.com/briefings/bmi-sees-12-of-15-metals-and-minerals-averaging-lower-in-2027).
+Citi also cut its spodumene forecast to US$1,200 a tonne from US$2,000 in November 2026. The department's September 2026 Resources and Energy Quarterly had already said spodumene and lithium hydroxide prices would moderate from 2027, so the December cut follows a warning that was already on record. For a wider view of how forecasters see metal prices next year, read our briefing on [BMI sees 12 of 15 metals and minerals averaging lower in 2027](https://www.marketbeaconreport.com/briefings/bmi-sees-12-of-15-metals-and-minerals-averaging-lower-in-2027).
 
 ## The risks
 

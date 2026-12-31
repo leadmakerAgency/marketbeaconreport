@@ -4,11 +4,12 @@ export const SITE = {
     "Independent market briefings on stocks, mining and minerals, and technology for self-directed investors. Free. Pick the briefings you want.",
 };
 
+/** The public address. Always www: marketbeaconreport.com redirects there, so sitemap, canonical and email links must use it too. */
 export function siteUrl() {
   const raw =
     process.env.NEXT_PUBLIC_SITE_URL ||
     (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
-  return raw.replace(/\/$/, "");
+  return raw.replace(/\/$/, "").replace(/^https?:\/\/marketbeaconreport\.com$/, "https://www.marketbeaconreport.com");
 }
 
 export function contactEmail() {

@@ -38,7 +38,7 @@ Magnesium is a light metal used in alloys and a range of industrial products. Mo
 
 > **The number:** about 95%, China's share of the world's primary magnesium, which is the backdrop for projects that aim to produce the metal elsewhere.
 
-The Utah site has its own history. The former US magnesium producer, USM, stopped production in 2021 and entered bankruptcy in 2025. The state acquired the plant site in February 2026 to protect the Great Salt Lake. Readers following state involvement around the lake may also want our briefing on [Utah's lithium royalty deal for part of Great Salt Lake](https://marketbeaconreport.com/briefings/utah-signs-lithium-royalty-deal-for-part-of-great-salt-lake).
+The Utah site has its own history. The former US magnesium producer, USM, stopped production in 2021 and entered bankruptcy in 2025. The state acquired the plant site in February 2026 to protect the Great Salt Lake. Readers following state involvement around the lake may also want our briefing on [Utah's lithium royalty deal for part of Great Salt Lake](https://www.marketbeaconreport.com/briefings/utah-signs-lithium-royalty-deal-for-part-of-great-salt-lake).
 
 ## What it means for investors
 

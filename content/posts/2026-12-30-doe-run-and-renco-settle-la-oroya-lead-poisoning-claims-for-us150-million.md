@@ -46,7 +46,7 @@ The main open question is whether the court approves the deal. Until Judge Perry
 
 There is also a gap in the record. A MINING.COM headline dated 29 December 2026 describes a court-approved payout. We could not open that page, and the reports we could read cover only the June settlement. We have not confirmed any December court approval, so this briefing does not treat it as fact.
 
-Health questions linked to mining sites are not unique to Peru. For a different case, see our briefing on [radiation found far above the public limit at a Congo cobalt mine](https://marketbeaconreport.com/briefings/congo-cobalt-mine-radiation-far-above-public-limit-investigation-finds).
+Health questions linked to mining sites are not unique to Peru. For a different case, see our briefing on [radiation found far above the public limit at a Congo cobalt mine](https://www.marketbeaconreport.com/briefings/congo-cobalt-mine-radiation-far-above-public-limit-investigation-finds).
 
 ## What we're watching
 

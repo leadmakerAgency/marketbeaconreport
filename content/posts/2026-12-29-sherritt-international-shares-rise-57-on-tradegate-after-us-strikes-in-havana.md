@@ -38,7 +38,7 @@ Sherritt International, a Canada-based company with a stake in a nickel and coba
 
 The Moa venture is a joint venture, meaning a business arrangement in which two or more parties share ownership and running of a project. Earlier this year, Sherritt suspended its direct role in the venture because of US sanctions, which are government restrictions on trade and dealings with a country or its entities.
 
-Moa's 2025 output was 25,240 metric tons of nickel and 2,728 tons of cobalt. Cobalt is a metal used in batteries and alloys. Cuba was the world's fifth-largest cobalt producer in 2024, according to USGS (US Geological Survey) data, though its output fell the following year. For more on cobalt supply pressures, see [Congo cobalt mine radiation far above public limit, investigation finds](https://marketbeaconreport.com/briefings/congo-cobalt-mine-radiation-far-above-public-limit-investigation-finds).
+Moa's 2025 output was 25,240 metric tons of nickel and 2,728 tons of cobalt. Cobalt is a metal used in batteries and alloys. Cuba was the world's fifth-largest cobalt producer in 2024, according to USGS (US Geological Survey) data, though its output fell the following year. For more on cobalt supply pressures, see [Congo cobalt mine radiation far above public limit, investigation finds](https://www.marketbeaconreport.com/briefings/congo-cobalt-mine-radiation-far-above-public-limit-investigation-finds).
 
 ## Mining has been on hold since June
 

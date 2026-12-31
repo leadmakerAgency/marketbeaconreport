@@ -32,7 +32,7 @@ Industrial metals, the base metals used mainly in factories, construction and po
 
 ## Gold and iron ore
 
-Gold is forecast to average $4,200 an ounce in 2027, down 4.5%, and $4,000 in 2028. That sits well below the record of $5,595 an ounce hit in January 2026. Gold fell to $3,426 in late November and traded near $3,670 on the Monday before the report, so the forecast is above those recent levels but below the peak. Investors who follow gold producers may find our guide to [what drives Newmont's share price](https://marketbeaconreport.com/briefings/newmont-share-price-what-drives-nem) useful background.
+Gold is forecast to average $4,200 an ounce in 2027, down 4.5%, and $4,000 in 2028. That sits well below the record of $5,595 an ounce hit in January 2026. Gold fell to $3,426 in late November and traded near $3,670 on the Monday before the report, so the forecast is above those recent levels but below the peak. Investors who follow gold producers may find our guide to [what drives Newmont's share price](https://www.marketbeaconreport.com/briefings/newmont-share-price-what-drives-nem) useful background.
 
 Iron ore is expected to average $90 a tonne in 2027, down 5.3%, and $88 in 2028. BMI links the weaker view to China's property downturn, which is expected to constrain steel demand. Iron ore is the main raw material for steel, so a slowdown in Chinese construction tends to weigh on its price.
 
@@ -40,7 +40,7 @@ Iron ore is expected to average $90 a tonne in 2027, down 5.3%, and $88 in 2028.
 
 BMI expects a stronger dollar and a more hawkish Federal Reserve to outweigh central bank buying and safe-haven demand for gold. A hawkish Federal Reserve is one that leans toward higher interest rates to keep inflation in check, and higher rates tend to make holding gold, which pays no interest, less attractive. Safe-haven demand describes buying of assets seen as a store of value in uncertain times.
 
-For mining companies, metal prices are a direct driver of revenue. Investors usually watch the gap between prices and production costs, because that gap shapes margins. A forecast is an estimate of annual averages, not a prediction of where prices will close on any given day. Our briefing on [copper's slide as AI and tariff bets unwound](https://marketbeaconreport.com/briefings/copper-price-slump-ai-tariff-trades-unwind) shows how quickly sentiment can shift across the metals complex.
+For mining companies, metal prices are a direct driver of revenue. Investors usually watch the gap between prices and production costs, because that gap shapes margins. A forecast is an estimate of annual averages, not a prediction of where prices will close on any given day. Our briefing on [copper's slide as AI and tariff bets unwound](https://www.marketbeaconreport.com/briefings/copper-price-slump-ai-tariff-trades-unwind) shows how quickly sentiment can shift across the metals complex.
 
 ## The risks to the outlook
 

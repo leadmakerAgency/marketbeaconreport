@@ -47,7 +47,7 @@ The royalty can also rise. If Moss has not averaged 27,000 tonnes per day over 9
 
 ## Why it matters for investors
 
-Gold X2's January resource estimate for Moss includes 134.7 million inferred tonnes at 0.97 gram of gold per tonne, containing 4.21 million oz. A resource estimate is a company's assessment of how much metal is in the ground. Inferred resources are the least certain of the main categories, so these figures can change as more work is done. Readers who want to know how these categories are defined can read [how mining companies report resources](https://marketbeaconreport.com/briefings/jorc-vs-ni-43-101-cim-definition-standards).
+Gold X2's January resource estimate for Moss includes 134.7 million inferred tonnes at 0.97 gram of gold per tonne, containing 4.21 million oz. A resource estimate is a company's assessment of how much metal is in the ground. Inferred resources are the least certain of the main categories, so these figures can change as more work is done. Readers who want to know how these categories are defined can read [how mining companies report resources](https://www.marketbeaconreport.com/briefings/jorc-vs-ni-43-101-cim-definition-standards).
 
 Wheaton also holds a right of first refusal on future precious metals financings for Moss, which gives it the first opportunity to provide that funding. Both companies plan to work toward a stream as part of construction financing, so the stream is likely to be central to how the project is funded.
 

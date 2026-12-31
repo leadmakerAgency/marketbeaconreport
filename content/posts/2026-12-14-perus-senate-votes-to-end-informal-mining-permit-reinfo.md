@@ -46,7 +46,7 @@ About 31,500 people can currently mine legally under Reinfo. Those miners must e
 
 Peru is South America's top gold producer and ranks among the world's biggest copper producers. Changes to how small-scale miners are licensed can therefore matter to the wider mining sector, not only to the informal operators themselves.
 
-Reinfo has been criticised by prosecutors and large mining companies, who say it shielded illegal operations and organised crime. Investors usually watch whether tighter rules reduce the risk of disruption from illegal mining, and whether enforcement follows the new law. For background on how demand shapes copper supply, see our [copper demand briefing](https://marketbeaconreport.com/briefings/copper-demand-from-electric-vehicles-reshapes-supply-forecasts).
+Reinfo has been criticised by prosecutors and large mining companies, who say it shielded illegal operations and organised crime. Investors usually watch whether tighter rules reduce the risk of disruption from illegal mining, and whether enforcement follows the new law. For background on how demand shapes copper supply, see our [copper demand briefing](https://www.marketbeaconreport.com/briefings/copper-demand-from-electric-vehicles-reshapes-supply-forecasts).
 
 ## The risks and open questions
 

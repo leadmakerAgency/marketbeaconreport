@@ -37,7 +37,7 @@ Thirty-six bodies have been recovered so far. Of the 58 people missing since the
 
 > **The number:** 22 of the 58 people missing since the explosion remain unaccounted for, and authorities have given up hope for them.
 
-ECL, the mine owner, said rescue teams have moved pumps forward to drain water, despite difficult conditions. Our earlier piece on the rescue, [Chinakuri coal mine recovery stalls as flooded tunnels halt divers](https://marketbeaconreport.com/briefings/chinakuri-coal-mine-recovery-stalls-as-flooded-tunnels-halt-divers), gives more background on the work underground.
+ECL, the mine owner, said rescue teams have moved pumps forward to drain water, despite difficult conditions. Our earlier piece on the rescue, [Chinakuri coal mine recovery stalls as flooded tunnels halt divers](https://www.marketbeaconreport.com/briefings/chinakuri-coal-mine-recovery-stalls-as-flooded-tunnels-halt-divers), gives more background on the work underground.
 
 ## Arrests and the operator
 

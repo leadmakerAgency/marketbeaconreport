@@ -48,7 +48,7 @@ Commerce also found that US producers have enough capacity for current and futur
 
 ## Talks and the 180-day window
 
-The proclamation directs Commerce Secretary Howard Lutnick and Trade Representative Jamieson Greer to negotiate with trading partners. It warns that further action could follow if no agreement is reached within 180 days. For another US trade case that touches critical materials, see our briefing on the [US probe into battery imports that could reach lithium and graphite](https://marketbeaconreport.com/briefings/us-probe-into-battery-imports-could-reach-lithium-and-graphite).
+The proclamation directs Commerce Secretary Howard Lutnick and Trade Representative Jamieson Greer to negotiate with trading partners. It warns that further action could follow if no agreement is reached within 180 days. For another US trade case that touches critical materials, see our briefing on the [US probe into battery imports that could reach lithium and graphite](https://www.marketbeaconreport.com/briefings/us-probe-into-battery-imports-could-reach-lithium-and-graphite).
 
 ## What we're watching
 

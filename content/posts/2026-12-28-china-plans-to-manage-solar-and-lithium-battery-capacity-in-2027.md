@@ -52,7 +52,7 @@ Several rules are due on 1 January 2027. Coverage cited by Startup Fortune repor
 
 Investors in solar and battery makers, and in miners that supply lithium for batteries, usually watch how competition affects prices and profit margins across a crowded industry. A capacity cap could slow new supply, but the reporting gives no detail on that, so any effect remains unclear.
 
-Lithium connects the story to the mining side. Market Beacon's briefing on the [Australian government's 2027 spodumene price outlook](https://marketbeaconreport.com/briefings/australian-government-cuts-2027-spodumene-price-outlook-by-almost-a-third) covers spodumene, a lithium-bearing mineral used to make battery-grade lithium.
+Lithium connects the story to the mining side. Market Beacon's briefing on the [Australian government's 2027 spodumene price outlook](https://www.marketbeaconreport.com/briefings/australian-government-cuts-2027-spodumene-price-outlook-by-almost-a-third) covers spodumene, a lithium-bearing mineral used to make battery-grade lithium.
 
 ## What we're watching
 

@@ -48,7 +48,7 @@ The December contract traded at US$3,028 a metric ton on 14 December, two days b
 
 ING projected that the global aluminium market would move from a deficit of about 1 million tons in 2026 to a surplus of about 600,000 tons in 2027. A forecast is an estimate, not a certainty, but it points to a shift in the balance from today's tight conditions.
 
-The pressure is also felt beyond trading screens. Hammerer Aluminium Industries' chief executive said closures and job losses are expected by the end of Q1 2027 if backwardation persists, according to [Wisevoter](https://wisevoter.com/world/2026/12/14/lme-aluminium-contract-spikes-above-january-futures). For a broader view of how metal demand shapes long-term supply, see our briefing on [copper demand from electric vehicles](https://marketbeaconreport.com/briefings/copper-demand-from-electric-vehicles-reshapes-supply-forecasts).
+The pressure is also felt beyond trading screens. Hammerer Aluminium Industries' chief executive said closures and job losses are expected by the end of Q1 2027 if backwardation persists, according to [Wisevoter](https://wisevoter.com/world/2026/12/14/lme-aluminium-contract-spikes-above-january-futures). For a broader view of how metal demand shapes long-term supply, see our briefing on [copper demand from electric vehicles](https://www.marketbeaconreport.com/briefings/copper-demand-from-electric-vehicles-reshapes-supply-forecasts).
 
 The squeeze appears to be as much about timing and where metal sits as about the overall balance of supply and demand.
 

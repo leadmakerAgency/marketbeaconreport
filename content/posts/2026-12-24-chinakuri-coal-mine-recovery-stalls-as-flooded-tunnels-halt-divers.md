@@ -35,7 +35,7 @@ The [Reuters report, republished by the Kathmandu Post](https://www.kathmandupos
 
 The government confirmed on Tuesday, 22 December, that 58 people were still missing after the explosion and that 36 bodies had been recovered. Authorities have told families that no missing worker is expected to be found alive, which shifts the focus from rescue to recovery.
 
-A wall of water about 7.6 metres (25 feet) deep was reported on 21 December, adding to the flooding that has made the underground work so difficult. For background on the rescue effort at the same site, see our earlier briefing on [Coal India unit's Chinakuri No. 3 mine rescue continues after blast](https://marketbeaconreport.com/briefings/coal-india-units-chinakuri-no-3-mine-rescue-continues-after-blast).
+A wall of water about 7.6 metres (25 feet) deep was reported on 21 December, adding to the flooding that has made the underground work so difficult. For background on the rescue effort at the same site, see our earlier briefing on [Coal India unit's Chinakuri No. 3 mine rescue continues after blast](https://www.marketbeaconreport.com/briefings/coal-india-units-chinakuri-no-3-mine-rescue-continues-after-blast).
 
 > **The number:** 58 people were still missing on 22 December, and the gap between that figure and the 36 bodies recovered shows how much work remains underground.
 

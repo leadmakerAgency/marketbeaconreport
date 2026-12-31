@@ -41,13 +41,13 @@ The new discharge was pregnant leach solution at pH 3.6. This is the metal-rich 
 
 Three administrative charges were filed on Thursday 17 December 2026. Prosecutors have also opened a criminal investigation into possible environmental crimes linked to the case, a separate track from the regulator's charges. Six drinking-water plants serving eastern Santiago were reported shut because of the contamination. The government says drinking water remains safe.
 
-This is not the first problem at the site. On 25 November 2026, a power failure stopped pumps, and solutions again reached the same tributary. Environmental findings at mines often lead to tougher scrutiny, as seen in our briefing on [Congo cobalt mine radiation far above the public limit](https://marketbeaconreport.com/briefings/congo-cobalt-mine-radiation-far-above-public-limit-investigation-finds).
+This is not the first problem at the site. On 25 November 2026, a power failure stopped pumps, and solutions again reached the same tributary. Environmental findings at mines often lead to tougher scrutiny, as seen in our briefing on [Congo cobalt mine radiation far above the public limit](https://www.marketbeaconreport.com/briefings/congo-cobalt-mine-radiation-far-above-public-limit-investigation-finds).
 
 ## Why it matters for investors
 
 Los Bronces is a large asset. The mine produced 164,600 tonnes of refined copper in 2025 and holds roughly 2% of global copper reserves, meaning the copper that can be economically recovered from known deposits.
 
-Anglo American said it will comply immediately. It also said that halting the mine has no direct effect on resolving the incident, which lies near its cathode plant, the facility that produces refined copper cathodes. For investors, the key questions are how long the disruption lasts and what it costs, rather than the headline halt alone. Copper prices also move on supply news, so readers may want to follow our briefing on [copper rebounding above US$12,000 a tonne](https://marketbeaconreport.com/briefings/copper-rebounds-above-12000-a-tonne-as-short-sellers-cover).
+Anglo American said it will comply immediately. It also said that halting the mine has no direct effect on resolving the incident, which lies near its cathode plant, the facility that produces refined copper cathodes. For investors, the key questions are how long the disruption lasts and what it costs, rather than the headline halt alone. Copper prices also move on supply news, so readers may want to follow our briefing on [copper rebounding above US$12,000 a tonne](https://www.marketbeaconreport.com/briefings/copper-rebounds-above-12000-a-tonne-as-short-sellers-cover).
 
 ## The risks
 

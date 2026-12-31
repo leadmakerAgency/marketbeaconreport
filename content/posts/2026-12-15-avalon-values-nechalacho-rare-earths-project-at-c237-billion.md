@@ -45,7 +45,7 @@ The study is built around critical heavy rare earths, with magnet rare earths, y
 
 Nechalacho is one of the largest rare earth deposits on the continent by contained metal, meaning the amount of metal in the ground before any mining or processing losses. Investors usually look at how a value is built, including the size of the deposit, the metal prices assumed, the operating costs and the timing of production. A PEA is preliminary, so the figure is an estimate that can change as the work moves forward.
 
-The way these figures are classified and reported follows specific rules, and [this guide to JORC, NI 43-101 and the CIM standards](https://marketbeaconreport.com/briefings/jorc-vs-ni-43-101-cim-definition-standards) explains the background. For wider context on Canada's critical minerals activity, see [Canada adds 35 critical minerals partnerships across 16 projects](https://marketbeaconreport.com/briefings/canada-adds-35-critical-minerals-partnerships-across-16-projects).
+The way these figures are classified and reported follows specific rules, and [this guide to JORC, NI 43-101 and the CIM standards](https://www.marketbeaconreport.com/briefings/jorc-vs-ni-43-101-cim-definition-standards) explains the background. For wider context on Canada's critical minerals activity, see [Canada adds 35 critical minerals partnerships across 16 projects](https://www.marketbeaconreport.com/briefings/canada-adds-35-critical-minerals-partnerships-across-16-projects).
 
 ## The risks
 

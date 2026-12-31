@@ -52,7 +52,7 @@ A Council of the EU document sets a separate timetable for magnets. It says the 
 
 Export limits can change where scrap is sent and who gets first access to it. Recyclers, smelters and metal buyers tend to read the wording closely for that reason. The effect would depend on which materials are covered and when the rules start to apply.
 
-Copper is among the metals the industry expects to be affected, so readers following it may also want our briefing on [copper demand from electric vehicles and how it reshapes supply forecasts](https://marketbeaconreport.com/briefings/copper-demand-from-electric-vehicles-reshapes-supply-forecasts). The [IndexBox report](https://www.indexbox.io/blog/eu-proposes-export-limits-on-scrap-metals-containing-critical-materials/) sets out what the industry expects.
+Copper is among the metals the industry expects to be affected, so readers following it may also want our briefing on [copper demand from electric vehicles and how it reshapes supply forecasts](https://www.marketbeaconreport.com/briefings/copper-demand-from-electric-vehicles-reshapes-supply-forecasts). The [IndexBox report](https://www.indexbox.io/blog/eu-proposes-export-limits-on-scrap-metals-containing-critical-materials/) sets out what the industry expects.
 
 ## The main uncertainties
 

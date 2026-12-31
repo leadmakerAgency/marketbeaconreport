@@ -53,7 +53,7 @@ Families of each victim are to receive 9.7 million rupees (US$105,332) from the 
 
 Coal India is listed on the NSE under the ticker NSE:COALINDIA, but its operating subsidiary Eastern Coalfields is not listed separately. If the toll keeps rising, this could become India's deadliest coal mine disaster in more than three decades, at a time when the country is expanding its mining capacity.
 
-Investors in listed coal producers often look at how a parent company handles safety reviews, compensation costs and any disruption to output at affected sites. The reports available so far do not give a figure for any of those. For a framework on weighing such effects in a company's accounts, our [guide to reading a company earnings report](https://marketbeaconreport.com/briefings/how-to-read-a-company-earnings-report-and-interpret-key-metrics) explains the key metrics.
+Investors in listed coal producers often look at how a parent company handles safety reviews, compensation costs and any disruption to output at affected sites. The reports available so far do not give a figure for any of those. For a framework on weighing such effects in a company's accounts, our [guide to reading a company earnings report](https://www.marketbeaconreport.com/briefings/how-to-read-a-company-earnings-report-and-interpret-key-metrics) explains the key metrics.
 
 ## What we're watching
 
